@@ -1,0 +1,1 @@
+"""NavAstra FastAPI backend package."""

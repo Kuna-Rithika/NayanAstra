@@ -14,7 +14,7 @@ dist/
 downloads/
 eggs/
 .eggs/
-lib/
+/lib/
 lib64/
 parts/
 sdist/
@@ -221,3 +221,29 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# =========================================================
+# Member 4 (NavAstra) – Environment, Flutter & Android rules
+# =========================================================
+.env.*
+!.env.example
+.venv/
+
+# Flutter / Dart / Android generated files & signing keys
+mobile_app/build/
+mobile_app/.dart_tool/
+mobile_app/.flutter-plugins-dependencies
+mobile_app/android/.gradle/
+mobile_app/android/local.properties
+mobile_app/android/app/src/main/java/io/flutter/plugins/GeneratedPluginRegistrant.java
+mobile_app/android/.cxx/
+*.jks
+*.keystore
+key.properties
+
+# IDE & OS temporary files
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
