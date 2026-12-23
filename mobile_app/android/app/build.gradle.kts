@@ -6,7 +6,8 @@ plugins {
 
 android {
     namespace = "com.navastra.navastra_app"
-    compileSdk = flutter.compileSdkVersion
+    // permission_handler_android requires compiling against Android SDK 37.
+    compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
     compileOptions {

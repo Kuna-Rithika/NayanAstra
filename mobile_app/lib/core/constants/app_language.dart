@@ -27,6 +27,12 @@ enum AppLanguage {
         AppLanguage.telugu => const ['te-IN', 'te'],
       };
 
+  /// Preferred Speech-to-Text locale IDs tried in order (underscore or hyphen).
+  List<String> get sttLocaleCandidates => switch (this) {
+        AppLanguage.english => const ['en_IN', 'en-IN', 'en_US', 'en-US', 'en_GB'],
+        AppLanguage.telugu => const ['te_IN', 'te-IN', 'te'],
+      };
+
   String get testPhrase => switch (this) {
         AppLanguage.english =>
           'NavAstra voice guidance is ready. Please walk safely.',

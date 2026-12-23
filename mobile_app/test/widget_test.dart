@@ -5,17 +5,25 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:navastra_app/app.dart';
 import 'package:navastra_app/core/constants/app_language.dart';
 import 'package:navastra_app/core/constants/navigation_direction.dart';
+import 'package:navastra_app/data/services/camera_service.dart';
 import 'package:navastra_app/data/services/haptic_service.dart';
+import 'package:navastra_app/data/services/location_service.dart';
+import 'package:navastra_app/data/services/permission_service.dart';
 import 'package:navastra_app/data/services/settings_service.dart';
+import 'package:navastra_app/data/services/stt_service.dart';
 import 'package:navastra_app/data/services/tts_service.dart';
 import 'package:navastra_app/domain/models/location_data.dart';
 import 'package:navastra_app/domain/models/navigation_response.dart';
 import 'package:navastra_app/domain/repositories/navigation_repository.dart';
 import 'package:navastra_app/presentation/controllers/navigation_controller.dart';
+import 'package:permission_handler/permission_handler.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'camera_service_test.dart';
+import 'location_and_osm_test.dart';
 import 'tts_and_haptics_test.dart';
+import 'voice_command_and_stt_test.dart';
 
 class _NoopHaptics extends HapticService {
   const _NoopHaptics();
@@ -85,8 +93,12 @@ class _StubRepository implements NavigationRepository {
     LocationData? location,
     String? voiceCommand,
     String? sessionId,
-  }) {
-    throw UnimplementedError();
+  }) async {
+    return requestDirection(
+      location: location,
+      voiceCommand: voiceCommand,
+      sessionId: sessionId,
+    );
   }
 }
 
@@ -133,6 +145,9 @@ void main() {
       settingsService: SettingsService(),
       hapticService: const _NoopHaptics(),
       ttsService: TtsService(adapter: FakeTtsAdapter()),
+      sttService: SttService(adapter: FakeSttAdapter()),
+      cameraService: CameraService(adapter: FakeCameraAdapter()),
+      permissionService: PermissionService(adapter: FakePermissionAdapter()),
     );
     await controller.initialize();
     addTearDown(controller.dispose);
@@ -167,6 +182,7 @@ void main() {
     await tester.pumpWidget(_buildTestApp(controller));
     await tester.pumpAndSettle();
 
+    await tester.ensureVisible(find.text('Server Settings'));
     await tester.tap(find.text('Server Settings'));
     await tester.pumpAndSettle();
 
@@ -196,6 +212,9 @@ void main() {
       settingsService: SettingsService(),
       hapticService: const _NoopHaptics(),
       ttsService: TtsService(adapter: adapter),
+      sttService: SttService(adapter: FakeSttAdapter()),
+      cameraService: CameraService(adapter: FakeCameraAdapter()),
+      permissionService: PermissionService(adapter: FakePermissionAdapter()),
     );
     await controller.initialize();
     addTearDown(controller.dispose);
@@ -203,6 +222,7 @@ void main() {
     await tester.pumpWidget(_buildTestApp(controller));
     await tester.pumpAndSettle();
 
+    await tester.ensureVisible(find.text('Server Settings'));
     await tester.tap(find.text('Server Settings'));
     await tester.pumpAndSettle();
 
@@ -228,5 +248,218 @@ void main() {
 
     expect(find.textContaining('ముందుకు'), findsOneWidget);
     expect(find.text('Repeat Voice Instruction'), findsOneWidget);
+  });
+
+  testWidgets('Voice command on Home navigates to Live Guidance and stops on command',
+      (tester) async {
+    final sttAdapter = FakeSttAdapter();
+    final controller = NavigationController(
+      repository: _StubRepository(),
+      settingsService: SettingsService(),
+      hapticService: const _NoopHaptics(),
+      ttsService: TtsService(adapter: FakeTtsAdapter()),
+      sttService: SttService(adapter: sttAdapter),
+      cameraService: CameraService(adapter: FakeCameraAdapter()),
+      permissionService: PermissionService(adapter: FakePermissionAdapter()),
+    );
+    await controller.initialize();
+    addTearDown(controller.dispose);
+
+    await tester.pumpWidget(_buildTestApp(controller));
+    await tester.pumpAndSettle();
+
+    await tester.ensureVisible(find.text('Voice Command (EN)'));
+    await tester.tap(find.text('Voice Command (EN)'));
+    await tester.pumpAndSettle();
+    expect(find.text('Listening... Tap to Stop'), findsOneWidget);
+
+    sttAdapter.emitResult('start navigation', isFinal: true);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Live Guidance'), findsOneWidget);
+    expect(find.text('Stop Guidance'), findsOneWidget);
+    expect(find.text('FORWARD'), findsOneWidget);
+
+    await controller.handleRecognizedCommand('stop');
+    await tester.pumpAndSettle();
+    expect(find.text('Start Auto Guidance'), findsOneWidget);
+
+    // Regression: saying "start navigation" while already on Live Guidance
+    // must consume openGuidance so pressing Back stays on Home.
+    await controller.handleRecognizedCommand('start navigation');
+    await tester.pumpAndSettle();
+    expect(controller.pendingVoiceAction, isNull);
+
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    expect(find.text('NavAstra Assistant'), findsOneWidget);
+  });
+
+  testWidgets('Navigation screen shows camera preview when camera is ready',
+      (tester) async {
+    final readyController = NavigationController(
+      repository: _StubRepository(),
+      settingsService: SettingsService(),
+      hapticService: const _NoopHaptics(),
+      ttsService: TtsService(adapter: FakeTtsAdapter()),
+      sttService: SttService(adapter: FakeSttAdapter()),
+      cameraService: CameraService(adapter: FakeCameraAdapter()),
+      permissionService: PermissionService(adapter: FakePermissionAdapter()),
+    );
+    await readyController.initialize();
+    addTearDown(readyController.dispose);
+
+    await tester.pumpWidget(_buildTestApp(readyController));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Start Navigation'));
+    await tester.pumpAndSettle();
+    expect(find.text('Camera Ready (rear lens)'), findsOneWidget);
+
+    await tester.ensureVisible(find.text('Get Next Direction'));
+    await tester.tap(find.text('Get Next Direction'));
+    await tester.pumpAndSettle();
+    expect(find.text('FORWARD'), findsOneWidget);
+    expect(find.text('6 B'), findsOneWidget);
+  });
+
+  testWidgets('Navigation screen shows fallback when camera permission is permanently denied',
+      (tester) async {
+    final deniedController = NavigationController(
+      repository: _StubRepository(),
+      settingsService: SettingsService(),
+      hapticService: const _NoopHaptics(),
+      ttsService: TtsService(adapter: FakeTtsAdapter()),
+      sttService: SttService(adapter: FakeSttAdapter()),
+      cameraService: CameraService(adapter: FakeCameraAdapter()),
+      permissionService: PermissionService(
+        adapter: FakePermissionAdapter(
+          status: PermissionStatus.permanentlyDenied,
+        ),
+      ),
+    );
+    await deniedController.initialize();
+    addTearDown(deniedController.dispose);
+
+    await tester.pumpWidget(_buildTestApp(deniedController));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Start Navigation'));
+    await tester.pumpAndSettle();
+    expect(find.text('Camera Unavailable (Fallback Active)'), findsOneWidget);
+    // Both Camera and Location cards offer Open App Settings when permanently denied.
+    expect(find.text('Open App Settings'), findsNWidgets(2));
+  });
+
+  testWidgets('inactive lifecycle keeps guidance running; paused stops it',
+      (tester) async {
+    final controller = NavigationController(
+      repository: _StubRepository(),
+      settingsService: SettingsService(),
+      hapticService: const _NoopHaptics(),
+      ttsService: TtsService(adapter: FakeTtsAdapter()),
+      sttService: SttService(adapter: FakeSttAdapter()),
+      cameraService: CameraService(adapter: FakeCameraAdapter()),
+      permissionService: PermissionService(adapter: FakePermissionAdapter()),
+    );
+    await controller.initialize();
+    addTearDown(controller.dispose);
+
+    await tester.pumpWidget(_buildTestApp(controller));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Start Navigation'));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Start Auto Guidance'));
+    await tester.tap(find.text('Start Auto Guidance'));
+    await tester.pumpAndSettle();
+    expect(controller.isNavigating, isTrue);
+
+    // Permission dialogs / transient overlays emit inactive -> must keep running.
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+    await tester.pump();
+    expect(controller.isNavigating, isTrue);
+
+    // Leaving the app transitions inactive -> hidden -> paused in Flutter.
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
+    await tester.pump();
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
+    await tester.pumpAndSettle();
+    expect(controller.isNavigating, isFalse);
+    expect(controller.cameraReady, isFalse);
+  });
+
+  testWidgets('Navigation screen renders GPS & OpenStreetMap walking card',
+      (tester) async {
+    final locAdapter = FakeLocationAdapter(
+      initialLocation: LocationData(latitude: 17.7341, longitude: 83.3211),
+    );
+    addTearDown(locAdapter.dispose);
+    final controller = NavigationController(
+      repository: _StubRepository(),
+      settingsService: SettingsService(),
+      hapticService: const _NoopHaptics(),
+      ttsService: TtsService(adapter: FakeTtsAdapter()),
+      sttService: SttService(adapter: FakeSttAdapter()),
+      cameraService: CameraService(adapter: FakeCameraAdapter()),
+      locationService: LocationService(adapter: locAdapter),
+      permissionService: PermissionService(adapter: FakePermissionAdapter()),
+    );
+    await controller.initialize();
+    addTearDown(controller.dispose);
+
+    await tester.pumpWidget(_buildTestApp(controller));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Start Navigation'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('GPS & Walking Route (OpenStreetMap)'), findsOneWidget);
+    expect(find.text('Where Am I?'), findsOneWidget);
+    expect(find.text('Find Walking Route'), findsOneWidget);
+    expect(find.textContaining('17.7341, 83.3211'), findsWidgets);
+  });
+
+  testWidgets('Settings toggles TalkBack-quiet mode and disables banner liveRegion',
+      (tester) async {
+    final locAdapter = FakeLocationAdapter();
+    addTearDown(locAdapter.dispose);
+    final controller = NavigationController(
+      repository: _StubRepository(),
+      settingsService: SettingsService(),
+      hapticService: const _NoopHaptics(),
+      ttsService: TtsService(adapter: FakeTtsAdapter()),
+      sttService: SttService(adapter: FakeSttAdapter()),
+      cameraService: CameraService(adapter: FakeCameraAdapter()),
+      locationService: LocationService(adapter: locAdapter),
+      permissionService: PermissionService(adapter: FakePermissionAdapter()),
+    );
+    await controller.initialize();
+    addTearDown(controller.dispose);
+
+    await tester.pumpWidget(_buildTestApp(controller));
+    await tester.pumpAndSettle();
+
+    await tester.ensureVisible(find.text('Server Settings'));
+    await tester.tap(find.text('Server Settings'));
+    await tester.pumpAndSettle();
+
+    await tester.ensureVisible(find.text('TalkBack-quiet mode'));
+    await tester.tap(find.text('TalkBack-quiet mode'));
+    await tester.pumpAndSettle();
+    expect(controller.talkBackQuietMode, isTrue);
+
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Start Navigation'));
+    await tester.pumpAndSettle();
+
+    final bannerSemantics = tester.widget<Semantics>(
+      find.byWidgetPredicate(
+        (w) =>
+            w is Semantics &&
+            (w.properties.label?.startsWith('Ready to navigate.') ?? false),
+      ),
+    );
+    expect(bannerSemantics.properties.liveRegion, isFalse);
   });
 }

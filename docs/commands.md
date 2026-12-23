@@ -4,7 +4,7 @@
 
 ```powershell
 # Go to the backend folder
-cd "C:\Users\Public\major project\navastra\backend"
+cd "C:\Users\Public\major project\NayanAstra\backend"
 
 # Create virtual environment using Python 3.12 (keeps NavAstra isolated)
 py -3.12 -m venv .venv
@@ -23,7 +23,7 @@ pip install -r requirements.txt
 ## Running the Backend
 
 ```powershell
-cd "C:\Users\Public\major project\navastra\backend"
+cd "C:\Users\Public\major project\NayanAstra\backend"
 .\.venv\Scripts\Activate.ps1
 
 # Default dummy mode (cycles FORWARD -> LEFT -> RIGHT -> STOP)
@@ -48,7 +48,7 @@ uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
 ## Running Automated Tests
 
 ```powershell
-cd "C:\Users\Public\major project\navastra\backend"
+cd "C:\Users\Public\major project\NayanAstra\backend"
 .\.venv\Scripts\Activate.ps1
 pytest -v
 ```
@@ -71,7 +71,7 @@ flutter doctor -v
 ## Mobile App Setup & Testing (Flutter – Day 2)
 
 ```powershell
-cd "C:\Users\Public\major project\navastra\mobile_app"
+cd "C:\Users\Public\major project\NayanAstra\mobile_app"
 
 # Install dependencies (already done once)
 flutter pub get

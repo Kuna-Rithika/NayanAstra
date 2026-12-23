@@ -27,6 +27,10 @@ void main() {
       expect(AppConfig.validateBaseUrl('http://10.0.2.2:8000#hash'), isNotNull);
       expect(AppConfig.validateBaseUrl('http://bad url:8000'), isNotNull);
       expect(AppConfig.validateBaseUrl('http://10.0.2.2:99999'), isNotNull);
+      expect(
+        AppConfig.validateBaseUrl('http://10.0.2.2:8000/api/v1'),
+        isNotNull,
+      );
     });
   });
 
@@ -80,6 +84,16 @@ void main() {
       );
       expect(() => LocationData(heading: 361), throwsArgumentError);
       expect(() => LocationData(speedMps: -0.5), throwsArgumentError);
+      expect(
+        () => LocationData(latitude: double.nan, longitude: 78.48),
+        throwsArgumentError,
+      );
+      expect(
+        () => LocationData(latitude: 17.38, longitude: double.infinity),
+        throwsArgumentError,
+      );
+      expect(() => LocationData(heading: double.nan), throwsArgumentError);
+      expect(() => LocationData(speedMps: double.infinity), throwsArgumentError);
     });
   });
 

@@ -35,7 +35,8 @@ async def read_and_validate_image(
     max_size_bytes: int,
 ) -> tuple[bytes, FrameInfo]:
     """Read an uploaded camera frame and verify type, magic bytes, and size."""
-    safe_filename = Path(upload.filename or "frame.jpg").name or "frame.jpg"
+    raw_name = (upload.filename or "frame.jpg").replace("\\", "/")
+    safe_filename = Path(raw_name).name or "frame.jpg"
     content_type = (upload.content_type or "").lower()
     extension = Path(safe_filename).suffix.lower()
 
@@ -74,9 +75,14 @@ async def read_and_validate_image(
             ),
         )
 
+    resolved_content_type = (
+        f"image/{detected_format}"
+        if content_type in {"", "application/octet-stream"}
+        else content_type
+    )
     frame_info = FrameInfo(
         filename=safe_filename,
-        content_type=content_type or f"image/{detected_format}",
+        content_type=resolved_content_type,
         size_bytes=len(data),
     )
     return data, frame_info

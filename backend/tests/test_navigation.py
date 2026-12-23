@@ -155,6 +155,7 @@ def test_navigate_frame_accepts_png_octet_stream_and_webp() -> None:
     )
     assert png_res.status_code == 200
     assert png_res.json()["frame_received"] is True
+    assert png_res.json()["frame_info"]["content_type"] == "image/png"
 
     webp_res = client.post(
         "/api/v1/navigate/frame",
@@ -172,6 +173,13 @@ def test_navigate_frame_sanitizes_path_traversal_filename() -> None:
     )
     assert response.status_code == 200
     assert response.json()["frame_info"]["filename"] == "frame.jpg"
+
+    win_response = client.post(
+        "/api/v1/navigate/frame",
+        files={"image": (r"..\..\evil\frame.jpg", TINY_JPEG, "image/jpeg")},
+    )
+    assert win_response.status_code == 200
+    assert win_response.json()["frame_info"]["filename"] == "frame.jpg"
 
 
 def test_navigate_frame_rejects_spoofed_non_image_bytes() -> None:

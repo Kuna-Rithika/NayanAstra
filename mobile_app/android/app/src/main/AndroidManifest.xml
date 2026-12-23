@@ -1,6 +1,17 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <!-- Required for communicating with the NavAstra FastAPI backend. -->
     <uses-permission android:name="android.permission.INTERNET"/>
+    <!-- Required for Day 4 voice input (Speech-to-Text commands). -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO"/>
+    <!-- Required for Day 5 camera frame streaming to /api/v1/navigate/frame. -->
+    <uses-permission android:name="android.permission.CAMERA"/>
+    <!-- Required for Day 6 GPS & OpenStreetMap walking navigation. -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
+    <!-- Optional so emulators/tablets without a rear camera, mic, or GPS can still install the app. -->
+    <uses-feature android:name="android.hardware.camera" android:required="false"/>
+    <uses-feature android:name="android.hardware.microphone" android:required="false"/>
+    <uses-feature android:name="android.hardware.location.gps" android:required="false"/>
 
     <application
         android:label="NavAstra"
@@ -47,6 +58,10 @@
         <!-- Required on Android 11+ (API 30+) so flutter_tts can discover TTS engines. -->
         <intent>
             <action android:name="android.intent.action.TTS_SERVICE"/>
+        </intent>
+        <!-- Required on Android 11+ (API 30+) so speech_to_text can discover STT services. -->
+        <intent>
+            <action android:name="android.speech.RecognitionService"/>
         </intent>
     </queries>
 </manifest>

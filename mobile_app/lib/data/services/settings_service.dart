@@ -12,6 +12,12 @@ class SettingsService {
   static const String _keyTtsEnabled = 'navastra_tts_enabled';
   static const String _keySpeechRate = 'navastra_speech_rate';
   static const String _keyLanguage = 'navastra_language';
+  static const String _keyCameraEnabled = 'navastra_camera_enabled';
+  static const String _keyLocationEnabled = 'navastra_location_enabled';
+  static const String _keyTalkBackQuiet = 'navastra_talkback_quiet';
+  static const String _keyVoiceAutoStart = 'navastra_voice_autostart';
+  static const String _keyHomePlace = 'navastra_saved_home';
+  static const String _keyCollegePlace = 'navastra_saved_college';
 
   SharedPreferences? _prefs;
 
@@ -101,5 +107,63 @@ class SettingsService {
   Future<void> saveLanguage(AppLanguage language) async {
     final prefs = await _instance();
     await prefs.setString(_keyLanguage, language.storageValue);
+  }
+
+  Future<bool> loadCameraEnabled() async {
+    final prefs = await _instance();
+    return prefs.getBool(_keyCameraEnabled) ?? true;
+  }
+
+  Future<void> saveCameraEnabled(bool enabled) async {
+    final prefs = await _instance();
+    await prefs.setBool(_keyCameraEnabled, enabled);
+  }
+
+  Future<bool> loadLocationEnabled() async {
+    final prefs = await _instance();
+    return prefs.getBool(_keyLocationEnabled) ?? true;
+  }
+
+  Future<void> saveLocationEnabled(bool enabled) async {
+    final prefs = await _instance();
+    await prefs.setBool(_keyLocationEnabled, enabled);
+  }
+
+  Future<bool> loadTalkBackQuietMode() async {
+    final prefs = await _instance();
+    return prefs.getBool(_keyTalkBackQuiet) ?? false;
+  }
+
+  Future<void> saveTalkBackQuietMode(bool enabled) async {
+    final prefs = await _instance();
+    await prefs.setBool(_keyTalkBackQuiet, enabled);
+  }
+
+  Future<bool> loadVoiceAutoStart() async {
+    final prefs = await _instance();
+    return prefs.getBool(_keyVoiceAutoStart) ?? true;
+  }
+
+  Future<void> saveVoiceAutoStart(bool enabled) async {
+    final prefs = await _instance();
+    await prefs.setBool(_keyVoiceAutoStart, enabled);
+  }
+
+  Future<String?> loadSavedPlace(String alias) async {
+    final prefs = await _instance();
+    final key = alias == 'home' ? _keyHomePlace : _keyCollegePlace;
+    final val = prefs.getString(key)?.trim();
+    return (val != null && val.isNotEmpty) ? val : null;
+  }
+
+  Future<void> savePlace(String alias, String? placeQuery) async {
+    final prefs = await _instance();
+    final key = alias == 'home' ? _keyHomePlace : _keyCollegePlace;
+    final trimmed = placeQuery?.trim() ?? '';
+    if (trimmed.isEmpty) {
+      await prefs.remove(key);
+    } else {
+      await prefs.setString(key, trimmed);
+    }
   }
 }

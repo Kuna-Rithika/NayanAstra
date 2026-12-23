@@ -3,13 +3,13 @@ Vision-based context-aware navigation framework using reinforcement learning for
 
 ---
 
-## Member 4 – Mobile Application & FastAPI Backend (Days 1–3)
+## Member 4 – Mobile Application & FastAPI Backend (Days 1–7 Complete)
 
 This branch (`member-4`) contains the independently maintainable Member 4 components:
 
 - **`backend/`** — Python FastAPI service with pluggable `NavigationEngine` architecture (`dummy` engine returning `FORWARD`, `LEFT`, `RIGHT`, or `STOP`; `real_engine.py` ready for Members 1–3 CV + RL models).
-- **`mobile_app/`** — Accessible high-contrast Flutter app with TalkBack semantics, backend connectivity, English + Telugu Text-to-Speech (`flutter_tts`) with urgent `STOP` interruption, and multi-pulse haptic patterns.
-- **`docs/`** — Shared [API contract](docs/api_contract.md), [beginner commands](docs/commands.md), and [design decisions](docs/decisions.md).
+- **`mobile_app/`** — Accessible high-contrast Flutter app with TalkBack semantics & TalkBack-quiet mode, backend connectivity, rear-camera throttled frame streaming (`camera`), live GPS + free OpenStreetMap walking navigation (`geolocator` + Nominatim/OSRM), English + Telugu Text-to-Speech (`flutter_tts`) with urgent `STOP` interruption, English + Telugu Speech-to-Text voice commands (`speech_to_text`), and multi-pulse haptic patterns.
+- **`docs/`** — Shared [API contract](docs/api_contract.md), [AI integration & hardware guide](docs/ai_integration_guide.md), [beginner commands](docs/commands.md), and [design decisions](docs/decisions.md).
 
 ### Quick Start – Backend
 ```powershell

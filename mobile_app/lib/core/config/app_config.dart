@@ -64,6 +64,9 @@ class AppConfig {
     if (uri.hasQuery || uri.hasFragment) {
       return 'Server URL must not include ?query or #fragment parts.';
     }
+    if (uri.path.isNotEmpty) {
+      return 'Enter only the server address (e.g., http://10.0.2.2:8000), without paths like /api/v1.';
+    }
     if (uri.hasPort && (uri.port < 1 || uri.port > 65535)) {
       return 'Port number must be between 1 and 65535.';
     }

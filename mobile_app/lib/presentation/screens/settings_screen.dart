@@ -1,13 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:navastra_app/core/config/app_config.dart';
 import 'package:navastra_app/core/constants/app_language.dart';
-import 'package:navastra_app/core/theme/accessible_theme.dart';
+import 'package:navastra_app/core/theme/design_tokens.dart';
 import 'package:navastra_app/presentation/controllers/navigation_controller.dart';
 import 'package:navastra_app/presentation/widgets/accessible_button.dart';
 import 'package:navastra_app/presentation/widgets/connection_status_card.dart';
+import 'package:navastra_app/presentation/widgets/design_components.dart';
+import 'package:navastra_app/presentation/widgets/navastra_logo.dart';
 import 'package:provider/provider.dart';
 
-/// Configures backend server URL, voice language/speed, refresh interval, and haptics.
+/// Professional Android Material 3 settings organized into 7 logical groups.
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
 
@@ -18,6 +20,8 @@ class SettingsScreen extends StatefulWidget {
 class _SettingsScreenState extends State<SettingsScreen> {
   final _formKey = GlobalKey<FormState>();
   late final TextEditingController _urlController;
+  late final TextEditingController _homeController;
+  late final TextEditingController _collegeController;
   bool _isSaving = false;
 
   @override
@@ -25,11 +29,17 @@ class _SettingsScreenState extends State<SettingsScreen> {
     super.initState();
     final controller = context.read<NavigationController>();
     _urlController = TextEditingController(text: controller.baseUrl);
+    _homeController =
+        TextEditingController(text: controller.savedHomePlace ?? '');
+    _collegeController =
+        TextEditingController(text: controller.savedCollegePlace ?? '');
   }
 
   @override
   void dispose() {
     _urlController.dispose();
+    _homeController.dispose();
+    _collegeController.dispose();
     super.dispose();
   }
 
@@ -95,139 +105,167 @@ class _SettingsScreenState extends State<SettingsScreen> {
       ),
       body: SafeArea(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.all(20),
+          padding: const EdgeInsets.symmetric(
+            horizontal: NavAstraTokens.space20,
+            vertical: NavAstraTokens.space12,
+          ),
           child: Form(
             key: _formKey,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
+                // 1. Connection Settings
+                const NavAstraSectionHeader(
+                  title: 'CONNECTION SETTINGS',
+                  subtitle: 'FastAPI backend address and quick presets',
+                ),
                 ConnectionStatusCard(controller: controller),
-                const SizedBox(height: 24),
-                Text(
-                  'FastAPI Backend URL',
-                  style: Theme.of(context).textTheme.titleMedium,
-                ),
-                const SizedBox(height: 10),
-                TextFormField(
-                  controller: _urlController,
-                  keyboardType: TextInputType.url,
-                  autocorrect: false,
-                  enableSuggestions: false,
-                  style: const TextStyle(fontSize: 17),
-                  decoration: const InputDecoration(
-                    labelText: 'Server URL',
-                    hintText: 'http://10.0.2.2:8000',
-                    prefixIcon: Icon(Icons.dns_rounded),
-                  ),
-                  validator: (value) => AppConfig.validateBaseUrl(value ?? ''),
-                ),
-                const SizedBox(height: 12),
-                Text(
-                  'Quick presets:',
-                  style: Theme.of(context).textTheme.bodyMedium,
-                ),
-                const SizedBox(height: 8),
-                Wrap(
-                  spacing: 10,
-                  runSpacing: 10,
-                  children: [
-                    ActionChip(
-                      label: const Text('Emulator (10.0.2.2:8000)'),
-                      onPressed: () => _applyPreset(AppConfig.defaultBaseUrl),
-                    ),
-                    ActionChip(
-                      label: const Text('Localhost (127.0.0.1:8000)'),
-                      onPressed: () => _applyPreset(AppConfig.localhostBaseUrl),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 10),
-                Text(
-                  'Physical phone on Wi-Fi: run "ipconfig" on your PC and enter '
-                  'http://<YOUR_IPV4>:8000.',
-                  style: Theme.of(context).textTheme.bodyMedium,
-                ),
-                const SizedBox(height: 20),
-                AccessibleButton(
-                  label: _isSaving ? 'Saving...' : 'Save & Test Connection',
-                  icon: Icons.save_rounded,
-                  semanticHint:
-                      'Saves the server URL and checks if the backend responds',
-                  isBusy: _isSaving,
-                  onPressed: _saveAndTest,
-                ),
-                const SizedBox(height: 28),
+                const SizedBox(height: NavAstraTokens.space12),
                 Card(
                   child: Padding(
-                    padding: const EdgeInsets.all(18),
+                    padding: const EdgeInsets.all(NavAstraTokens.space16),
                     child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        Text(
-                          'Voice & Language (TTS)',
-                          style: Theme.of(context).textTheme.titleMedium,
+                        TextFormField(
+                          controller: _urlController,
+                          keyboardType: TextInputType.url,
+                          autocorrect: false,
+                          enableSuggestions: false,
+                          style: const TextStyle(fontSize: 16),
+                          decoration: const InputDecoration(
+                            labelText: 'Server URL',
+                            hintText: 'http://10.0.2.2:8000',
+                            prefixIcon: Icon(Icons.dns_rounded),
+                          ),
+                          validator: (value) =>
+                              AppConfig.validateBaseUrl(value ?? ''),
                         ),
-                        const SizedBox(height: 12),
+                        const SizedBox(height: NavAstraTokens.space12),
                         Wrap(
-                          spacing: 10,
-                          runSpacing: 10,
+                          spacing: NavAstraTokens.space8,
+                          runSpacing: NavAstraTokens.space8,
+                          children: [
+                            ActionChip(
+                              avatar: const Icon(
+                                Icons.phone_android_rounded,
+                                size: 16,
+                              ),
+                              label: const Text('Emulator (10.0.2.2:8000)'),
+                              onPressed: () =>
+                                  _applyPreset(AppConfig.defaultBaseUrl),
+                            ),
+                            ActionChip(
+                              avatar: const Icon(Icons.usb_rounded, size: 16),
+                              label: const Text('Localhost (127.0.0.1:8000)'),
+                              onPressed: () =>
+                                  _applyPreset(AppConfig.localhostBaseUrl),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: NavAstraTokens.space8),
+                        const Text(
+                          'Physical phone on Wi-Fi: run "ipconfig" on your PC '
+                          'and enter http://<YOUR_IPV4>:8000.',
+                          style: TextStyle(
+                            color: NavAstraTokens.textMuted,
+                            fontSize: 13,
+                          ),
+                        ),
+                        const SizedBox(height: NavAstraTokens.space16),
+                        AccessibleButton(
+                          label:
+                              _isSaving ? 'Saving...' : 'Save & Test Connection',
+                          icon: Icons.save_rounded,
+                          semanticHint:
+                              'Saves the server URL and checks if the backend responds',
+                          isBusy: _isSaving,
+                          onPressed: _saveAndTest,
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                const SizedBox(height: NavAstraTokens.space24),
+
+                // 2. Voice & Language
+                const NavAstraSectionHeader(
+                  title: 'VOICE & LANGUAGE',
+                  subtitle: 'Spoken guidance language and playback speed',
+                ),
+                Card(
+                  child: Padding(
+                    padding: const EdgeInsets.all(NavAstraTokens.space16),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Wrap(
+                          spacing: NavAstraTokens.space8,
+                          runSpacing: NavAstraTokens.space8,
                           children: AppLanguage.values.map((lang) {
                             final selected = controller.appLanguage == lang;
                             return ChoiceChip(
-                              label: Text(
-                                lang.displayLabel,
-                                style: const TextStyle(
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.w600,
-                                ),
-                              ),
+                              label: Text(lang.displayLabel),
                               selected: selected,
                               onSelected: (_) => controller.updateLanguage(lang),
                             );
                           }).toList(),
                         ),
                         if (controller.ttsWarning != null) ...[
-                          const SizedBox(height: 12),
-                          Text(
-                            controller.ttsWarning!,
-                            style: const TextStyle(
-                              color: AccessibleTheme.warning,
-                              fontSize: 14,
-                              fontWeight: FontWeight.w500,
-                            ),
+                          const SizedBox(height: NavAstraTokens.space12),
+                          StatusBanner(
+                            icon: Icons.record_voice_over_rounded,
+                            tone: StatusBannerTone.warning,
+                            liveRegion: false,
+                            message: controller.ttsWarning!,
                           ),
                         ],
-                        const Divider(
-                          height: 26,
-                          color: AccessibleTheme.surfaceBorder,
+                        const Padding(
+                          padding: EdgeInsets.symmetric(
+                            vertical: NavAstraTokens.space12,
+                          ),
+                          child: Divider(),
                         ),
                         SwitchListTile(
                           contentPadding: EdgeInsets.zero,
+                          secondary: const SettingsIconBadge(
+                            icon: Icons.volume_up_rounded,
+                            color: NavAstraTokens.brandSecondary,
+                          ),
                           title: const Text(
                             'Voice output',
                             style: TextStyle(
-                              fontSize: 17,
+                              fontSize: 16,
                               fontWeight: FontWeight.w600,
                             ),
                           ),
                           subtitle: const Text(
-                            'Speak directions aloud automatically (STOP always interrupts)',
+                            'Speak directions aloud (STOP always interrupts)',
                           ),
                           value: controller.ttsEnabled,
                           onChanged: controller.updateTtsEnabled,
                         ),
-                        const SizedBox(height: 12),
-                        Text(
-                          'Speech Speed',
-                          style: Theme.of(context).textTheme.titleMedium,
+                        const Padding(
+                          padding: EdgeInsets.symmetric(
+                            vertical: NavAstraTokens.space12,
+                          ),
+                          child: Divider(),
                         ),
-                        const SizedBox(height: 10),
+                        const Text(
+                          'Speech Speed',
+                          style: TextStyle(
+                            color: NavAstraTokens.textPrimary,
+                            fontSize: 15,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                        const SizedBox(height: NavAstraTokens.space8),
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             IconButton.filledTonal(
-                              iconSize: 28,
                               style: IconButton.styleFrom(
+                                backgroundColor: NavAstraTokens.surfaceElevated,
                                 minimumSize: const Size(52, 52),
                               ),
                               tooltip: 'Slower speech',
@@ -253,15 +291,17 @@ class _SettingsScreenState extends State<SettingsScreen> {
                                   ),
                                   Text(
                                     controller.speechRate.toStringAsFixed(2),
-                                    style:
-                                        Theme.of(context).textTheme.bodyMedium,
+                                    style: const TextStyle(
+                                      color: NavAstraTokens.textMuted,
+                                      fontSize: 13,
+                                    ),
                                   ),
                                 ],
                               ),
                             ),
                             IconButton.filledTonal(
-                              iconSize: 28,
                               style: IconButton.styleFrom(
+                                backgroundColor: NavAstraTokens.surfaceElevated,
                                 minimumSize: const Size(52, 52),
                               ),
                               tooltip: 'Faster speech',
@@ -276,97 +316,343 @@ class _SettingsScreenState extends State<SettingsScreen> {
                             ),
                           ],
                         ),
-                        const SizedBox(height: 16),
+                        const SizedBox(height: NavAstraTokens.space16),
                         AccessibleButton(
                           label: 'Test Voice',
                           icon: Icons.record_voice_over_rounded,
                           semanticHint:
                               'Plays a sample sentence in ${controller.appLanguage.displayLabel}',
-                          variant: AccessibleButtonVariant.secondary,
+                          variant: AccessibleButtonVariant.tonal,
                           onPressed: () => controller.speakTestPhrase(),
                         ),
                       ],
                     ),
                   ),
                 ),
-                const SizedBox(height: 20),
+                const SizedBox(height: NavAstraTokens.space24),
+
+                // 3. Navigation Preferences
+                const NavAstraSectionHeader(
+                  title: 'NAVIGATION PREFERENCES',
+                  subtitle: 'Automatic direction update frequency',
+                ),
                 Card(
                   child: Padding(
-                    padding: const EdgeInsets.all(18),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
+                    padding: const EdgeInsets.all(NavAstraTokens.space16),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text(
-                          'Guidance Refresh Interval',
-                          style: Theme.of(context).textTheme.titleMedium,
+                        IconButton.filledTonal(
+                          style: IconButton.styleFrom(
+                            backgroundColor: NavAstraTokens.surfaceElevated,
+                            minimumSize: const Size(52, 52),
+                          ),
+                          tooltip: 'Decrease interval',
+                          onPressed: controller.pollIntervalSeconds >
+                                  AppConfig.minPollIntervalSeconds
+                              ? () => controller.updatePollIntervalSeconds(
+                                    controller.pollIntervalSeconds - 1,
+                                  )
+                              : null,
+                          icon: const Icon(Icons.remove_rounded),
                         ),
-                        const SizedBox(height: 12),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            IconButton.filledTonal(
-                              iconSize: 28,
-                              style: IconButton.styleFrom(
-                                minimumSize: const Size(52, 52),
-                              ),
-                              tooltip: 'Decrease interval',
-                              onPressed: controller.pollIntervalSeconds >
-                                      AppConfig.minPollIntervalSeconds
-                                  ? () => controller.updatePollIntervalSeconds(
-                                        controller.pollIntervalSeconds - 1,
-                                      )
-                                  : null,
-                              icon: const Icon(Icons.remove_rounded),
-                            ),
-                            Semantics(
-                              liveRegion: true,
-                              label:
-                                  'Every ${controller.pollIntervalSeconds} seconds',
-                              child: Text(
+                        Semantics(
+                          liveRegion: true,
+                          label:
+                              'Every ${controller.pollIntervalSeconds} seconds',
+                          child: Column(
+                            children: [
+                              Text(
                                 '${controller.pollIntervalSeconds} s',
-                                style:
-                                    Theme.of(context).textTheme.headlineMedium,
+                                style: Theme.of(context).textTheme.headlineMedium,
                               ),
-                            ),
-                            IconButton.filledTonal(
-                              iconSize: 28,
-                              style: IconButton.styleFrom(
-                                minimumSize: const Size(52, 52),
+                              const Text(
+                                'Refresh Interval',
+                                style: TextStyle(
+                                  color: NavAstraTokens.textMuted,
+                                  fontSize: 13,
+                                ),
                               ),
-                              tooltip: 'Increase interval',
-                              onPressed: controller.pollIntervalSeconds <
-                                      AppConfig.maxPollIntervalSeconds
-                                  ? () => controller.updatePollIntervalSeconds(
-                                        controller.pollIntervalSeconds + 1,
-                                      )
-                                  : null,
-                              icon: const Icon(Icons.add_rounded),
-                            ),
-                          ],
-                        ),
-                        const Divider(
-                          height: 28,
-                          color: AccessibleTheme.surfaceBorder,
-                        ),
-                        SwitchListTile(
-                          contentPadding: EdgeInsets.zero,
-                          title: const Text(
-                            'Haptic feedback',
-                            style: TextStyle(
-                              fontSize: 17,
-                              fontWeight: FontWeight.w600,
-                            ),
+                            ],
                           ),
-                          subtitle: const Text(
-                            'Distinct pulses (triple buzz for STOP)',
+                        ),
+                        IconButton.filledTonal(
+                          style: IconButton.styleFrom(
+                            backgroundColor: NavAstraTokens.surfaceElevated,
+                            minimumSize: const Size(52, 52),
                           ),
-                          value: controller.hapticsEnabled,
-                          onChanged: controller.updateHapticsEnabled,
+                          tooltip: 'Increase interval',
+                          onPressed: controller.pollIntervalSeconds <
+                                  AppConfig.maxPollIntervalSeconds
+                              ? () => controller.updatePollIntervalSeconds(
+                                    controller.pollIntervalSeconds + 1,
+                                  )
+                              : null,
+                          icon: const Icon(Icons.add_rounded),
                         ),
                       ],
                     ),
                   ),
                 ),
+                const SizedBox(height: NavAstraTokens.space24),
+
+                // 4. Accessibility
+                const NavAstraSectionHeader(
+                  title: 'ACCESSIBILITY',
+                  subtitle: 'Voice startup and screen reader coordination',
+                ),
+                Card(
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: NavAstraTokens.space16,
+                      vertical: NavAstraTokens.space8,
+                    ),
+                    child: Column(
+                      children: [
+                        SwitchListTile(
+                          contentPadding: EdgeInsets.zero,
+                          secondary: const SettingsIconBadge(
+                            icon: Icons.record_voice_over_rounded,
+                            color: NavAstraTokens.brandSecondary,
+                          ),
+                          title: const Text(
+                            'Auto-start voice greeting',
+                            style: TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                          subtitle: const Text(
+                            'Greet and listen for destination automatically on launch',
+                          ),
+                          value: controller.voiceAutoStart,
+                          onChanged: controller.updateVoiceAutoStart,
+                        ),
+                        const Divider(height: 16),
+                        SwitchListTile(
+                          contentPadding: EdgeInsets.zero,
+                          secondary: const SettingsIconBadge(
+                            icon: Icons.accessibility_new_rounded,
+                            color: NavAstraTokens.brandPrimary,
+                          ),
+                          title: const Text(
+                            'TalkBack-quiet mode',
+                            style: TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                          subtitle: const Text(
+                            'Avoid double speech when TalkBack is ON (lets NavAstra TTS speak alone)',
+                          ),
+                          value: controller.talkBackQuietMode,
+                          onChanged: controller.updateTalkBackQuietMode,
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                const SizedBox(height: NavAstraTokens.space24),
+
+                // 4b. Saved Voice Places
+                const NavAstraSectionHeader(
+                  title: 'SAVED PLACES',
+                  subtitle: 'Used when you say "go home" or "go to college"',
+                ),
+                Card(
+                  child: Padding(
+                    padding: const EdgeInsets.all(NavAstraTokens.space16),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        TextField(
+                          controller: _homeController,
+                          decoration: const InputDecoration(
+                            labelText: 'Home place name / address',
+                            hintText: 'e.g., MVP Colony, Visakhapatnam',
+                            prefixIcon: Icon(Icons.home_rounded),
+                          ),
+                          onSubmitted: (val) =>
+                              controller.updateSavedPlace('home', val),
+                        ),
+                        const SizedBox(height: NavAstraTokens.space12),
+                        TextField(
+                          controller: _collegeController,
+                          decoration: const InputDecoration(
+                            labelText: 'College place name / address',
+                            hintText: 'e.g., GVP College of Engineering',
+                            prefixIcon: Icon(Icons.school_rounded),
+                          ),
+                          onSubmitted: (val) =>
+                              controller.updateSavedPlace('college', val),
+                        ),
+                        const SizedBox(height: NavAstraTokens.space12),
+                        AccessibleButton(
+                          label: 'Save Places',
+                          icon: Icons.bookmark_added_rounded,
+                          variant: AccessibleButtonVariant.tonal,
+                          onPressed: () async {
+                            final messenger = ScaffoldMessenger.of(context);
+                            await controller.updateSavedPlace(
+                              'home',
+                              _homeController.text,
+                            );
+                            await controller.updateSavedPlace(
+                              'college',
+                              _collegeController.text,
+                            );
+                            if (mounted) {
+                              messenger.showSnackBar(
+                                const SnackBar(
+                                  content: Text('Saved voice places updated.'),
+                                ),
+                              );
+                            }
+                          },
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                const SizedBox(height: NavAstraTokens.space24),
+
+                // 5. Camera & Location
+                const NavAstraSectionHeader(
+                  title: 'CAMERA & LOCATION',
+                  subtitle: 'Live sensors and OpenStreetMap routing',
+                ),
+                Card(
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: NavAstraTokens.space16,
+                      vertical: NavAstraTokens.space8,
+                    ),
+                    child: Column(
+                      children: [
+                        SwitchListTile(
+                          contentPadding: EdgeInsets.zero,
+                          secondary: const SettingsIconBadge(
+                            icon: Icons.videocam_rounded,
+                            color: NavAstraTokens.success,
+                          ),
+                          title: const Text(
+                            'Camera frame streaming',
+                            style: TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                          subtitle: const Text(
+                            'Send rear camera JPEG frames to /api/v1/navigate/frame',
+                          ),
+                          value: controller.cameraEnabled,
+                          onChanged: controller.updateCameraEnabled,
+                        ),
+                        const Divider(height: 16),
+                        SwitchListTile(
+                          contentPadding: EdgeInsets.zero,
+                          secondary: const SettingsIconBadge(
+                            icon: Icons.location_on_rounded,
+                            color: NavAstraTokens.brandPrimary,
+                          ),
+                          title: const Text(
+                            'GPS & walking navigation',
+                            style: TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                          subtitle: const Text(
+                            'Live coordinates, free OpenStreetMap routes & "Where Am I"',
+                          ),
+                          value: controller.locationEnabled,
+                          onChanged: controller.updateLocationEnabled,
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                const SizedBox(height: NavAstraTokens.space24),
+
+                // 6. Haptic Feedback
+                const NavAstraSectionHeader(
+                  title: 'HAPTIC FEEDBACK',
+                  subtitle: 'Tactile alerts for noisy streets',
+                ),
+                Card(
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: NavAstraTokens.space16,
+                      vertical: NavAstraTokens.space8,
+                    ),
+                    child: SwitchListTile(
+                      contentPadding: EdgeInsets.zero,
+                      secondary: const SettingsIconBadge(
+                        icon: Icons.vibration_rounded,
+                        color: NavAstraTokens.warning,
+                      ),
+                      title: const Text(
+                        'Haptic feedback',
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                      subtitle: const Text(
+                        'STOP: 3 heavy • LEFT: 2 medium • RIGHT: 1 medium • FORWARD: light tick',
+                      ),
+                      value: controller.hapticsEnabled,
+                      onChanged: controller.updateHapticsEnabled,
+                    ),
+                  ),
+                ),
+                const SizedBox(height: NavAstraTokens.space24),
+
+                // 7. About NavAstra
+                const NavAstraSectionHeader(title: 'ABOUT NAVASTRA'),
+                Card(
+                  child: Padding(
+                    padding: const EdgeInsets.all(NavAstraTokens.space16),
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const NavAstraLogo(size: 48),
+                        const SizedBox(width: NavAstraTokens.space16),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              const Text(
+                                'NavAstra v1.0.0',
+                                style: TextStyle(
+                                  color: NavAstraTokens.textPrimary,
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                              const SizedBox(height: 4),
+                              Text(
+                                'Context-Aware Reinforcement Learning for Vision-Based '
+                                'Navigation Assistance for Visually Impaired Users.',
+                                style: Theme.of(context).textTheme.bodyMedium,
+                              ),
+                              const SizedBox(height: 6),
+                              const Text(
+                                'Walking routes & geocoding powered by OpenStreetMap '
+                                '(Nominatim & OSRM).',
+                                style: TextStyle(
+                                  color: NavAstraTokens.textMuted,
+                                  fontSize: 12,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                const SizedBox(height: NavAstraTokens.space20),
               ],
             ),
           ),

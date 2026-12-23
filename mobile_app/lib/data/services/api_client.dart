@@ -86,7 +86,7 @@ class ApiClient {
         );
 
       final streamed = await _client.send(request).timeout(timeout);
-      final response = await http.Response.fromStream(streamed);
+      final response = await http.Response.fromStream(streamed).timeout(timeout);
       return _decodeResponse(response);
     } on TimeoutException {
       throw const AppException(

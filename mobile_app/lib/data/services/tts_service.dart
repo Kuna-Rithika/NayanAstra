@@ -104,6 +104,12 @@ class TtsService {
   String? get lastWarning => _lastWarning;
   AppLanguage get requestedLanguage => _requestedLanguage;
 
+  /// True when Telugu was requested but TTS fell back to an English voice pack.
+  bool get isUsingEnglishFallback =>
+      _requestedLanguage == AppLanguage.telugu &&
+      _activeLocale != null &&
+      _activeLocale!.startsWith('en');
+
   Future<void> initialize({
     required AppLanguage language,
     required double speechRate,
@@ -136,6 +142,7 @@ class TtsService {
   /// Picks the best installed locale for [language], falling back to English.
   Future<void> configureLanguage(AppLanguage language) async {
     _requestedLanguage = language;
+    _activeLocale = null;
     _lastWarning = null;
     if (!_initialized || !_isAvailable) {
       return;
@@ -211,11 +218,7 @@ class TtsService {
       return false;
     }
 
-    final useEnglishFallback =
-        language == AppLanguage.telugu &&
-        _activeLocale != null &&
-        _activeLocale!.startsWith('en');
-    final text = useEnglishFallback
+    final text = isUsingEnglishFallback
         ? AppLanguage.english.instructionFor(response)
         : language.instructionFor(response);
 
@@ -243,22 +246,50 @@ class TtsService {
     );
   }
 
+  /// Speaks [text] and waits for playback completion (with a safety timeout)
+  /// so hands-free voice listening never records NavAstra's own voice.
+  Future<bool> speakAndWait(
+    String text, {
+    bool interrupt = true,
+    double pitch = 1.0,
+    Duration timeout = const Duration(seconds: 10),
+  }) async {
+    if (!_initialized || !_isAvailable || text.trim().isEmpty) {
+      return false;
+    }
+    try {
+      await _adapter.awaitSpeakCompletion(true);
+      return await _speakInternal(
+        text.trim(),
+        interrupt: interrupt,
+        pitch: pitch,
+      ).timeout(timeout, onTimeout: () => true);
+    } catch (_) {
+      return false;
+    } finally {
+      try {
+        await _adapter.awaitSpeakCompletion(false);
+      } catch (_) {
+        // Safe cleanup.
+      }
+    }
+  }
+
   Future<bool> speakTestPhrase(AppLanguage language) async {
     if (!_initialized || !_isAvailable) {
       return false;
     }
     await configureLanguage(language);
-    final useEnglishFallback =
-        language == AppLanguage.telugu &&
-        _activeLocale != null &&
-        _activeLocale!.startsWith('en');
-    final phrase = useEnglishFallback
+    final phrase = isUsingEnglishFallback
         ? AppLanguage.english.testPhrase
         : language.testPhrase;
     return speakText(phrase, interrupt: true);
   }
 
   Future<bool> repeatLastInstruction() async {
+    if (!_initialized || !_isAvailable) {
+      return false;
+    }
     final text = _lastSpokenText;
     if (text == null || text.isEmpty) {
       return false;

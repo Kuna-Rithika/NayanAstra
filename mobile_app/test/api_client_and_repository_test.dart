@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:typed_data';
 
@@ -207,4 +208,31 @@ void main() {
       ),
     );
   });
+
+  test('ApiClient times out stalled multipart response body stream', () async {
+    final stalledStreamClient = _StalledStreamHttpClient();
+    final client = ApiClient(
+      httpClient: stalledStreamClient,
+      timeout: const Duration(milliseconds: 25),
+    );
+
+    await expectLater(
+      () => client.postMultipartFrame(
+        Uri.parse('http://10.0.2.2:8000/api/v1/navigate/frame'),
+        imageBytes: Uint8List.fromList([0xFF, 0xD8, 0xFF, 0xE0]),
+        filename: 'frame.jpg',
+      ),
+      throwsA(
+        isA<AppException>().having((e) => e.isNetworkError, 'isNetworkError', true),
+      ),
+    );
+  });
+}
+
+class _StalledStreamHttpClient extends http.BaseClient {
+  @override
+  Future<http.StreamedResponse> send(http.BaseRequest request) async {
+    final controller = StreamController<List<int>>();
+    return http.StreamedResponse(controller.stream, 200);
+  }
 }

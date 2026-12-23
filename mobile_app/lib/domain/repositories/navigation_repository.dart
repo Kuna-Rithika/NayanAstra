@@ -15,7 +15,7 @@ abstract interface class NavigationRepository {
     String? sessionId,
   });
 
-  /// Ready for Day 5 Camera integration.
+  /// Uploads a JPEG camera frame for live navigation guidance.
   Future<NavigationResponse> requestDirectionFromFrame({
     required Uint8List imageBytes,
     required String filename,

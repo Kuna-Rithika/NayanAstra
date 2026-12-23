@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:navastra_app/core/theme/accessible_theme.dart';
+import 'package:navastra_app/core/theme/design_tokens.dart';
 import 'package:navastra_app/presentation/controllers/navigation_controller.dart';
 import 'package:navastra_app/presentation/widgets/accessible_button.dart';
 
-/// Displays live FastAPI backend reachability and a quick re-test button.
+/// Clean Pixel-inspired backend connectivity card with animated status indicator.
 class ConnectionStatusCard extends StatelessWidget {
   const ConnectionStatusCard({
     required this.controller,
@@ -14,28 +14,33 @@ class ConnectionStatusCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final (icon, color, title, subtitle) = switch (controller.connectionStatus) {
+    final (icon, color, bgTint, title, subtitle) =
+        switch (controller.connectionStatus) {
       ConnectionStateStatus.connected => (
           Icons.check_circle_rounded,
-          AccessibleTheme.success,
+          NavAstraTokens.success,
+          NavAstraTokens.successSurface,
           'Backend Connected',
           _connectedSubtitle(),
         ),
       ConnectionStateStatus.checking => (
           Icons.sync_rounded,
-          AccessibleTheme.primary,
+          NavAstraTokens.brandPrimary,
+          NavAstraTokens.surfaceTonal,
           'Checking Server...',
           controller.baseUrl,
         ),
       ConnectionStateStatus.disconnected => (
-          Icons.error_rounded,
-          const Color(0xFFF87171),
+          Icons.cloud_off_rounded,
+          NavAstraTokens.criticalBright,
+          NavAstraTokens.criticalSurface,
           'Backend Disconnected',
           controller.connectionError ?? 'Unable to reach ${controller.baseUrl}.',
         ),
       ConnectionStateStatus.unknown => (
-          Icons.help_outline_rounded,
-          AccessibleTheme.warning,
+          Icons.dns_rounded,
+          NavAstraTokens.warning,
+          NavAstraTokens.warningSurface,
           'Not Checked Yet',
           controller.baseUrl,
         ),
@@ -44,35 +49,83 @@ class ConnectionStatusCard extends StatelessWidget {
     final isChecking =
         controller.connectionStatus == ConnectionStateStatus.checking;
 
-    return Card(
+    return AnimatedContainer(
+      duration: NavAstraTokens.animMedium,
+      decoration: BoxDecoration(
+        color: NavAstraTokens.surfaceBase,
+        borderRadius: BorderRadius.circular(NavAstraTokens.radiusLg),
+        border: Border.all(
+          color: controller.connectionStatus == ConnectionStateStatus.connected
+              ? NavAstraTokens.success.withValues(alpha: 0.4)
+              : controller.connectionStatus ==
+                      ConnectionStateStatus.disconnected
+                  ? NavAstraTokens.critical.withValues(alpha: 0.5)
+                  : NavAstraTokens.outlineSubtle,
+          width: 1,
+        ),
+      ),
       child: Padding(
-        padding: const EdgeInsets.all(20),
+        padding: const EdgeInsets.all(NavAstraTokens.space16),
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Semantics(
               liveRegion: true,
               label: '$title. $subtitle',
               child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
-                  Icon(icon, color: color, size: 32),
-                  const SizedBox(width: 14),
+                  Container(
+                    width: 44,
+                    height: 44,
+                    decoration: BoxDecoration(
+                      color: bgTint,
+                      borderRadius:
+                          BorderRadius.circular(NavAstraTokens.radiusSm),
+                    ),
+                    child: isChecking
+                        ? const Padding(
+                            padding: EdgeInsets.all(11),
+                            child: CircularProgressIndicator(strokeWidth: 2.5),
+                          )
+                        : Icon(icon, color: color, size: 24),
+                  ),
+                  const SizedBox(width: NavAstraTokens.space12),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
-                          title,
-                          style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                        Row(
+                          children: [
+                            Container(
+                              width: 8,
+                              height: 8,
+                              decoration: BoxDecoration(
                                 color: color,
-                                fontWeight: FontWeight.w700,
+                                shape: BoxShape.circle,
                               ),
+                            ),
+                            const SizedBox(width: 6),
+                            Expanded(
+                              child: Text(
+                                title,
+                                style: TextStyle(
+                                  color: color,
+                                  fontSize: 15,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                            ),
+                          ],
                         ),
-                        const SizedBox(height: 4),
+                        const SizedBox(height: 2),
                         Text(
                           subtitle,
-                          style: Theme.of(context).textTheme.bodyMedium,
+                          style: const TextStyle(
+                            color: NavAstraTokens.textSecondary,
+                            fontSize: 13,
+                            height: 1.35,
+                          ),
                         ),
                       ],
                     ),
@@ -80,7 +133,7 @@ class ConnectionStatusCard extends StatelessWidget {
                 ],
               ),
             ),
-            const SizedBox(height: 16),
+            const SizedBox(height: NavAstraTokens.space12),
             AccessibleButton(
               label: isChecking ? 'Checking...' : 'Test Connection',
               icon: Icons.wifi_tethering_rounded,

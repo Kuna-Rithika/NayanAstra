@@ -13,5 +13,5 @@ Recorded before starting Day 3:
 
 ## Pending Confirmations (Optional — Can Share Anytime)
 - **Members 1–3 AI specs:** Expected input frame size/FPS (e.g., `640×480` JPEG at 1–2 FPS), any extra outputs beyond `FORWARD`/`LEFT`/`RIGHT`/`STOP` + `obstacles`, and whether the backend will ever need Telugu instructions directly from FastAPI.
-- **Git repository:** Confirm whether to run `git init` in `C:\Users\Public\major project\navastra\`.
+- **Git repository:** Connected to `https://github.com/Kuna-Rithika/NayanAstra.git` on branch `member-4` (`C:\Users\Public\major project\NayanAstra\`).
 - **Physical phone details:** Android version/model for permission & Telugu voice pack checks.

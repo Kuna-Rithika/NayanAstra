@@ -300,6 +300,22 @@ void main() {
         ),
         isFalse,
       );
+      expect(await tts.repeatLastInstruction(), isFalse);
+    });
+
+    test('clears activeLocale when no compatible voice pack is installed',
+        () async {
+      final adapter = FakeTtsAdapter(availableLocales: {'en-IN'});
+      final tts = TtsService(adapter: adapter);
+
+      await tts.initialize(language: AppLanguage.english, speechRate: 0.5);
+      expect(tts.activeLocale, 'en-IN');
+
+      adapter.availableLocales = <String>{};
+      await tts.configureLanguage(AppLanguage.telugu);
+      expect(tts.activeLocale, isNull);
+      expect(tts.isUsingEnglishFallback, isFalse);
+      expect(tts.lastWarning, contains('No compatible voice pack'));
     });
   });
 }

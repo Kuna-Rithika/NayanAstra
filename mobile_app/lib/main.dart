@@ -32,7 +32,11 @@ void main() {
               repository: repository,
               settingsService: settingsService,
             );
-            controller.initialize();
+            controller.initialize().then((_) {
+              if (controller.voiceAutoStart) {
+                controller.startVoiceAssistantFlow();
+              }
+            });
             return controller;
           },
         ),
