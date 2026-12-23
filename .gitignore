@@ -221,3 +221,35 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# NayanAstra local environments
+.venv/
+venv/
+
+# Datasets (large files)
+ObjectDetection/dataset/
+DepthEstimation/dataset/
+
+# YOLO training outputs
+runs/
+ObjectDetection/runs/
+
+# Model weights (large files)
+*.pt
+*.onnx
+
+# Local test images
+bus.jpg
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Secrets
+.env
+
+# Old RL model checkpoints
+ReinforcementLearning/*.zip
+
+# Generated detection output
+ObjectDetection/detections.json
