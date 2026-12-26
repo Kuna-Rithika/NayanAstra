@@ -1,0 +1,2259 @@
+[
+    {
+        "frame_id": 1,
+        "timestamp": 0.0,
+        "obstacle_proximity": {
+            "left": 0.747,
+            "front_left": 0.747,
+            "front": 0.739,
+            "front_right": 0.739,
+            "right": 0.631
+        },
+        "free_space": {
+            "left": 0.0019,
+            "center": 0.0,
+            "right": 0.0241
+        },
+        "road_percentage": 16.41,
+        "sidewalk_percentage": 0.43,
+        "overall_risk": "MEDIUM",
+        "directional_obstacles": {
+            "left": {
+                "track_id": 2,
+                "class": "person",
+                "relative_proximity": 0.747,
+                "collision_risk": "UNKNOWN",
+                "movement": "unknown",
+                "in_navigation_path": false
+            },
+            "front_left": {
+                "track_id": 2,
+                "class": "person",
+                "relative_proximity": 0.747,
+                "collision_risk": "UNKNOWN",
+                "movement": "unknown",
+                "in_navigation_path": false
+            },
+            "front": {
+                "track_id": 3,
+                "class": "person",
+                "relative_proximity": 0.739,
+                "collision_risk": "MEDIUM",
+                "movement": "unknown",
+                "in_navigation_path": true
+            },
+            "front_right": {
+                "track_id": 3,
+                "class": "person",
+                "relative_proximity": 0.739,
+                "collision_risk": "MEDIUM",
+                "movement": "unknown",
+                "in_navigation_path": true
+            },
+            "right": {
+                "track_id": 6,
+                "class": "person",
+                "relative_proximity": 0.631,
+                "collision_risk": "UNKNOWN",
+                "movement": "unknown",
+                "in_navigation_path": false
+            }
+        }
+    },
+    {
+        "frame_id": 6,
+        "timestamp": 0.333,
+        "obstacle_proximity": {
+            "left": 0.807,
+            "front_left": 0.807,
+            "front": 0.711,
+            "front_right": 0.73,
+            "right": 0.73
+        },
+        "free_space": {
+            "left": 0.0,
+            "center": 0.0006,
+            "right": 0.0054
+        },
+        "road_percentage": 15.74,
+        "sidewalk_percentage": 0.1,
+        "overall_risk": "MEDIUM",
+        "directional_obstacles": {
+            "left": {
+                "track_id": 2,
+                "class": "person",
+                "relative_proximity": 0.807,
+                "collision_risk": "MEDIUM",
+                "movement": "uncertain",
+                "in_navigation_path": false
+            },
+            "front_left": {
+                "track_id": 2,
+                "class": "person",
+                "relative_proximity": 0.807,
+                "collision_risk": "MEDIUM",
+                "movement": "uncertain",
+                "in_navigation_path": false
+            },
+            "front": {
+                "track_id": 4,
+                "class": "person",
+                "relative_proximity": 0.711,
+                "collision_risk": "MEDIUM",
+                "movement": "possible_crossing",
+                "in_navigation_path": true
+            },
+            "front_right": {
+                "track_id": 3,
+                "class": "person",
+                "relative_proximity": 0.73,
+                "collision_risk": "MEDIUM",
+                "movement": "possible_crossing",
+                "in_navigation_path": false
+            },
+            "right": {
+                "track_id": 3,
+                "class": "person",
+                "relative_proximity": 0.73,
+                "collision_risk": "MEDIUM",
+                "movement": "possible_crossing",
+                "in_navigation_path": false
+            }
+        }
+    },
+    {
+        "frame_id": 11,
+        "timestamp": 0.667,
+        "obstacle_proximity": {
+            "left": 0.89,
+            "front_left": 0.89,
+            "front": 0.791,
+            "front_right": 0.698,
+            "right": 0.698
+        },
+        "free_space": {
+            "left": 0.0006,
+            "center": 0.0,
+            "right": 0.0771
+        },
+        "road_percentage": 15.34,
+        "sidewalk_percentage": 1.3,
+        "overall_risk": "HIGH",
+        "directional_obstacles": {
+            "left": {
+                "track_id": 2,
+                "class": "person",
+                "relative_proximity": 0.89,
+                "collision_risk": "MEDIUM",
+                "movement": "possibly_approaching",
+                "in_navigation_path": false
+            },
+            "front_left": {
+                "track_id": 2,
+                "class": "person",
+                "relative_proximity": 0.89,
+                "collision_risk": "MEDIUM",
+                "movement": "possibly_approaching",
+                "in_navigation_path": false
+            },
+            "front": {
+                "track_id": 1,
+                "class": "person",
+                "relative_proximity": 0.791,
+                "collision_risk": "HIGH",
+                "movement": "uncertain",
+                "in_navigation_path": true
+            },
+            "front_right": {
+                "track_id": 3,
+                "class": "person",
+                "relative_proximity": 0.698,
+                "collision_risk": "MEDIUM",
+                "movement": "possible_crossing",
+                "in_navigation_path": false
+            },
+            "right": {
+                "track_id": 3,
+                "class": "person",
+                "relative_proximity": 0.698,
+                "collision_risk": "MEDIUM",
+                "movement": "possible_crossing",
+                "in_navigation_path": false
+            }
+        }
+    },
+    {
+        "frame_id": 16,
+        "timestamp": 1.0,
+        "obstacle_proximity": {
+            "left": 0.938,
+            "front_left": 0.938,
+            "front": 0.82,
+            "front_right": 0.655,
+            "right": 0.655
+        },
+        "free_space": {
+            "left": 0.0094,
+            "center": 0.0,
+            "right": 0.0766
+        },
+        "road_percentage": 13.95,
+        "sidewalk_percentage": 1.43,
+        "overall_risk": "HIGH",
+        "directional_obstacles": {
+            "left": {
+                "track_id": 2,
+                "class": "person",
+                "relative_proximity": 0.938,
+                "collision_risk": "MEDIUM",
+                "movement": "uncertain",
+                "in_navigation_path": false
+            },
+            "front_left": {
+                "track_id": 2,
+                "class": "person",
+                "relative_proximity": 0.938,
+                "collision_risk": "MEDIUM",
+                "movement": "uncertain",
+                "in_navigation_path": false
+            },
+            "front": {
+                "track_id": 1,
+                "class": "person",
+                "relative_proximity": 0.82,
+                "collision_risk": "HIGH",
+                "movement": "low_image_motion",
+                "in_navigation_path": true
+            },
+            "front_right": {
+                "track_id": 3,
+                "class": "person",
+                "relative_proximity": 0.655,
+                "collision_risk": "LOW",
+                "movement": "low_image_motion",
+                "in_navigation_path": false
+            },
+            "right": {
+                "track_id": 3,
+                "class": "person",
+                "relative_proximity": 0.655,
+                "collision_risk": "LOW",
+                "movement": "low_image_motion",
+                "in_navigation_path": false
+            }
+        }
+    },
+    {
+        "frame_id": 21,
+        "timestamp": 1.333,
+        "obstacle_proximity": {
+            "left": 0.96,
+            "front_left": 0.96,
+            "front": 0.814,
+            "front_right": 0.608,
+            "right": 0.608
+        },
+        "free_space": {
+            "left": 0.001,
+            "center": 0.0,
+            "right": 0.0575
+        },
+        "road_percentage": 12.25,
+        "sidewalk_percentage": 0.98,
+        "overall_risk": "HIGH",
+        "directional_obstacles": {
+            "left": {
+                "track_id": 2,
+                "class": "person",
+                "relative_proximity": 0.96,
+                "collision_risk": "MEDIUM",
+                "movement": "possible_crossing",
+                "in_navigation_path": false
+            },
+            "front_left": {
+                "track_id": 2,
+                "class": "person",
+                "relative_proximity": 0.96,
+                "collision_risk": "MEDIUM",
+                "movement": "possible_crossing",
+                "in_navigation_path": false
+            },
+            "front": {
+                "track_id": 1,
+                "class": "person",
+                "relative_proximity": 0.814,
+                "collision_risk": "HIGH",
+                "movement": "uncertain",
+                "in_navigation_path": true
+            },
+            "front_right": {
+                "track_id": 3,
+                "class": "person",
+                "relative_proximity": 0.608,
+                "collision_risk": "UNKNOWN",
+                "movement": "uncertain",
+                "in_navigation_path": false
+            },
+            "right": {
+                "track_id": 3,
+                "class": "person",
+                "relative_proximity": 0.608,
+                "collision_risk": "UNKNOWN",
+                "movement": "uncertain",
+                "in_navigation_path": false
+            }
+        }
+    },
+    {
+        "frame_id": 26,
+        "timestamp": 1.667,
+        "obstacle_proximity": {
+            "left": 0.938,
+            "front_left": 0.938,
+            "front": 0.802,
+            "front_right": 0.53,
+            "right": 0.53
+        },
+        "free_space": {
+            "left": 0.0,
+            "center": 0.0,
+            "right": 0.0444
+        },
+        "road_percentage": 10.77,
+        "sidewalk_percentage": 0.74,
+        "overall_risk": "HIGH",
+        "directional_obstacles": {
+            "left": {
+                "track_id": 2,
+                "class": "person",
+                "relative_proximity": 0.938,
+                "collision_risk": "MEDIUM",
+                "movement": "low_image_motion",
+                "in_navigation_path": false
+            },
+            "front_left": {
+                "track_id": 2,
+                "class": "person",
+                "relative_proximity": 0.938,
+                "collision_risk": "MEDIUM",
+                "movement": "low_image_motion",
+                "in_navigation_path": false
+            },
+            "front": {
+                "track_id": 1,
+                "class": "person",
+                "relative_proximity": 0.802,
+                "collision_risk": "HIGH",
+                "movement": "possible_crossing",
+                "in_navigation_path": true
+            },
+            "front_right": {
+                "track_id": 3,
+                "class": "person",
+                "relative_proximity": 0.53,
+                "collision_risk": "UNKNOWN",
+                "movement": "uncertain",
+                "in_navigation_path": false
+            },
+            "right": {
+                "track_id": 3,
+                "class": "person",
+                "relative_proximity": 0.53,
+                "collision_risk": "UNKNOWN",
+                "movement": "uncertain",
+                "in_navigation_path": false
+            }
+        }
+    },
+    {
+        "frame_id": 31,
+        "timestamp": 2.0,
+        "obstacle_proximity": {
+            "left": 0.523,
+            "front_left": 0.523,
+            "front": 0.447,
+            "front_right": 0.405,
+            "right": 0.957
+        },
+        "free_space": {
+            "left": 0.0,
+            "center": 0.0,
+            "right": 0.0
+        },
+        "road_percentage": 7.05,
+        "sidewalk_percentage": 0.0,
+        "overall_risk": "MEDIUM",
+        "directional_obstacles": {
+            "left": {
+                "track_id": 2,
+                "class": "person",
+                "relative_proximity": 0.523,
+                "collision_risk": "LOW",
+                "movement": "possibly_moving_away",
+                "in_navigation_path": false
+            },
+            "front_left": {
+                "track_id": 2,
+                "class": "person",
+                "relative_proximity": 0.523,
+                "collision_risk": "LOW",
+                "movement": "possibly_moving_away",
+                "in_navigation_path": false
+            },
+            "front": {
+                "track_id": 1,
+                "class": "person",
+                "relative_proximity": 0.447,
+                "collision_risk": "UNKNOWN",
+                "movement": "uncertain",
+                "in_navigation_path": true
+            },
+            "front_right": {
+                "track_id": 8,
+                "class": "person",
+                "relative_proximity": 0.405,
+                "collision_risk": "UNKNOWN",
+                "movement": "uncertain",
+                "in_navigation_path": true
+            },
+            "right": {
+                "track_id": 20,
+                "class": "person",
+                "relative_proximity": 0.957,
+                "collision_risk": "MEDIUM",
+                "movement": "unknown",
+                "in_navigation_path": false
+            }
+        }
+    },
+    {
+        "frame_id": 36,
+        "timestamp": 2.333,
+        "obstacle_proximity": {
+            "left": 0.333,
+            "front_left": 0.332,
+            "front": 0.792,
+            "front_right": 0.792,
+            "right": 0.792
+        },
+        "free_space": {
+            "left": 0.0,
+            "center": 0.0,
+            "right": 0.0
+        },
+        "road_percentage": 1.35,
+        "sidewalk_percentage": 0.0,
+        "overall_risk": "HIGH",
+        "directional_obstacles": {
+            "left": {
+                "track_id": 2,
+                "class": "person",
+                "relative_proximity": 0.333,
+                "collision_risk": "LOW",
+                "movement": "possibly_moving_away",
+                "in_navigation_path": false
+            },
+            "front_left": {
+                "track_id": 1,
+                "class": "person",
+                "relative_proximity": 0.332,
+                "collision_risk": "UNKNOWN",
+                "movement": "uncertain",
+                "in_navigation_path": true
+            },
+            "front": {
+                "track_id": 21,
+                "class": "person",
+                "relative_proximity": 0.792,
+                "collision_risk": "HIGH",
+                "movement": "unknown",
+                "in_navigation_path": true
+            },
+            "front_right": {
+                "track_id": 21,
+                "class": "person",
+                "relative_proximity": 0.792,
+                "collision_risk": "HIGH",
+                "movement": "unknown",
+                "in_navigation_path": true
+            },
+            "right": {
+                "track_id": 21,
+                "class": "person",
+                "relative_proximity": 0.792,
+                "collision_risk": "HIGH",
+                "movement": "unknown",
+                "in_navigation_path": true
+            }
+        }
+    },
+    {
+        "frame_id": 41,
+        "timestamp": 2.667,
+        "obstacle_proximity": {
+            "left": 0.311,
+            "front_left": 0.311,
+            "front": 0.27,
+            "front_right": 0.27,
+            "right": 0.159
+        },
+        "free_space": {
+            "left": 0.0,
+            "center": 0.0134,
+            "right": 0.1478
+        },
+        "road_percentage": 6.79,
+        "sidewalk_percentage": 2.69,
+        "overall_risk": "UNKNOWN",
+        "directional_obstacles": {
+            "left": {
+                "track_id": 1,
+                "class": "person",
+                "relative_proximity": 0.311,
+                "collision_risk": "UNKNOWN",
+                "movement": "uncertain",
+                "in_navigation_path": false
+            },
+            "front_left": {
+                "track_id": 1,
+                "class": "person",
+                "relative_proximity": 0.311,
+                "collision_risk": "UNKNOWN",
+                "movement": "uncertain",
+                "in_navigation_path": false
+            },
+            "front": {
+                "track_id": 8,
+                "class": "person",
+                "relative_proximity": 0.27,
+                "collision_risk": "UNKNOWN",
+                "movement": "uncertain",
+                "in_navigation_path": true
+            },
+            "front_right": {
+                "track_id": 8,
+                "class": "person",
+                "relative_proximity": 0.27,
+                "collision_risk": "UNKNOWN",
+                "movement": "uncertain",
+                "in_navigation_path": true
+            },
+            "right": {
+                "track_id": 22,
+                "class": "person",
+                "relative_proximity": 0.159,
+                "collision_risk": "UNKNOWN",
+                "movement": "unknown",
+                "in_navigation_path": false
+            }
+        }
+    },
+    {
+        "frame_id": 46,
+        "timestamp": 3.0,
+        "obstacle_proximity": {
+            "left": 0.954,
+            "front_left": 0.954,
+            "front": 0.861,
+            "front_right": 0.861,
+            "right": 0.757
+        },
+        "free_space": {
+            "left": 0.0,
+            "center": 0.0129,
+            "right": 0.1008
+        },
+        "road_percentage": 5.23,
+        "sidewalk_percentage": 1.9,
+        "overall_risk": "HIGH",
+        "directional_obstacles": {
+            "left": {
+                "track_id": 1,
+                "class": "person",
+                "relative_proximity": 0.954,
+                "collision_risk": "MEDIUM",
+                "movement": "possibly_approaching",
+                "in_navigation_path": false
+            },
+            "front_left": {
+                "track_id": 1,
+                "class": "person",
+                "relative_proximity": 0.954,
+                "collision_risk": "MEDIUM",
+                "movement": "possibly_approaching",
+                "in_navigation_path": false
+            },
+            "front": {
+                "track_id": 8,
+                "class": "person",
+                "relative_proximity": 0.861,
+                "collision_risk": "HIGH",
+                "movement": "possibly_approaching",
+                "in_navigation_path": true
+            },
+            "front_right": {
+                "track_id": 8,
+                "class": "person",
+                "relative_proximity": 0.861,
+                "collision_risk": "HIGH",
+                "movement": "possibly_approaching",
+                "in_navigation_path": true
+            },
+            "right": {
+                "track_id": 22,
+                "class": "person",
+                "relative_proximity": 0.757,
+                "collision_risk": "MEDIUM",
+                "movement": "possibly_approaching",
+                "in_navigation_path": false
+            }
+        }
+    },
+    {
+        "frame_id": 51,
+        "timestamp": 3.333,
+        "obstacle_proximity": {
+            "left": 0.931,
+            "front_left": 0.931,
+            "front": 0.796,
+            "front_right": 0.347,
+            "right": 0.657
+        },
+        "free_space": {
+            "left": 0.0,
+            "center": 0.013,
+            "right": 0.0692
+        },
+        "road_percentage": 5.22,
+        "sidewalk_percentage": 1.37,
+        "overall_risk": "HIGH",
+        "directional_obstacles": {
+            "left": {
+                "track_id": 1,
+                "class": "person",
+                "relative_proximity": 0.931,
+                "collision_risk": "MEDIUM",
+                "movement": "low_image_motion",
+                "in_navigation_path": false
+            },
+            "front_left": {
+                "track_id": 1,
+                "class": "person",
+                "relative_proximity": 0.931,
+                "collision_risk": "MEDIUM",
+                "movement": "low_image_motion",
+                "in_navigation_path": false
+            },
+            "front": {
+                "track_id": 8,
+                "class": "person",
+                "relative_proximity": 0.796,
+                "collision_risk": "HIGH",
+                "movement": "uncertain",
+                "in_navigation_path": true
+            },
+            "front_right": {
+                "track_id": 4,
+                "class": "person",
+                "relative_proximity": 0.347,
+                "collision_risk": "UNKNOWN",
+                "movement": "uncertain",
+                "in_navigation_path": true
+            },
+            "right": {
+                "track_id": 22,
+                "class": "person",
+                "relative_proximity": 0.657,
+                "collision_risk": "UNKNOWN",
+                "movement": "uncertain",
+                "in_navigation_path": false
+            }
+        }
+    },
+    {
+        "frame_id": 56,
+        "timestamp": 3.667,
+        "obstacle_proximity": {
+            "left": 0.963,
+            "front_left": 0.963,
+            "front": 0.74,
+            "front_right": 0.598,
+            "right": 0.598
+        },
+        "free_space": {
+            "left": 0.0,
+            "center": 0.0,
+            "right": 0.0
+        },
+        "road_percentage": 6.13,
+        "sidewalk_percentage": 0.0,
+        "overall_risk": "MEDIUM",
+        "directional_obstacles": {
+            "left": {
+                "track_id": 1,
+                "class": "person",
+                "relative_proximity": 0.963,
+                "collision_risk": "MEDIUM",
+                "movement": "uncertain",
+                "in_navigation_path": false
+            },
+            "front_left": {
+                "track_id": 1,
+                "class": "person",
+                "relative_proximity": 0.963,
+                "collision_risk": "MEDIUM",
+                "movement": "uncertain",
+                "in_navigation_path": false
+            },
+            "front": {
+                "track_id": 8,
+                "class": "person",
+                "relative_proximity": 0.74,
+                "collision_risk": "MEDIUM",
+                "movement": "uncertain",
+                "in_navigation_path": true
+            },
+            "front_right": {
+                "track_id": 22,
+                "class": "person",
+                "relative_proximity": 0.598,
+                "collision_risk": "UNKNOWN",
+                "movement": "uncertain",
+                "in_navigation_path": false
+            },
+            "right": {
+                "track_id": 22,
+                "class": "person",
+                "relative_proximity": 0.598,
+                "collision_risk": "UNKNOWN",
+                "movement": "uncertain",
+                "in_navigation_path": false
+            }
+        }
+    },
+    {
+        "frame_id": 61,
+        "timestamp": 4.0,
+        "obstacle_proximity": {
+            "left": 0.938,
+            "front_left": 0.938,
+            "front": 0.461,
+            "front_right": 0.72,
+            "right": 0.72
+        },
+        "free_space": {
+            "left": 0.0,
+            "center": 0.0,
+            "right": 0.0
+        },
+        "road_percentage": 5.15,
+        "sidewalk_percentage": 0.0,
+        "overall_risk": "HIGH",
+        "directional_obstacles": {
+            "left": {
+                "track_id": 8,
+                "class": "person",
+                "relative_proximity": 0.938,
+                "collision_risk": "HIGH",
+                "movement": "uncertain",
+                "in_navigation_path": true
+            },
+            "front_left": {
+                "track_id": 8,
+                "class": "person",
+                "relative_proximity": 0.938,
+                "collision_risk": "HIGH",
+                "movement": "uncertain",
+                "in_navigation_path": true
+            },
+            "front": {
+                "track_id": 43,
+                "class": "person",
+                "relative_proximity": 0.461,
+                "collision_risk": "UNKNOWN",
+                "movement": "unknown",
+                "in_navigation_path": true
+            },
+            "front_right": {
+                "track_id": 22,
+                "class": "person",
+                "relative_proximity": 0.72,
+                "collision_risk": "MEDIUM",
+                "movement": "possibly_approaching",
+                "in_navigation_path": false
+            },
+            "right": {
+                "track_id": 22,
+                "class": "person",
+                "relative_proximity": 0.72,
+                "collision_risk": "MEDIUM",
+                "movement": "possibly_approaching",
+                "in_navigation_path": false
+            }
+        }
+    },
+    {
+        "frame_id": 66,
+        "timestamp": 4.333,
+        "obstacle_proximity": {
+            "left": 0.944,
+            "front_left": 0.944,
+            "front": 0.412,
+            "front_right": 0.682,
+            "right": 0.682
+        },
+        "free_space": {
+            "left": 0.0,
+            "center": 0.0,
+            "right": 0.0
+        },
+        "road_percentage": 4.22,
+        "sidewalk_percentage": 0.0,
+        "overall_risk": "MEDIUM",
+        "directional_obstacles": {
+            "left": {
+                "track_id": 8,
+                "class": "person",
+                "relative_proximity": 0.944,
+                "collision_risk": "MEDIUM",
+                "movement": "uncertain",
+                "in_navigation_path": false
+            },
+            "front_left": {
+                "track_id": 8,
+                "class": "person",
+                "relative_proximity": 0.944,
+                "collision_risk": "MEDIUM",
+                "movement": "uncertain",
+                "in_navigation_path": false
+            },
+            "front": {
+                "track_id": 43,
+                "class": "person",
+                "relative_proximity": 0.412,
+                "collision_risk": "UNKNOWN",
+                "movement": "uncertain",
+                "in_navigation_path": true
+            },
+            "front_right": {
+                "track_id": 22,
+                "class": "person",
+                "relative_proximity": 0.682,
+                "collision_risk": "UNKNOWN",
+                "movement": "uncertain",
+                "in_navigation_path": false
+            },
+            "right": {
+                "track_id": 22,
+                "class": "person",
+                "relative_proximity": 0.682,
+                "collision_risk": "UNKNOWN",
+                "movement": "uncertain",
+                "in_navigation_path": false
+            }
+        }
+    },
+    {
+        "frame_id": 71,
+        "timestamp": 4.667,
+        "obstacle_proximity": {
+            "left": 0.511,
+            "front_left": 0.511,
+            "front": 0.511,
+            "front_right": 0.948,
+            "right": 0.948
+        },
+        "free_space": {
+            "left": 0.0012,
+            "center": 0.0,
+            "right": 0.0
+        },
+        "road_percentage": 4.62,
+        "sidewalk_percentage": 0.02,
+        "overall_risk": "MEDIUM",
+        "directional_obstacles": {
+            "left": {
+                "track_id": 43,
+                "class": "person",
+                "relative_proximity": 0.511,
+                "collision_risk": "MEDIUM",
+                "movement": "uncertain",
+                "in_navigation_path": true
+            },
+            "front_left": {
+                "track_id": 43,
+                "class": "person",
+                "relative_proximity": 0.511,
+                "collision_risk": "MEDIUM",
+                "movement": "uncertain",
+                "in_navigation_path": true
+            },
+            "front": {
+                "track_id": 43,
+                "class": "person",
+                "relative_proximity": 0.511,
+                "collision_risk": "MEDIUM",
+                "movement": "uncertain",
+                "in_navigation_path": true
+            },
+            "front_right": {
+                "track_id": 22,
+                "class": "person",
+                "relative_proximity": 0.948,
+                "collision_risk": "MEDIUM",
+                "movement": "uncertain",
+                "in_navigation_path": false
+            },
+            "right": {
+                "track_id": 22,
+                "class": "person",
+                "relative_proximity": 0.948,
+                "collision_risk": "MEDIUM",
+                "movement": "uncertain",
+                "in_navigation_path": false
+            }
+        }
+    },
+    {
+        "frame_id": 76,
+        "timestamp": 5.0,
+        "obstacle_proximity": {
+            "left": 0.885,
+            "front_left": 0.885,
+            "front": 0.885,
+            "front_right": 0.839,
+            "right": 0.848
+        },
+        "free_space": {
+            "left": 0.0,
+            "center": 0.0,
+            "right": 0.0
+        },
+        "road_percentage": 6.88,
+        "sidewalk_percentage": 0.0,
+        "overall_risk": "HIGH",
+        "directional_obstacles": {
+            "left": {
+                "track_id": 43,
+                "class": "person",
+                "relative_proximity": 0.885,
+                "collision_risk": "HIGH",
+                "movement": "uncertain",
+                "in_navigation_path": true
+            },
+            "front_left": {
+                "track_id": 43,
+                "class": "person",
+                "relative_proximity": 0.885,
+                "collision_risk": "HIGH",
+                "movement": "uncertain",
+                "in_navigation_path": true
+            },
+            "front": {
+                "track_id": 43,
+                "class": "person",
+                "relative_proximity": 0.885,
+                "collision_risk": "HIGH",
+                "movement": "uncertain",
+                "in_navigation_path": true
+            },
+            "front_right": {
+                "track_id": 36,
+                "class": "person",
+                "relative_proximity": 0.839,
+                "collision_risk": "HIGH",
+                "movement": "uncertain",
+                "in_navigation_path": true
+            },
+            "right": {
+                "track_id": 22,
+                "class": "person",
+                "relative_proximity": 0.848,
+                "collision_risk": "MEDIUM",
+                "movement": "possibly_moving_away",
+                "in_navigation_path": false
+            }
+        }
+    },
+    {
+        "frame_id": 81,
+        "timestamp": 5.333,
+        "obstacle_proximity": {
+            "left": 0.968,
+            "front_left": 0.968,
+            "front": 0.911,
+            "front_right": 0.914,
+            "right": 0.914
+        },
+        "free_space": {
+            "left": 0.0,
+            "center": 0.0,
+            "right": 0.0
+        },
+        "road_percentage": 7.49,
+        "sidewalk_percentage": 0.0,
+        "overall_risk": "HIGH",
+        "directional_obstacles": {
+            "left": {
+                "track_id": 43,
+                "class": "person",
+                "relative_proximity": 0.968,
+                "collision_risk": "MEDIUM",
+                "movement": "uncertain",
+                "in_navigation_path": false
+            },
+            "front_left": {
+                "track_id": 43,
+                "class": "person",
+                "relative_proximity": 0.968,
+                "collision_risk": "MEDIUM",
+                "movement": "uncertain",
+                "in_navigation_path": false
+            },
+            "front": {
+                "track_id": 36,
+                "class": "person",
+                "relative_proximity": 0.911,
+                "collision_risk": "HIGH",
+                "movement": "possibly_approaching",
+                "in_navigation_path": true
+            },
+            "front_right": {
+                "track_id": 17,
+                "class": "person",
+                "relative_proximity": 0.914,
+                "collision_risk": "MEDIUM",
+                "movement": "uncertain",
+                "in_navigation_path": false
+            },
+            "right": {
+                "track_id": 17,
+                "class": "person",
+                "relative_proximity": 0.914,
+                "collision_risk": "MEDIUM",
+                "movement": "uncertain",
+                "in_navigation_path": false
+            }
+        }
+    },
+    {
+        "frame_id": 86,
+        "timestamp": 5.667,
+        "obstacle_proximity": {
+            "left": 0.967,
+            "front_left": 0.967,
+            "front": 0.916,
+            "front_right": 0.916,
+            "right": 0.883
+        },
+        "free_space": {
+            "left": 0.0026,
+            "center": 0.0,
+            "right": 0.0
+        },
+        "road_percentage": 6.77,
+        "sidewalk_percentage": 0.04,
+        "overall_risk": "HIGH",
+        "directional_obstacles": {
+            "left": {
+                "track_id": 43,
+                "class": "person",
+                "relative_proximity": 0.967,
+                "collision_risk": "MEDIUM",
+                "movement": "uncertain",
+                "in_navigation_path": false
+            },
+            "front_left": {
+                "track_id": 43,
+                "class": "person",
+                "relative_proximity": 0.967,
+                "collision_risk": "MEDIUM",
+                "movement": "uncertain",
+                "in_navigation_path": false
+            },
+            "front": {
+                "track_id": 36,
+                "class": "person",
+                "relative_proximity": 0.916,
+                "collision_risk": "HIGH",
+                "movement": "uncertain",
+                "in_navigation_path": true
+            },
+            "front_right": {
+                "track_id": 36,
+                "class": "person",
+                "relative_proximity": 0.916,
+                "collision_risk": "HIGH",
+                "movement": "uncertain",
+                "in_navigation_path": true
+            },
+            "right": {
+                "track_id": 22,
+                "class": "person",
+                "relative_proximity": 0.883,
+                "collision_risk": "MEDIUM",
+                "movement": "possibly_approaching",
+                "in_navigation_path": false
+            }
+        }
+    },
+    {
+        "frame_id": 91,
+        "timestamp": 6.0,
+        "obstacle_proximity": {
+            "left": 0.717,
+            "front_left": 0.934,
+            "front": 0.934,
+            "front_right": 0.942,
+            "right": 0.942
+        },
+        "free_space": {
+            "left": 0.0,
+            "center": 0.0,
+            "right": 0.0067
+        },
+        "road_percentage": 6.14,
+        "sidewalk_percentage": 0.11,
+        "overall_risk": "HIGH",
+        "directional_obstacles": {
+            "left": {
+                "track_id": 43,
+                "class": "person",
+                "relative_proximity": 0.717,
+                "collision_risk": "LOW",
+                "movement": "possibly_moving_away",
+                "in_navigation_path": false
+            },
+            "front_left": {
+                "track_id": 36,
+                "class": "person",
+                "relative_proximity": 0.934,
+                "collision_risk": "HIGH",
+                "movement": "uncertain",
+                "in_navigation_path": true
+            },
+            "front": {
+                "track_id": 36,
+                "class": "person",
+                "relative_proximity": 0.934,
+                "collision_risk": "HIGH",
+                "movement": "uncertain",
+                "in_navigation_path": true
+            },
+            "front_right": {
+                "track_id": 17,
+                "class": "person",
+                "relative_proximity": 0.942,
+                "collision_risk": "MEDIUM",
+                "movement": "uncertain",
+                "in_navigation_path": false
+            },
+            "right": {
+                "track_id": 17,
+                "class": "person",
+                "relative_proximity": 0.942,
+                "collision_risk": "MEDIUM",
+                "movement": "uncertain",
+                "in_navigation_path": false
+            }
+        }
+    },
+    {
+        "frame_id": 96,
+        "timestamp": 6.333,
+        "obstacle_proximity": {
+            "left": 0.484,
+            "front_left": 0.908,
+            "front": 0.908,
+            "front_right": 0.968,
+            "right": 0.968
+        },
+        "free_space": {
+            "left": 0.0,
+            "center": 0.0,
+            "right": 0.0
+        },
+        "road_percentage": 3.63,
+        "sidewalk_percentage": 0.0,
+        "overall_risk": "HIGH",
+        "directional_obstacles": {
+            "left": {
+                "track_id": 67,
+                "class": "person",
+                "relative_proximity": 0.484,
+                "collision_risk": "UNKNOWN",
+                "movement": "uncertain",
+                "in_navigation_path": false
+            },
+            "front_left": {
+                "track_id": 36,
+                "class": "person",
+                "relative_proximity": 0.908,
+                "collision_risk": "HIGH",
+                "movement": "uncertain",
+                "in_navigation_path": true
+            },
+            "front": {
+                "track_id": 36,
+                "class": "person",
+                "relative_proximity": 0.908,
+                "collision_risk": "HIGH",
+                "movement": "uncertain",
+                "in_navigation_path": true
+            },
+            "front_right": {
+                "track_id": 17,
+                "class": "person",
+                "relative_proximity": 0.968,
+                "collision_risk": "MEDIUM",
+                "movement": "uncertain",
+                "in_navigation_path": false
+            },
+            "right": {
+                "track_id": 17,
+                "class": "person",
+                "relative_proximity": 0.968,
+                "collision_risk": "MEDIUM",
+                "movement": "uncertain",
+                "in_navigation_path": false
+            }
+        }
+    },
+    {
+        "frame_id": 101,
+        "timestamp": 6.667,
+        "obstacle_proximity": {
+            "left": 0.948,
+            "front_left": 0.948,
+            "front": 0.948,
+            "front_right": 0.939,
+            "right": 0.939
+        },
+        "free_space": {
+            "left": 0.0,
+            "center": 0.0,
+            "right": 0.0004
+        },
+        "road_percentage": 3.21,
+        "sidewalk_percentage": 0.01,
+        "overall_risk": "HIGH",
+        "directional_obstacles": {
+            "left": {
+                "track_id": 36,
+                "class": "person",
+                "relative_proximity": 0.948,
+                "collision_risk": "HIGH",
+                "movement": "uncertain",
+                "in_navigation_path": true
+            },
+            "front_left": {
+                "track_id": 36,
+                "class": "person",
+                "relative_proximity": 0.948,
+                "collision_risk": "HIGH",
+                "movement": "uncertain",
+                "in_navigation_path": true
+            },
+            "front": {
+                "track_id": 36,
+                "class": "person",
+                "relative_proximity": 0.948,
+                "collision_risk": "HIGH",
+                "movement": "uncertain",
+                "in_navigation_path": true
+            },
+            "front_right": {
+                "track_id": 17,
+                "class": "person",
+                "relative_proximity": 0.939,
+                "collision_risk": "HIGH",
+                "movement": "uncertain",
+                "in_navigation_path": true
+            },
+            "right": {
+                "track_id": 17,
+                "class": "person",
+                "relative_proximity": 0.939,
+                "collision_risk": "HIGH",
+                "movement": "uncertain",
+                "in_navigation_path": true
+            }
+        }
+    },
+    {
+        "frame_id": 106,
+        "timestamp": 7.0,
+        "obstacle_proximity": {
+            "left": 0.917,
+            "front_left": 0.917,
+            "front": 0.938,
+            "front_right": 0.938,
+            "right": 0.938
+        },
+        "free_space": {
+            "left": 0.0,
+            "center": 0.0,
+            "right": 0.0
+        },
+        "road_percentage": 0.38,
+        "sidewalk_percentage": 0.0,
+        "overall_risk": "HIGH",
+        "directional_obstacles": {
+            "left": {
+                "track_id": 36,
+                "class": "person",
+                "relative_proximity": 0.917,
+                "collision_risk": "HIGH",
+                "movement": "uncertain",
+                "in_navigation_path": true
+            },
+            "front_left": {
+                "track_id": 36,
+                "class": "person",
+                "relative_proximity": 0.917,
+                "collision_risk": "HIGH",
+                "movement": "uncertain",
+                "in_navigation_path": true
+            },
+            "front": {
+                "track_id": 17,
+                "class": "person",
+                "relative_proximity": 0.938,
+                "collision_risk": "HIGH",
+                "movement": "uncertain",
+                "in_navigation_path": true
+            },
+            "front_right": {
+                "track_id": 17,
+                "class": "person",
+                "relative_proximity": 0.938,
+                "collision_risk": "HIGH",
+                "movement": "uncertain",
+                "in_navigation_path": true
+            },
+            "right": {
+                "track_id": 17,
+                "class": "person",
+                "relative_proximity": 0.938,
+                "collision_risk": "HIGH",
+                "movement": "uncertain",
+                "in_navigation_path": true
+            }
+        }
+    },
+    {
+        "frame_id": 111,
+        "timestamp": 7.333,
+        "obstacle_proximity": {
+            "left": 0.907,
+            "front_left": 0.907,
+            "front": 0.927,
+            "front_right": 0.927,
+            "right": 0.927
+        },
+        "free_space": {
+            "left": 0.0,
+            "center": 0.0,
+            "right": 0.0
+        },
+        "road_percentage": 2.45,
+        "sidewalk_percentage": 0.0,
+        "overall_risk": "HIGH",
+        "directional_obstacles": {
+            "left": {
+                "track_id": 36,
+                "class": "person",
+                "relative_proximity": 0.907,
+                "collision_risk": "HIGH",
+                "movement": "uncertain",
+                "in_navigation_path": true
+            },
+            "front_left": {
+                "track_id": 36,
+                "class": "person",
+                "relative_proximity": 0.907,
+                "collision_risk": "HIGH",
+                "movement": "uncertain",
+                "in_navigation_path": true
+            },
+            "front": {
+                "track_id": 17,
+                "class": "person",
+                "relative_proximity": 0.927,
+                "collision_risk": "HIGH",
+                "movement": "uncertain",
+                "in_navigation_path": true
+            },
+            "front_right": {
+                "track_id": 17,
+                "class": "person",
+                "relative_proximity": 0.927,
+                "collision_risk": "HIGH",
+                "movement": "uncertain",
+                "in_navigation_path": true
+            },
+            "right": {
+                "track_id": 17,
+                "class": "person",
+                "relative_proximity": 0.927,
+                "collision_risk": "HIGH",
+                "movement": "uncertain",
+                "in_navigation_path": true
+            }
+        }
+    },
+    {
+        "frame_id": 116,
+        "timestamp": 7.667,
+        "obstacle_proximity": {
+            "left": 0.988,
+            "front_left": 0.865,
+            "front": 0.865,
+            "front_right": 0.865,
+            "right": 0.865
+        },
+        "free_space": {
+            "left": 0.0,
+            "center": 0.0,
+            "right": 0.0038
+        },
+        "road_percentage": 4.08,
+        "sidewalk_percentage": 0.06,
+        "overall_risk": "HIGH",
+        "directional_obstacles": {
+            "left": {
+                "track_id": 36,
+                "class": "person",
+                "relative_proximity": 0.988,
+                "collision_risk": "MEDIUM",
+                "movement": "uncertain",
+                "in_navigation_path": false
+            },
+            "front_left": {
+                "track_id": 17,
+                "class": "person",
+                "relative_proximity": 0.865,
+                "collision_risk": "HIGH",
+                "movement": "uncertain",
+                "in_navigation_path": true
+            },
+            "front": {
+                "track_id": 17,
+                "class": "person",
+                "relative_proximity": 0.865,
+                "collision_risk": "HIGH",
+                "movement": "uncertain",
+                "in_navigation_path": true
+            },
+            "front_right": {
+                "track_id": 17,
+                "class": "person",
+                "relative_proximity": 0.865,
+                "collision_risk": "HIGH",
+                "movement": "uncertain",
+                "in_navigation_path": true
+            },
+            "right": {
+                "track_id": 17,
+                "class": "person",
+                "relative_proximity": 0.865,
+                "collision_risk": "HIGH",
+                "movement": "uncertain",
+                "in_navigation_path": true
+            }
+        }
+    },
+    {
+        "frame_id": 121,
+        "timestamp": 8.0,
+        "obstacle_proximity": {
+            "left": 0.318,
+            "front_left": 0.318,
+            "front": 0.318,
+            "front_right": 0.274,
+            "right": 0.274
+        },
+        "free_space": {
+            "left": 0.0,
+            "center": 0.0,
+            "right": 0.0124
+        },
+        "road_percentage": 8.77,
+        "sidewalk_percentage": 0.21,
+        "overall_risk": "UNKNOWN",
+        "directional_obstacles": {
+            "left": {
+                "track_id": 17,
+                "class": "person",
+                "relative_proximity": 0.318,
+                "collision_risk": "LOW",
+                "movement": "possibly_moving_away",
+                "in_navigation_path": true
+            },
+            "front_left": {
+                "track_id": 17,
+                "class": "person",
+                "relative_proximity": 0.318,
+                "collision_risk": "LOW",
+                "movement": "possibly_moving_away",
+                "in_navigation_path": true
+            },
+            "front": {
+                "track_id": 17,
+                "class": "person",
+                "relative_proximity": 0.318,
+                "collision_risk": "LOW",
+                "movement": "possibly_moving_away",
+                "in_navigation_path": true
+            },
+            "front_right": {
+                "track_id": 64,
+                "class": "person",
+                "relative_proximity": 0.274,
+                "collision_risk": "UNKNOWN",
+                "movement": "uncertain",
+                "in_navigation_path": true
+            },
+            "right": {
+                "track_id": 64,
+                "class": "person",
+                "relative_proximity": 0.274,
+                "collision_risk": "UNKNOWN",
+                "movement": "uncertain",
+                "in_navigation_path": true
+            }
+        }
+    },
+    {
+        "frame_id": 126,
+        "timestamp": 8.333,
+        "obstacle_proximity": {
+            "left": 0.723,
+            "front_left": 0.723,
+            "front": 0.652,
+            "front_right": 0.694,
+            "right": 0.694
+        },
+        "free_space": {
+            "left": 0.0,
+            "center": 0.0,
+            "right": 0.0028
+        },
+        "road_percentage": 9.6,
+        "sidewalk_percentage": 0.05,
+        "overall_risk": "MEDIUM",
+        "directional_obstacles": {
+            "left": {
+                "track_id": 60,
+                "class": "person",
+                "relative_proximity": 0.723,
+                "collision_risk": "UNKNOWN",
+                "movement": "unknown",
+                "in_navigation_path": false
+            },
+            "front_left": {
+                "track_id": 60,
+                "class": "person",
+                "relative_proximity": 0.723,
+                "collision_risk": "UNKNOWN",
+                "movement": "unknown",
+                "in_navigation_path": false
+            },
+            "front": {
+                "track_id": 97,
+                "class": "person",
+                "relative_proximity": 0.652,
+                "collision_risk": "MEDIUM",
+                "movement": "uncertain",
+                "in_navigation_path": true
+            },
+            "front_right": {
+                "track_id": 64,
+                "class": "person",
+                "relative_proximity": 0.694,
+                "collision_risk": "MEDIUM",
+                "movement": "uncertain",
+                "in_navigation_path": true
+            },
+            "right": {
+                "track_id": 64,
+                "class": "person",
+                "relative_proximity": 0.694,
+                "collision_risk": "MEDIUM",
+                "movement": "uncertain",
+                "in_navigation_path": true
+            }
+        }
+    },
+    {
+        "frame_id": 131,
+        "timestamp": 8.667,
+        "obstacle_proximity": {
+            "left": 0.758,
+            "front_left": 0.727,
+            "front": 0.736,
+            "front_right": 0.795,
+            "right": 0.795
+        },
+        "free_space": {
+            "left": 0.0,
+            "center": 0.0,
+            "right": 0.0
+        },
+        "road_percentage": 10.79,
+        "sidewalk_percentage": 0.0,
+        "overall_risk": "HIGH",
+        "directional_obstacles": {
+            "left": {
+                "track_id": 60,
+                "class": "person",
+                "relative_proximity": 0.758,
+                "collision_risk": "MEDIUM",
+                "movement": "uncertain",
+                "in_navigation_path": false
+            },
+            "front_left": {
+                "track_id": 102,
+                "class": "person",
+                "relative_proximity": 0.727,
+                "collision_risk": "UNKNOWN",
+                "movement": "uncertain",
+                "in_navigation_path": false
+            },
+            "front": {
+                "track_id": 97,
+                "class": "person",
+                "relative_proximity": 0.736,
+                "collision_risk": "MEDIUM",
+                "movement": "uncertain",
+                "in_navigation_path": true
+            },
+            "front_right": {
+                "track_id": 64,
+                "class": "person",
+                "relative_proximity": 0.795,
+                "collision_risk": "HIGH",
+                "movement": "uncertain",
+                "in_navigation_path": true
+            },
+            "right": {
+                "track_id": 64,
+                "class": "person",
+                "relative_proximity": 0.795,
+                "collision_risk": "HIGH",
+                "movement": "uncertain",
+                "in_navigation_path": true
+            }
+        }
+    },
+    {
+        "frame_id": 136,
+        "timestamp": 9.0,
+        "obstacle_proximity": {
+            "left": 0.821,
+            "front_left": 0.821,
+            "front": 0.853,
+            "front_right": 0.954,
+            "right": 0.954
+        },
+        "free_space": {
+            "left": 0.0,
+            "center": 0.0003,
+            "right": 0.0022
+        },
+        "road_percentage": 9.88,
+        "sidewalk_percentage": 0.04,
+        "overall_risk": "HIGH",
+        "directional_obstacles": {
+            "left": {
+                "track_id": 102,
+                "class": "person",
+                "relative_proximity": 0.821,
+                "collision_risk": "MEDIUM",
+                "movement": "uncertain",
+                "in_navigation_path": false
+            },
+            "front_left": {
+                "track_id": 102,
+                "class": "person",
+                "relative_proximity": 0.821,
+                "collision_risk": "MEDIUM",
+                "movement": "uncertain",
+                "in_navigation_path": false
+            },
+            "front": {
+                "track_id": 97,
+                "class": "person",
+                "relative_proximity": 0.853,
+                "collision_risk": "HIGH",
+                "movement": "uncertain",
+                "in_navigation_path": true
+            },
+            "front_right": {
+                "track_id": 64,
+                "class": "person",
+                "relative_proximity": 0.954,
+                "collision_risk": "MEDIUM",
+                "movement": "uncertain",
+                "in_navigation_path": false
+            },
+            "right": {
+                "track_id": 64,
+                "class": "person",
+                "relative_proximity": 0.954,
+                "collision_risk": "MEDIUM",
+                "movement": "uncertain",
+                "in_navigation_path": false
+            }
+        }
+    },
+    {
+        "frame_id": 141,
+        "timestamp": 9.333,
+        "obstacle_proximity": {
+            "left": 0.842,
+            "front_left": 0.842,
+            "front": 0.878,
+            "front_right": 0.97,
+            "right": 0.97
+        },
+        "free_space": {
+            "left": 0.0,
+            "center": 0.0,
+            "right": 0.0147
+        },
+        "road_percentage": 7.65,
+        "sidewalk_percentage": 0.24,
+        "overall_risk": "HIGH",
+        "directional_obstacles": {
+            "left": {
+                "track_id": 102,
+                "class": "person",
+                "relative_proximity": 0.842,
+                "collision_risk": "MEDIUM",
+                "movement": "uncertain",
+                "in_navigation_path": false
+            },
+            "front_left": {
+                "track_id": 102,
+                "class": "person",
+                "relative_proximity": 0.842,
+                "collision_risk": "MEDIUM",
+                "movement": "uncertain",
+                "in_navigation_path": false
+            },
+            "front": {
+                "track_id": 97,
+                "class": "person",
+                "relative_proximity": 0.878,
+                "collision_risk": "HIGH",
+                "movement": "uncertain",
+                "in_navigation_path": true
+            },
+            "front_right": {
+                "track_id": 64,
+                "class": "person",
+                "relative_proximity": 0.97,
+                "collision_risk": "MEDIUM",
+                "movement": "uncertain",
+                "in_navigation_path": false
+            },
+            "right": {
+                "track_id": 64,
+                "class": "person",
+                "relative_proximity": 0.97,
+                "collision_risk": "MEDIUM",
+                "movement": "uncertain",
+                "in_navigation_path": false
+            }
+        }
+    },
+    {
+        "frame_id": 146,
+        "timestamp": 9.667,
+        "obstacle_proximity": {
+            "left": 0.806,
+            "front_left": 0.806,
+            "front": 0.881,
+            "front_right": 0.953,
+            "right": 0.953
+        },
+        "free_space": {
+            "left": 0.0,
+            "center": 0.0,
+            "right": 0.0029
+        },
+        "road_percentage": 6.91,
+        "sidewalk_percentage": 0.05,
+        "overall_risk": "HIGH",
+        "directional_obstacles": {
+            "left": {
+                "track_id": 102,
+                "class": "person",
+                "relative_proximity": 0.806,
+                "collision_risk": "MEDIUM",
+                "movement": "uncertain",
+                "in_navigation_path": false
+            },
+            "front_left": {
+                "track_id": 102,
+                "class": "person",
+                "relative_proximity": 0.806,
+                "collision_risk": "MEDIUM",
+                "movement": "uncertain",
+                "in_navigation_path": false
+            },
+            "front": {
+                "track_id": 97,
+                "class": "person",
+                "relative_proximity": 0.881,
+                "collision_risk": "HIGH",
+                "movement": "uncertain",
+                "in_navigation_path": true
+            },
+            "front_right": {
+                "track_id": 64,
+                "class": "person",
+                "relative_proximity": 0.953,
+                "collision_risk": "MEDIUM",
+                "movement": "uncertain",
+                "in_navigation_path": false
+            },
+            "right": {
+                "track_id": 64,
+                "class": "person",
+                "relative_proximity": 0.953,
+                "collision_risk": "MEDIUM",
+                "movement": "uncertain",
+                "in_navigation_path": false
+            }
+        }
+    },
+    {
+        "frame_id": 151,
+        "timestamp": 10.0,
+        "obstacle_proximity": {
+            "left": 0.796,
+            "front_left": 0.796,
+            "front": 0.91,
+            "front_right": 0.96,
+            "right": 0.96
+        },
+        "free_space": {
+            "left": 0.0083,
+            "center": 0.0,
+            "right": 0.054
+        },
+        "road_percentage": 7.28,
+        "sidewalk_percentage": 1.04,
+        "overall_risk": "HIGH",
+        "directional_obstacles": {
+            "left": {
+                "track_id": 102,
+                "class": "person",
+                "relative_proximity": 0.796,
+                "collision_risk": "MEDIUM",
+                "movement": "uncertain",
+                "in_navigation_path": false
+            },
+            "front_left": {
+                "track_id": 102,
+                "class": "person",
+                "relative_proximity": 0.796,
+                "collision_risk": "MEDIUM",
+                "movement": "uncertain",
+                "in_navigation_path": false
+            },
+            "front": {
+                "track_id": 97,
+                "class": "person",
+                "relative_proximity": 0.91,
+                "collision_risk": "HIGH",
+                "movement": "uncertain",
+                "in_navigation_path": true
+            },
+            "front_right": {
+                "track_id": 64,
+                "class": "person",
+                "relative_proximity": 0.96,
+                "collision_risk": "MEDIUM",
+                "movement": "uncertain",
+                "in_navigation_path": false
+            },
+            "right": {
+                "track_id": 64,
+                "class": "person",
+                "relative_proximity": 0.96,
+                "collision_risk": "MEDIUM",
+                "movement": "uncertain",
+                "in_navigation_path": false
+            }
+        }
+    },
+    {
+        "frame_id": 156,
+        "timestamp": 10.333,
+        "obstacle_proximity": {
+            "left": 0.783,
+            "front_left": 0.783,
+            "front": 0.861,
+            "front_right": 0.861,
+            "right": 0.558
+        },
+        "free_space": {
+            "left": 0.0044,
+            "center": 0.0156,
+            "right": 0.0394
+        },
+        "road_percentage": 8.72,
+        "sidewalk_percentage": 0.99,
+        "overall_risk": "HIGH",
+        "directional_obstacles": {
+            "left": {
+                "track_id": 102,
+                "class": "person",
+                "relative_proximity": 0.783,
+                "collision_risk": "MEDIUM",
+                "movement": "uncertain",
+                "in_navigation_path": false
+            },
+            "front_left": {
+                "track_id": 102,
+                "class": "person",
+                "relative_proximity": 0.783,
+                "collision_risk": "MEDIUM",
+                "movement": "uncertain",
+                "in_navigation_path": false
+            },
+            "front": {
+                "track_id": 97,
+                "class": "person",
+                "relative_proximity": 0.861,
+                "collision_risk": "HIGH",
+                "movement": "uncertain",
+                "in_navigation_path": true
+            },
+            "front_right": {
+                "track_id": 97,
+                "class": "person",
+                "relative_proximity": 0.861,
+                "collision_risk": "HIGH",
+                "movement": "uncertain",
+                "in_navigation_path": true
+            },
+            "right": {
+                "track_id": 64,
+                "class": "person",
+                "relative_proximity": 0.558,
+                "collision_risk": "LOW",
+                "movement": "possibly_moving_away",
+                "in_navigation_path": false
+            }
+        }
+    },
+    {
+        "frame_id": 161,
+        "timestamp": 10.667,
+        "obstacle_proximity": {
+            "left": 0.815,
+            "front_left": 0.614,
+            "front": 0.909,
+            "front_right": 0.909,
+            "right": 0.909
+        },
+        "free_space": {
+            "left": 0.0028,
+            "center": 0.0483,
+            "right": 0.0242
+        },
+        "road_percentage": 9.46,
+        "sidewalk_percentage": 1.26,
+        "overall_risk": "HIGH",
+        "directional_obstacles": {
+            "left": {
+                "track_id": 102,
+                "class": "person",
+                "relative_proximity": 0.815,
+                "collision_risk": "MEDIUM",
+                "movement": "uncertain",
+                "in_navigation_path": false
+            },
+            "front_left": {
+                "track_id": 100,
+                "class": "person",
+                "relative_proximity": 0.614,
+                "collision_risk": "LOW",
+                "movement": "low_image_motion",
+                "in_navigation_path": false
+            },
+            "front": {
+                "track_id": 97,
+                "class": "person",
+                "relative_proximity": 0.909,
+                "collision_risk": "HIGH",
+                "movement": "uncertain",
+                "in_navigation_path": true
+            },
+            "front_right": {
+                "track_id": 97,
+                "class": "person",
+                "relative_proximity": 0.909,
+                "collision_risk": "HIGH",
+                "movement": "uncertain",
+                "in_navigation_path": true
+            },
+            "right": {
+                "track_id": 97,
+                "class": "person",
+                "relative_proximity": 0.909,
+                "collision_risk": "HIGH",
+                "movement": "uncertain",
+                "in_navigation_path": true
+            }
+        }
+    },
+    {
+        "frame_id": 166,
+        "timestamp": 11.0,
+        "obstacle_proximity": {
+            "left": 0.56,
+            "front_left": 0.565,
+            "front": 0.93,
+            "front_right": 0.93,
+            "right": 0.93
+        },
+        "free_space": {
+            "left": 0.0,
+            "center": 0.0305,
+            "right": 0.0227
+        },
+        "road_percentage": 10.02,
+        "sidewalk_percentage": 0.89,
+        "overall_risk": "HIGH",
+        "directional_obstacles": {
+            "left": {
+                "track_id": 100,
+                "class": "person",
+                "relative_proximity": 0.56,
+                "collision_risk": "UNKNOWN",
+                "movement": "uncertain",
+                "in_navigation_path": false
+            },
+            "front_left": {
+                "track_id": 101,
+                "class": "person",
+                "relative_proximity": 0.565,
+                "collision_risk": "MEDIUM",
+                "movement": "low_image_motion",
+                "in_navigation_path": true
+            },
+            "front": {
+                "track_id": 97,
+                "class": "person",
+                "relative_proximity": 0.93,
+                "collision_risk": "HIGH",
+                "movement": "uncertain",
+                "in_navigation_path": true
+            },
+            "front_right": {
+                "track_id": 97,
+                "class": "person",
+                "relative_proximity": 0.93,
+                "collision_risk": "HIGH",
+                "movement": "uncertain",
+                "in_navigation_path": true
+            },
+            "right": {
+                "track_id": 97,
+                "class": "person",
+                "relative_proximity": 0.93,
+                "collision_risk": "HIGH",
+                "movement": "uncertain",
+                "in_navigation_path": true
+            }
+        }
+    },
+    {
+        "frame_id": 171,
+        "timestamp": 11.333,
+        "obstacle_proximity": {
+            "left": 0.549,
+            "front_left": 0.549,
+            "front": 0.569,
+            "front_right": 0.49,
+            "right": 0.49
+        },
+        "free_space": {
+            "left": 0.015,
+            "center": 0.0327,
+            "right": 0.0509
+        },
+        "road_percentage": 13.73,
+        "sidewalk_percentage": 1.64,
+        "overall_risk": "MEDIUM",
+        "directional_obstacles": {
+            "left": {
+                "track_id": 100,
+                "class": "person",
+                "relative_proximity": 0.549,
+                "collision_risk": "LOW",
+                "movement": "low_image_motion",
+                "in_navigation_path": false
+            },
+            "front_left": {
+                "track_id": 100,
+                "class": "person",
+                "relative_proximity": 0.549,
+                "collision_risk": "LOW",
+                "movement": "low_image_motion",
+                "in_navigation_path": false
+            },
+            "front": {
+                "track_id": 158,
+                "class": "handbag",
+                "relative_proximity": 0.569,
+                "collision_risk": "MEDIUM",
+                "movement": "unknown",
+                "in_navigation_path": true
+            },
+            "front_right": {
+                "track_id": 97,
+                "class": "person",
+                "relative_proximity": 0.49,
+                "collision_risk": "LOW",
+                "movement": "possibly_moving_away",
+                "in_navigation_path": false
+            },
+            "right": {
+                "track_id": 97,
+                "class": "person",
+                "relative_proximity": 0.49,
+                "collision_risk": "LOW",
+                "movement": "possibly_moving_away",
+                "in_navigation_path": false
+            }
+        }
+    },
+    {
+        "frame_id": 176,
+        "timestamp": 11.667,
+        "obstacle_proximity": {
+            "left": 0.865,
+            "front_left": 0.89,
+            "front": 0.89,
+            "front_right": 0.469,
+            "right": 0.849
+        },
+        "free_space": {
+            "left": 0.0065,
+            "center": 0.0469,
+            "right": 0.0185
+        },
+        "road_percentage": 18.07,
+        "sidewalk_percentage": 1.2,
+        "overall_risk": "HIGH",
+        "directional_obstacles": {
+            "left": {
+                "track_id": 100,
+                "class": "person",
+                "relative_proximity": 0.865,
+                "collision_risk": "MEDIUM",
+                "movement": "uncertain",
+                "in_navigation_path": false
+            },
+            "front_left": {
+                "track_id": 101,
+                "class": "person",
+                "relative_proximity": 0.89,
+                "collision_risk": "HIGH",
+                "movement": "uncertain",
+                "in_navigation_path": true
+            },
+            "front": {
+                "track_id": 101,
+                "class": "person",
+                "relative_proximity": 0.89,
+                "collision_risk": "HIGH",
+                "movement": "uncertain",
+                "in_navigation_path": true
+            },
+            "front_right": {
+                "track_id": 127,
+                "class": "person",
+                "relative_proximity": 0.469,
+                "collision_risk": "UNKNOWN",
+                "movement": "uncertain",
+                "in_navigation_path": true
+            },
+            "right": {
+                "track_id": 97,
+                "class": "person",
+                "relative_proximity": 0.849,
+                "collision_risk": "MEDIUM",
+                "movement": "uncertain",
+                "in_navigation_path": false
+            }
+        }
+    },
+    {
+        "frame_id": 181,
+        "timestamp": 12.0,
+        "obstacle_proximity": {
+            "left": 0.904,
+            "front_left": 0.927,
+            "front": 1.0,
+            "front_right": 0.465,
+            "right": 0.453
+        },
+        "free_space": {
+            "left": 0.0093,
+            "center": 0.0539,
+            "right": 0.0
+        },
+        "road_percentage": 17.36,
+        "sidewalk_percentage": 1.05,
+        "overall_risk": "HIGH",
+        "directional_obstacles": {
+            "left": {
+                "track_id": 100,
+                "class": "person",
+                "relative_proximity": 0.904,
+                "collision_risk": "MEDIUM",
+                "movement": "low_image_motion",
+                "in_navigation_path": false
+            },
+            "front_left": {
+                "track_id": 101,
+                "class": "person",
+                "relative_proximity": 0.927,
+                "collision_risk": "HIGH",
+                "movement": "possible_crossing",
+                "in_navigation_path": true
+            },
+            "front": {
+                "track_id": 173,
+                "class": "handbag",
+                "relative_proximity": 1.0,
+                "collision_risk": "HIGH",
+                "movement": "unknown",
+                "in_navigation_path": true
+            },
+            "front_right": {
+                "track_id": 127,
+                "class": "person",
+                "relative_proximity": 0.465,
+                "collision_risk": "LOW",
+                "movement": "low_image_motion",
+                "in_navigation_path": true
+            },
+            "right": {
+                "track_id": 161,
+                "class": "car",
+                "relative_proximity": 0.453,
+                "collision_risk": "UNKNOWN",
+                "movement": "uncertain",
+                "in_navigation_path": false
+            }
+        }
+    }
+]

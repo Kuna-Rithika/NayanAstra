@@ -1,0 +1,183 @@
+{
+    "frame_id": 1,
+    "image": "datasets/street_images/street2.jpg",
+    "depth_type": "relative",
+    "objects": [
+        {
+            "class": "person",
+            "bbox": [
+                317,
+                408,
+                398,
+                574
+            ],
+            "confidence": 0.9,
+            "relative_depth": 4.539
+        },
+        {
+            "class": "person",
+            "bbox": [
+                232,
+                400,
+                285,
+                513
+            ],
+            "confidence": 0.89,
+            "relative_depth": 3.448
+        },
+        {
+            "class": "person",
+            "bbox": [
+                438,
+                396,
+                529,
+                559
+            ],
+            "confidence": 0.88,
+            "relative_depth": 4.2
+        },
+        {
+            "class": "person",
+            "bbox": [
+                11,
+                409,
+                60,
+                545
+            ],
+            "confidence": 0.86,
+            "relative_depth": 4.251
+        },
+        {
+            "class": "person",
+            "bbox": [
+                662,
+                361,
+                705,
+                506
+            ],
+            "confidence": 0.86,
+            "relative_depth": 3.322
+        },
+        {
+            "class": "person",
+            "bbox": [
+                397,
+                367,
+                440,
+                500
+            ],
+            "confidence": 0.86,
+            "relative_depth": 2.942
+        },
+        {
+            "class": "sports ball",
+            "bbox": [
+                312,
+                620,
+                358,
+                666
+            ],
+            "confidence": 0.86,
+            "relative_depth": 7.762
+        },
+        {
+            "class": "person",
+            "bbox": [
+                968,
+                352,
+                1015,
+                498
+            ],
+            "confidence": 0.84,
+            "relative_depth": 3.793
+        },
+        {
+            "class": "person",
+            "bbox": [
+                895,
+                342,
+                970,
+                506
+            ],
+            "confidence": 0.83,
+            "relative_depth": 3.55
+        },
+        {
+            "class": "person",
+            "bbox": [
+                488,
+                371,
+                597,
+                563
+            ],
+            "confidence": 0.77,
+            "relative_depth": 4.032
+        },
+        {
+            "class": "person",
+            "bbox": [
+                391,
+                340,
+                408,
+                391
+            ],
+            "confidence": 0.73,
+            "relative_depth": 0.867
+        },
+        {
+            "class": "person",
+            "bbox": [
+                377,
+                341,
+                390,
+                389
+            ],
+            "confidence": 0.64,
+            "relative_depth": 0.973
+        },
+        {
+            "class": "person",
+            "bbox": [
+                555,
+                377,
+                600,
+                460
+            ],
+            "confidence": 0.55,
+            "relative_depth": 2.415
+        },
+        {
+            "class": "person",
+            "bbox": [
+                357,
+                341,
+                374,
+                387
+            ],
+            "confidence": 0.48,
+            "relative_depth": 1.068
+        },
+        {
+            "class": "person",
+            "bbox": [
+                600,
+                333,
+                611,
+                377
+            ],
+            "confidence": 0.46,
+            "relative_depth": 0.599
+        },
+        {
+            "class": "person",
+            "bbox": [
+                554,
+                379,
+                583,
+                415
+            ],
+            "confidence": 0.42,
+            "relative_depth": 2.847
+        }
+    ]
+}

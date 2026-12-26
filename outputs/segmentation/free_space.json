@@ -1,0 +1,11 @@
+{
+    "frame_id": 1,
+    "image": "datasets/street_images/street2.jpg",
+    "road_percentage": 26.06,
+    "sidewalk_percentage": 6.99,
+    "candidate_free_space_percentage": {
+        "left": 16.69,
+        "center": 1.58,
+        "right": 23.59
+    }
+}

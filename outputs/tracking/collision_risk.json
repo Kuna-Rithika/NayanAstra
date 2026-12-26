@@ -1,0 +1,5561 @@
+[
+    {
+        "frame_id": 1,
+        "timestamp": 0.0,
+        "overall_risk": "MEDIUM",
+        "objects": [
+            {
+                "track_id": 1,
+                "class": "person",
+                "bbox": [
+                    173,
+                    678,
+                    309,
+                    1146
+                ],
+                "confidence": 0.833,
+                "center": [
+                    241,
+                    912
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.68,
+                "depth_change": null,
+                "depth_based_movement": "unknown",
+                "position": "center",
+                "in_navigation_path": true,
+                "collision_risk": "MEDIUM",
+                "risk_reason": "Obstacle in central path"
+            },
+            {
+                "track_id": 2,
+                "class": "person",
+                "bbox": [
+                    44,
+                    715,
+                    200,
+                    1186
+                ],
+                "confidence": 0.817,
+                "center": [
+                    122,
+                    950
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.747,
+                "depth_change": null,
+                "depth_based_movement": "unknown",
+                "position": "left",
+                "in_navigation_path": false,
+                "collision_risk": "UNKNOWN",
+                "risk_reason": "Insufficient movement evidence"
+            },
+            {
+                "track_id": 3,
+                "class": "person",
+                "bbox": [
+                    423,
+                    703,
+                    573,
+                    1177
+                ],
+                "confidence": 0.802,
+                "center": [
+                    498,
+                    940
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.739,
+                "depth_change": null,
+                "depth_based_movement": "unknown",
+                "position": "right",
+                "in_navigation_path": true,
+                "collision_risk": "MEDIUM",
+                "risk_reason": "Obstacle in central path"
+            },
+            {
+                "track_id": 4,
+                "class": "person",
+                "bbox": [
+                    302,
+                    683,
+                    431,
+                    1155
+                ],
+                "confidence": 0.795,
+                "center": [
+                    366,
+                    919
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.716,
+                "depth_change": null,
+                "depth_based_movement": "unknown",
+                "position": "center",
+                "in_navigation_path": true,
+                "collision_risk": "MEDIUM",
+                "risk_reason": "Obstacle in central path"
+            },
+            {
+                "track_id": 5,
+                "class": "person",
+                "bbox": [
+                    592,
+                    701,
+                    669,
+                    971
+                ],
+                "confidence": 0.555,
+                "center": [
+                    630,
+                    836
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.511,
+                "depth_change": null,
+                "depth_based_movement": "unknown",
+                "position": "right",
+                "in_navigation_path": false,
+                "collision_risk": "UNKNOWN",
+                "risk_reason": "Insufficient movement evidence"
+            },
+            {
+                "track_id": 6,
+                "class": "person",
+                "bbox": [
+                    610,
+                    805,
+                    720,
+                    1127
+                ],
+                "confidence": 0.324,
+                "center": [
+                    665,
+                    966
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.631,
+                "depth_change": null,
+                "depth_based_movement": "unknown",
+                "position": "right",
+                "in_navigation_path": false,
+                "collision_risk": "UNKNOWN",
+                "risk_reason": "Insufficient movement evidence"
+            },
+            {
+                "track_id": 7,
+                "class": "person",
+                "bbox": [
+                    554,
+                    700,
+                    612,
+                    973
+                ],
+                "confidence": 0.306,
+                "center": [
+                    583,
+                    836
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.469,
+                "depth_change": null,
+                "depth_based_movement": "unknown",
+                "position": "right",
+                "in_navigation_path": false,
+                "collision_risk": "UNKNOWN",
+                "risk_reason": "Insufficient movement evidence"
+            }
+        ]
+    },
+    {
+        "frame_id": 6,
+        "timestamp": 0.333,
+        "overall_risk": "MEDIUM",
+        "objects": [
+            {
+                "track_id": 1,
+                "class": "person",
+                "bbox": [
+                    152,
+                    675,
+                    288,
+                    1142
+                ],
+                "confidence": 0.74,
+                "center": [
+                    220,
+                    908
+                ],
+                "movement": "low_image_motion",
+                "area_change": -0.002,
+                "horizontal_change": -0.029,
+                "normalized_relative_depth": 0.741,
+                "depth_change": 0.061,
+                "depth_based_movement": "uncertain",
+                "position": "left",
+                "in_navigation_path": true,
+                "collision_risk": "MEDIUM",
+                "risk_reason": "Obstacle in central path"
+            },
+            {
+                "track_id": 2,
+                "class": "person",
+                "bbox": [
+                    36,
+                    705,
+                    201,
+                    1195
+                ],
+                "confidence": 0.782,
+                "center": [
+                    118,
+                    950
+                ],
+                "movement": "low_image_motion",
+                "area_change": 0.1,
+                "horizontal_change": -0.006,
+                "normalized_relative_depth": 0.807,
+                "depth_change": 0.06,
+                "depth_based_movement": "uncertain",
+                "position": "left",
+                "in_navigation_path": false,
+                "collision_risk": "MEDIUM",
+                "risk_reason": "Possible nearby or approaching object"
+            },
+            {
+                "track_id": 3,
+                "class": "person",
+                "bbox": [
+                    470,
+                    694,
+                    615,
+                    1146
+                ],
+                "confidence": 0.822,
+                "center": [
+                    542,
+                    920
+                ],
+                "movement": "moving_right",
+                "area_change": -0.078,
+                "horizontal_change": 0.061,
+                "normalized_relative_depth": 0.73,
+                "depth_change": -0.009,
+                "depth_based_movement": "possible_crossing",
+                "position": "right",
+                "in_navigation_path": false,
+                "collision_risk": "MEDIUM",
+                "risk_reason": "Possible crossing obstacle"
+            },
+            {
+                "track_id": 4,
+                "class": "person",
+                "bbox": [
+                    351,
+                    697,
+                    477,
+                    1143
+                ],
+                "confidence": 0.837,
+                "center": [
+                    414,
+                    920
+                ],
+                "movement": "moving_right",
+                "area_change": -0.077,
+                "horizontal_change": 0.067,
+                "normalized_relative_depth": 0.711,
+                "depth_change": -0.006,
+                "depth_based_movement": "possible_crossing",
+                "position": "center",
+                "in_navigation_path": true,
+                "collision_risk": "MEDIUM",
+                "risk_reason": "Possible crossing obstacle"
+            },
+            {
+                "track_id": 5,
+                "class": "person",
+                "bbox": [
+                    592,
+                    697,
+                    677,
+                    1000
+                ],
+                "confidence": 0.645,
+                "center": [
+                    634,
+                    848
+                ],
+                "movement": "possibly_approaching",
+                "area_change": 0.239,
+                "horizontal_change": 0.006,
+                "normalized_relative_depth": 0.504,
+                "depth_change": -0.006,
+                "depth_based_movement": "uncertain",
+                "position": "right",
+                "in_navigation_path": false,
+                "collision_risk": "UNKNOWN",
+                "risk_reason": "Insufficient movement evidence"
+            },
+            {
+                "track_id": 8,
+                "class": "person",
+                "bbox": [
+                    285,
+                    715,
+                    363,
+                    1113
+                ],
+                "confidence": 0.731,
+                "center": [
+                    324,
+                    914
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.682,
+                "depth_change": null,
+                "depth_based_movement": "unknown",
+                "position": "center",
+                "in_navigation_path": true,
+                "collision_risk": "MEDIUM",
+                "risk_reason": "Obstacle in central path"
+            }
+        ]
+    },
+    {
+        "frame_id": 11,
+        "timestamp": 0.667,
+        "overall_risk": "HIGH",
+        "objects": [
+            {
+                "track_id": 1,
+                "class": "person",
+                "bbox": [
+                    160,
+                    659,
+                    315,
+                    1198
+                ],
+                "confidence": 0.747,
+                "center": [
+                    237,
+                    928
+                ],
+                "movement": "possibly_approaching",
+                "area_change": 0.315,
+                "horizontal_change": 0.024,
+                "normalized_relative_depth": 0.791,
+                "depth_change": 0.05,
+                "depth_based_movement": "uncertain",
+                "position": "left",
+                "in_navigation_path": true,
+                "collision_risk": "HIGH",
+                "risk_reason": "Close object in central path"
+            },
+            {
+                "track_id": 2,
+                "class": "person",
+                "bbox": [
+                    39,
+                    708,
+                    221,
+                    1246
+                ],
+                "confidence": 0.781,
+                "center": [
+                    130,
+                    977
+                ],
+                "movement": "possibly_approaching",
+                "area_change": 0.211,
+                "horizontal_change": 0.017,
+                "normalized_relative_depth": 0.89,
+                "depth_change": 0.083,
+                "depth_based_movement": "possibly_approaching",
+                "position": "left",
+                "in_navigation_path": false,
+                "collision_risk": "MEDIUM",
+                "risk_reason": "Possible nearby or approaching object"
+            },
+            {
+                "track_id": 3,
+                "class": "person",
+                "bbox": [
+                    517,
+                    700,
+                    656,
+                    1130
+                ],
+                "confidence": 0.76,
+                "center": [
+                    586,
+                    915
+                ],
+                "movement": "moving_right",
+                "area_change": -0.088,
+                "horizontal_change": 0.061,
+                "normalized_relative_depth": 0.698,
+                "depth_change": -0.031,
+                "depth_based_movement": "possible_crossing",
+                "position": "right",
+                "in_navigation_path": false,
+                "collision_risk": "MEDIUM",
+                "risk_reason": "Possible crossing obstacle"
+            },
+            {
+                "track_id": 4,
+                "class": "person",
+                "bbox": [
+                    395,
+                    685,
+                    523,
+                    1124
+                ],
+                "confidence": 0.768,
+                "center": [
+                    459,
+                    904
+                ],
+                "movement": "moving_right",
+                "area_change": -0.0,
+                "horizontal_change": 0.062,
+                "normalized_relative_depth": 0.67,
+                "depth_change": -0.04,
+                "depth_based_movement": "possible_crossing",
+                "position": "center",
+                "in_navigation_path": true,
+                "collision_risk": "MEDIUM",
+                "risk_reason": "Possible crossing obstacle"
+            },
+            {
+                "track_id": 5,
+                "class": "person",
+                "bbox": [
+                    606,
+                    697,
+                    684,
+                    985
+                ],
+                "confidence": 0.26,
+                "center": [
+                    645,
+                    841
+                ],
+                "movement": "low_image_motion",
+                "area_change": -0.128,
+                "horizontal_change": 0.015,
+                "normalized_relative_depth": 0.503,
+                "depth_change": -0.002,
+                "depth_based_movement": "low_image_motion",
+                "position": "right",
+                "in_navigation_path": false,
+                "collision_risk": "LOW",
+                "risk_reason": "No strong risk indicators"
+            },
+            {
+                "track_id": 8,
+                "class": "person",
+                "bbox": [
+                    288,
+                    716,
+                    377,
+                    1141
+                ],
+                "confidence": 0.7,
+                "center": [
+                    332,
+                    928
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.719,
+                "depth_change": 0.037,
+                "depth_based_movement": "uncertain",
+                "position": "center",
+                "in_navigation_path": true,
+                "collision_risk": "MEDIUM",
+                "risk_reason": "Obstacle in central path"
+            }
+        ]
+    },
+    {
+        "frame_id": 16,
+        "timestamp": 1.0,
+        "overall_risk": "HIGH",
+        "objects": [
+            {
+                "track_id": 1,
+                "class": "person",
+                "bbox": [
+                    163,
+                    666,
+                    323,
+                    1227
+                ],
+                "confidence": 0.749,
+                "center": [
+                    243,
+                    946
+                ],
+                "movement": "low_image_motion",
+                "area_change": 0.074,
+                "horizontal_change": 0.008,
+                "normalized_relative_depth": 0.82,
+                "depth_change": 0.029,
+                "depth_based_movement": "low_image_motion",
+                "position": "center",
+                "in_navigation_path": true,
+                "collision_risk": "HIGH",
+                "risk_reason": "Close object in central path"
+            },
+            {
+                "track_id": 2,
+                "class": "person",
+                "bbox": [
+                    38,
+                    698,
+                    236,
+                    1273
+                ],
+                "confidence": 0.82,
+                "center": [
+                    137,
+                    985
+                ],
+                "movement": "possibly_approaching",
+                "area_change": 0.163,
+                "horizontal_change": 0.01,
+                "normalized_relative_depth": 0.938,
+                "depth_change": 0.048,
+                "depth_based_movement": "uncertain",
+                "position": "left",
+                "in_navigation_path": false,
+                "collision_risk": "MEDIUM",
+                "risk_reason": "Possible nearby or approaching object"
+            },
+            {
+                "track_id": 3,
+                "class": "person",
+                "bbox": [
+                    529,
+                    691,
+                    662,
+                    1111
+                ],
+                "confidence": 0.65,
+                "center": [
+                    595,
+                    901
+                ],
+                "movement": "low_image_motion",
+                "area_change": -0.065,
+                "horizontal_change": 0.013,
+                "normalized_relative_depth": 0.655,
+                "depth_change": -0.044,
+                "depth_based_movement": "low_image_motion",
+                "position": "right",
+                "in_navigation_path": false,
+                "collision_risk": "LOW",
+                "risk_reason": "No strong risk indicators"
+            },
+            {
+                "track_id": 4,
+                "class": "person",
+                "bbox": [
+                    419,
+                    694,
+                    545,
+                    1105
+                ],
+                "confidence": 0.797,
+                "center": [
+                    482,
+                    899
+                ],
+                "movement": "moving_right",
+                "area_change": -0.078,
+                "horizontal_change": 0.032,
+                "normalized_relative_depth": 0.642,
+                "depth_change": -0.029,
+                "depth_based_movement": "possible_crossing",
+                "position": "right",
+                "in_navigation_path": true,
+                "collision_risk": "MEDIUM",
+                "risk_reason": "Possible crossing obstacle"
+            },
+            {
+                "track_id": 8,
+                "class": "person",
+                "bbox": [
+                    286,
+                    714,
+                    390,
+                    1168
+                ],
+                "confidence": 0.655,
+                "center": [
+                    338,
+                    941
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.733,
+                "depth_change": 0.014,
+                "depth_based_movement": "uncertain",
+                "position": "center",
+                "in_navigation_path": true,
+                "collision_risk": "MEDIUM",
+                "risk_reason": "Obstacle in central path"
+            },
+            {
+                "track_id": 5,
+                "class": "person",
+                "bbox": [
+                    610,
+                    690,
+                    691,
+                    980
+                ],
+                "confidence": 0.455,
+                "center": [
+                    650,
+                    835
+                ],
+                "movement": "low_image_motion",
+                "area_change": 0.046,
+                "horizontal_change": 0.007,
+                "normalized_relative_depth": 0.497,
+                "depth_change": -0.006,
+                "depth_based_movement": "low_image_motion",
+                "position": "right",
+                "in_navigation_path": false,
+                "collision_risk": "LOW",
+                "risk_reason": "No strong risk indicators"
+            }
+        ]
+    },
+    {
+        "frame_id": 21,
+        "timestamp": 1.333,
+        "overall_risk": "HIGH",
+        "objects": [
+            {
+                "track_id": 1,
+                "class": "person",
+                "bbox": [
+                    154,
+                    657,
+                    339,
+                    1265
+                ],
+                "confidence": 0.837,
+                "center": [
+                    246,
+                    961
+                ],
+                "movement": "possibly_approaching",
+                "area_change": 0.253,
+                "horizontal_change": 0.004,
+                "normalized_relative_depth": 0.814,
+                "depth_change": -0.005,
+                "depth_based_movement": "uncertain",
+                "position": "center",
+                "in_navigation_path": true,
+                "collision_risk": "HIGH",
+                "risk_reason": "Close object in central path"
+            },
+            {
+                "track_id": 2,
+                "class": "person",
+                "bbox": [
+                    1,
+                    713,
+                    203,
+                    1280
+                ],
+                "confidence": 0.862,
+                "center": [
+                    102,
+                    996
+                ],
+                "movement": "moving_left",
+                "area_change": 0.006,
+                "horizontal_change": -0.049,
+                "normalized_relative_depth": 0.96,
+                "depth_change": 0.022,
+                "depth_based_movement": "possible_crossing",
+                "position": "left",
+                "in_navigation_path": false,
+                "collision_risk": "MEDIUM",
+                "risk_reason": "Possible crossing obstacle"
+            },
+            {
+                "track_id": 3,
+                "class": "person",
+                "bbox": [
+                    539,
+                    713,
+                    660,
+                    1098
+                ],
+                "confidence": 0.709,
+                "center": [
+                    599,
+                    905
+                ],
+                "movement": "possibly_moving_away",
+                "area_change": -0.166,
+                "horizontal_change": 0.006,
+                "normalized_relative_depth": 0.608,
+                "depth_change": -0.047,
+                "depth_based_movement": "uncertain",
+                "position": "right",
+                "in_navigation_path": false,
+                "collision_risk": "UNKNOWN",
+                "risk_reason": "Insufficient movement evidence"
+            },
+            {
+                "track_id": 4,
+                "class": "person",
+                "bbox": [
+                    428,
+                    698,
+                    554,
+                    1094
+                ],
+                "confidence": 0.763,
+                "center": [
+                    491,
+                    896
+                ],
+                "movement": "low_image_motion",
+                "area_change": -0.036,
+                "horizontal_change": 0.013,
+                "normalized_relative_depth": 0.591,
+                "depth_change": -0.05,
+                "depth_based_movement": "uncertain",
+                "position": "right",
+                "in_navigation_path": true,
+                "collision_risk": "MEDIUM",
+                "risk_reason": "Obstacle in central path"
+            },
+            {
+                "track_id": 8,
+                "class": "person",
+                "bbox": [
+                    270,
+                    704,
+                    380,
+                    1208
+                ],
+                "confidence": 0.318,
+                "center": [
+                    325,
+                    956
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.754,
+                "depth_change": 0.021,
+                "depth_based_movement": "uncertain",
+                "position": "center",
+                "in_navigation_path": true,
+                "collision_risk": "HIGH",
+                "risk_reason": "Close object in central path"
+            },
+            {
+                "track_id": 5,
+                "class": "person",
+                "bbox": [
+                    605,
+                    691,
+                    684,
+                    990
+                ],
+                "confidence": 0.374,
+                "center": [
+                    644,
+                    840
+                ],
+                "movement": "low_image_motion",
+                "area_change": 0.006,
+                "horizontal_change": -0.008,
+                "normalized_relative_depth": 0.474,
+                "depth_change": -0.022,
+                "depth_based_movement": "low_image_motion",
+                "position": "right",
+                "in_navigation_path": false,
+                "collision_risk": "LOW",
+                "risk_reason": "No strong risk indicators"
+            },
+            {
+                "track_id": 17,
+                "class": "person",
+                "bbox": [
+                    367,
+                    718,
+                    440,
+                    1009
+                ],
+                "confidence": 0.475,
+                "center": [
+                    403,
+                    863
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.468,
+                "depth_change": null,
+                "depth_based_movement": "unknown",
+                "position": "center",
+                "in_navigation_path": true,
+                "collision_risk": "UNKNOWN",
+                "risk_reason": "Insufficient movement evidence"
+            }
+        ]
+    },
+    {
+        "frame_id": 26,
+        "timestamp": 1.667,
+        "overall_risk": "HIGH",
+        "objects": [
+            {
+                "track_id": 1,
+                "class": "person",
+                "bbox": [
+                    118,
+                    654,
+                    317,
+                    1276
+                ],
+                "confidence": 0.873,
+                "center": [
+                    217,
+                    965
+                ],
+                "movement": "moving_left",
+                "area_change": 0.1,
+                "horizontal_change": -0.04,
+                "normalized_relative_depth": 0.802,
+                "depth_change": -0.012,
+                "depth_based_movement": "possible_crossing",
+                "position": "left",
+                "in_navigation_path": true,
+                "collision_risk": "HIGH",
+                "risk_reason": "Close object in central path"
+            },
+            {
+                "track_id": 2,
+                "class": "person",
+                "bbox": [
+                    0,
+                    715,
+                    174,
+                    1279
+                ],
+                "confidence": 0.847,
+                "center": [
+                    87,
+                    997
+                ],
+                "movement": "low_image_motion",
+                "area_change": -0.143,
+                "horizontal_change": -0.021,
+                "normalized_relative_depth": 0.938,
+                "depth_change": -0.022,
+                "depth_based_movement": "low_image_motion",
+                "position": "left",
+                "in_navigation_path": false,
+                "collision_risk": "MEDIUM",
+                "risk_reason": "Possible nearby or approaching object"
+            },
+            {
+                "track_id": 3,
+                "class": "person",
+                "bbox": [
+                    536,
+                    710,
+                    659,
+                    1095
+                ],
+                "confidence": 0.679,
+                "center": [
+                    597,
+                    902
+                ],
+                "movement": "low_image_motion",
+                "area_change": 0.017,
+                "horizontal_change": -0.003,
+                "normalized_relative_depth": 0.53,
+                "depth_change": -0.077,
+                "depth_based_movement": "uncertain",
+                "position": "right",
+                "in_navigation_path": false,
+                "collision_risk": "UNKNOWN",
+                "risk_reason": "Insufficient movement evidence"
+            },
+            {
+                "track_id": 4,
+                "class": "person",
+                "bbox": [
+                    436,
+                    704,
+                    560,
+                    1087
+                ],
+                "confidence": 0.781,
+                "center": [
+                    498,
+                    895
+                ],
+                "movement": "low_image_motion",
+                "area_change": -0.048,
+                "horizontal_change": 0.01,
+                "normalized_relative_depth": 0.526,
+                "depth_change": -0.065,
+                "depth_based_movement": "uncertain",
+                "position": "right",
+                "in_navigation_path": true,
+                "collision_risk": "MEDIUM",
+                "risk_reason": "Obstacle in central path"
+            },
+            {
+                "track_id": 8,
+                "class": "person",
+                "bbox": [
+                    285,
+                    722,
+                    416,
+                    1277
+                ],
+                "confidence": 0.849,
+                "center": [
+                    350,
+                    999
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.737,
+                "depth_change": -0.017,
+                "depth_based_movement": "uncertain",
+                "position": "center",
+                "in_navigation_path": true,
+                "collision_risk": "MEDIUM",
+                "risk_reason": "Obstacle in central path"
+            },
+            {
+                "track_id": 5,
+                "class": "person",
+                "bbox": [
+                    608,
+                    700,
+                    683,
+                    997
+                ],
+                "confidence": 0.404,
+                "center": [
+                    645,
+                    848
+                ],
+                "movement": "low_image_motion",
+                "area_change": -0.057,
+                "horizontal_change": 0.001,
+                "normalized_relative_depth": 0.442,
+                "depth_change": -0.032,
+                "depth_based_movement": "low_image_motion",
+                "position": "right",
+                "in_navigation_path": false,
+                "collision_risk": "LOW",
+                "risk_reason": "No strong risk indicators"
+            }
+        ]
+    },
+    {
+        "frame_id": 31,
+        "timestamp": 2.0,
+        "overall_risk": "MEDIUM",
+        "objects": [
+            {
+                "track_id": 1,
+                "class": "person",
+                "bbox": [
+                    86,
+                    661,
+                    296,
+                    1279
+                ],
+                "confidence": 0.866,
+                "center": [
+                    191,
+                    970
+                ],
+                "movement": "moving_left",
+                "area_change": 0.048,
+                "horizontal_change": -0.036,
+                "normalized_relative_depth": 0.447,
+                "depth_change": -0.356,
+                "depth_based_movement": "uncertain",
+                "position": "left",
+                "in_navigation_path": true,
+                "collision_risk": "UNKNOWN",
+                "risk_reason": "Insufficient movement evidence"
+            },
+            {
+                "track_id": 2,
+                "class": "person",
+                "bbox": [
+                    0,
+                    716,
+                    146,
+                    1279
+                ],
+                "confidence": 0.744,
+                "center": [
+                    73,
+                    997
+                ],
+                "movement": "possibly_moving_away",
+                "area_change": -0.162,
+                "horizontal_change": -0.019,
+                "normalized_relative_depth": 0.523,
+                "depth_change": -0.415,
+                "depth_based_movement": "possibly_moving_away",
+                "position": "left",
+                "in_navigation_path": false,
+                "collision_risk": "LOW",
+                "risk_reason": "No strong risk indicators"
+            },
+            {
+                "track_id": 3,
+                "class": "person",
+                "bbox": [
+                    534,
+                    723,
+                    642,
+                    1072
+                ],
+                "confidence": 0.617,
+                "center": [
+                    588,
+                    897
+                ],
+                "movement": "possibly_moving_away",
+                "area_change": -0.204,
+                "horizontal_change": -0.013,
+                "normalized_relative_depth": 0.271,
+                "depth_change": -0.26,
+                "depth_based_movement": "possibly_moving_away",
+                "position": "right",
+                "in_navigation_path": false,
+                "collision_risk": "LOW",
+                "risk_reason": "No strong risk indicators"
+            },
+            {
+                "track_id": 4,
+                "class": "person",
+                "bbox": [
+                    442,
+                    713,
+                    567,
+                    1092
+                ],
+                "confidence": 0.781,
+                "center": [
+                    504,
+                    902
+                ],
+                "movement": "low_image_motion",
+                "area_change": -0.002,
+                "horizontal_change": 0.008,
+                "normalized_relative_depth": 0.265,
+                "depth_change": -0.261,
+                "depth_based_movement": "uncertain",
+                "position": "right",
+                "in_navigation_path": true,
+                "collision_risk": "UNKNOWN",
+                "risk_reason": "Insufficient movement evidence"
+            },
+            {
+                "track_id": 8,
+                "class": "person",
+                "bbox": [
+                    290,
+                    727,
+                    433,
+                    1280
+                ],
+                "confidence": 0.884,
+                "center": [
+                    361,
+                    1003
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.405,
+                "depth_change": -0.332,
+                "depth_based_movement": "uncertain",
+                "position": "center",
+                "in_navigation_path": true,
+                "collision_risk": "UNKNOWN",
+                "risk_reason": "Insufficient movement evidence"
+            },
+            {
+                "track_id": 5,
+                "class": "person",
+                "bbox": [
+                    610,
+                    712,
+                    680,
+                    1001
+                ],
+                "confidence": 0.473,
+                "center": [
+                    645,
+                    856
+                ],
+                "movement": "low_image_motion",
+                "area_change": -0.092,
+                "horizontal_change": 0.0,
+                "normalized_relative_depth": 0.244,
+                "depth_change": -0.198,
+                "depth_based_movement": "uncertain",
+                "position": "right",
+                "in_navigation_path": false,
+                "collision_risk": "UNKNOWN",
+                "risk_reason": "Insufficient movement evidence"
+            },
+            {
+                "track_id": 20,
+                "class": "person",
+                "bbox": [
+                    577,
+                    927,
+                    665,
+                    1279
+                ],
+                "confidence": 0.524,
+                "center": [
+                    621,
+                    1103
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.957,
+                "depth_change": null,
+                "depth_based_movement": "unknown",
+                "position": "right",
+                "in_navigation_path": false,
+                "collision_risk": "MEDIUM",
+                "risk_reason": "Possible nearby or approaching object"
+            }
+        ]
+    },
+    {
+        "frame_id": 36,
+        "timestamp": 2.333,
+        "overall_risk": "HIGH",
+        "objects": [
+            {
+                "track_id": 1,
+                "class": "person",
+                "bbox": [
+                    51,
+                    652,
+                    286,
+                    1280
+                ],
+                "confidence": 0.897,
+                "center": [
+                    168,
+                    966
+                ],
+                "movement": "moving_left",
+                "area_change": 0.137,
+                "horizontal_change": -0.032,
+                "normalized_relative_depth": 0.332,
+                "depth_change": -0.114,
+                "depth_based_movement": "uncertain",
+                "position": "left",
+                "in_navigation_path": true,
+                "collision_risk": "UNKNOWN",
+                "risk_reason": "Insufficient movement evidence"
+            },
+            {
+                "track_id": 2,
+                "class": "person",
+                "bbox": [
+                    0,
+                    703,
+                    115,
+                    1278
+                ],
+                "confidence": 0.614,
+                "center": [
+                    57,
+                    990
+                ],
+                "movement": "possibly_moving_away",
+                "area_change": -0.196,
+                "horizontal_change": -0.022,
+                "normalized_relative_depth": 0.333,
+                "depth_change": -0.19,
+                "depth_based_movement": "possibly_moving_away",
+                "position": "left",
+                "in_navigation_path": false,
+                "collision_risk": "LOW",
+                "risk_reason": "No strong risk indicators"
+            },
+            {
+                "track_id": 21,
+                "class": "person",
+                "bbox": [
+                    360,
+                    584,
+                    610,
+                    1276
+                ],
+                "confidence": 0.931,
+                "center": [
+                    485,
+                    930
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.792,
+                "depth_change": null,
+                "depth_based_movement": "unknown",
+                "position": "right",
+                "in_navigation_path": true,
+                "collision_risk": "HIGH",
+                "risk_reason": "Close object in central path"
+            },
+            {
+                "track_id": 5,
+                "class": "person",
+                "bbox": [
+                    604,
+                    717,
+                    669,
+                    975
+                ],
+                "confidence": 0.632,
+                "center": [
+                    636,
+                    846
+                ],
+                "movement": "possibly_moving_away",
+                "area_change": -0.171,
+                "horizontal_change": -0.013,
+                "normalized_relative_depth": 0.192,
+                "depth_change": -0.051,
+                "depth_based_movement": "possibly_moving_away",
+                "position": "right",
+                "in_navigation_path": false,
+                "collision_risk": "LOW",
+                "risk_reason": "No strong risk indicators"
+            }
+        ]
+    },
+    {
+        "frame_id": 41,
+        "timestamp": 2.667,
+        "overall_risk": "UNKNOWN",
+        "objects": [
+            {
+                "track_id": 22,
+                "class": "person",
+                "bbox": [
+                    652,
+                    737,
+                    720,
+                    1102
+                ],
+                "confidence": 0.389,
+                "center": [
+                    686,
+                    919
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.159,
+                "depth_change": null,
+                "depth_based_movement": "unknown",
+                "position": "right",
+                "in_navigation_path": false,
+                "collision_risk": "UNKNOWN",
+                "risk_reason": "Insufficient movement evidence"
+            },
+            {
+                "track_id": 5,
+                "class": "person",
+                "bbox": [
+                    590,
+                    724,
+                    667,
+                    1026
+                ],
+                "confidence": 0.687,
+                "center": [
+                    628,
+                    875
+                ],
+                "movement": "possibly_approaching",
+                "area_change": 0.387,
+                "horizontal_change": -0.011,
+                "normalized_relative_depth": 0.141,
+                "depth_change": -0.051,
+                "depth_based_movement": "uncertain",
+                "position": "right",
+                "in_navigation_path": false,
+                "collision_risk": "UNKNOWN",
+                "risk_reason": "Insufficient movement evidence"
+            },
+            {
+                "track_id": 3,
+                "class": "person",
+                "bbox": [
+                    505,
+                    731,
+                    608,
+                    1066
+                ],
+                "confidence": 0.589,
+                "center": [
+                    556,
+                    898
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.15,
+                "depth_change": -0.121,
+                "depth_based_movement": "uncertain",
+                "position": "right",
+                "in_navigation_path": false,
+                "collision_risk": "UNKNOWN",
+                "risk_reason": "Insufficient movement evidence"
+            },
+            {
+                "track_id": 4,
+                "class": "person",
+                "bbox": [
+                    426,
+                    731,
+                    551,
+                    1085
+                ],
+                "confidence": 0.423,
+                "center": [
+                    488,
+                    908
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.155,
+                "depth_change": -0.11,
+                "depth_based_movement": "uncertain",
+                "position": "right",
+                "in_navigation_path": true,
+                "collision_risk": "UNKNOWN",
+                "risk_reason": "Insufficient movement evidence"
+            },
+            {
+                "track_id": 8,
+                "class": "person",
+                "bbox": [
+                    267,
+                    748,
+                    442,
+                    1274
+                ],
+                "confidence": 0.891,
+                "center": [
+                    354,
+                    1011
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.27,
+                "depth_change": -0.136,
+                "depth_based_movement": "uncertain",
+                "position": "center",
+                "in_navigation_path": true,
+                "collision_risk": "UNKNOWN",
+                "risk_reason": "Insufficient movement evidence"
+            },
+            {
+                "track_id": 1,
+                "class": "person",
+                "bbox": [
+                    21,
+                    663,
+                    234,
+                    1201
+                ],
+                "confidence": 0.857,
+                "center": [
+                    127,
+                    932
+                ],
+                "movement": "possibly_moving_away",
+                "area_change": -0.224,
+                "horizontal_change": -0.057,
+                "normalized_relative_depth": 0.311,
+                "depth_change": -0.021,
+                "depth_based_movement": "uncertain",
+                "position": "left",
+                "in_navigation_path": false,
+                "collision_risk": "UNKNOWN",
+                "risk_reason": "Insufficient movement evidence"
+            }
+        ]
+    },
+    {
+        "frame_id": 46,
+        "timestamp": 3.0,
+        "overall_risk": "HIGH",
+        "objects": [
+            {
+                "track_id": 5,
+                "class": "person",
+                "bbox": [
+                    580,
+                    728,
+                    659,
+                    1035
+                ],
+                "confidence": 0.594,
+                "center": [
+                    619,
+                    881
+                ],
+                "movement": "low_image_motion",
+                "area_change": 0.043,
+                "horizontal_change": -0.013,
+                "normalized_relative_depth": 0.392,
+                "depth_change": 0.251,
+                "depth_based_movement": "uncertain",
+                "position": "right",
+                "in_navigation_path": false,
+                "collision_risk": "UNKNOWN",
+                "risk_reason": "Insufficient movement evidence"
+            },
+            {
+                "track_id": 3,
+                "class": "person",
+                "bbox": [
+                    507,
+                    740,
+                    608,
+                    1068
+                ],
+                "confidence": 0.622,
+                "center": [
+                    557,
+                    904
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.418,
+                "depth_change": 0.268,
+                "depth_based_movement": "uncertain",
+                "position": "right",
+                "in_navigation_path": false,
+                "collision_risk": "UNKNOWN",
+                "risk_reason": "Insufficient movement evidence"
+            },
+            {
+                "track_id": 4,
+                "class": "person",
+                "bbox": [
+                    424,
+                    734,
+                    543,
+                    1076
+                ],
+                "confidence": 0.675,
+                "center": [
+                    483,
+                    905
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.43,
+                "depth_change": 0.275,
+                "depth_based_movement": "uncertain",
+                "position": "right",
+                "in_navigation_path": true,
+                "collision_risk": "UNKNOWN",
+                "risk_reason": "Insufficient movement evidence"
+            },
+            {
+                "track_id": 8,
+                "class": "person",
+                "bbox": [
+                    221,
+                    732,
+                    434,
+                    1280
+                ],
+                "confidence": 0.892,
+                "center": [
+                    327,
+                    1006
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.861,
+                "depth_change": 0.592,
+                "depth_based_movement": "possibly_approaching",
+                "position": "center",
+                "in_navigation_path": true,
+                "collision_risk": "HIGH",
+                "risk_reason": "Close object in central path"
+            },
+            {
+                "track_id": 1,
+                "class": "person",
+                "bbox": [
+                    0,
+                    626,
+                    234,
+                    1280
+                ],
+                "confidence": 0.894,
+                "center": [
+                    117,
+                    953
+                ],
+                "movement": "possibly_approaching",
+                "area_change": 0.335,
+                "horizontal_change": -0.014,
+                "normalized_relative_depth": 0.954,
+                "depth_change": 0.643,
+                "depth_based_movement": "possibly_approaching",
+                "position": "left",
+                "in_navigation_path": false,
+                "collision_risk": "MEDIUM",
+                "risk_reason": "Possible nearby or approaching object"
+            },
+            {
+                "track_id": 22,
+                "class": "person",
+                "bbox": [
+                    630,
+                    773,
+                    720,
+                    1280
+                ],
+                "confidence": 0.349,
+                "center": [
+                    675,
+                    1026
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.757,
+                "depth_change": 0.599,
+                "depth_based_movement": "possibly_approaching",
+                "position": "right",
+                "in_navigation_path": false,
+                "collision_risk": "MEDIUM",
+                "risk_reason": "Possible nearby or approaching object"
+            }
+        ]
+    },
+    {
+        "frame_id": 51,
+        "timestamp": 3.333,
+        "overall_risk": "HIGH",
+        "objects": [
+            {
+                "track_id": 3,
+                "class": "person",
+                "bbox": [
+                    507,
+                    749,
+                    607,
+                    1070
+                ],
+                "confidence": 0.542,
+                "center": [
+                    557,
+                    909
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.346,
+                "depth_change": -0.072,
+                "depth_based_movement": "uncertain",
+                "position": "right",
+                "in_navigation_path": false,
+                "collision_risk": "UNKNOWN",
+                "risk_reason": "Insufficient movement evidence"
+            },
+            {
+                "track_id": 4,
+                "class": "person",
+                "bbox": [
+                    433,
+                    754,
+                    547,
+                    1076
+                ],
+                "confidence": 0.601,
+                "center": [
+                    490,
+                    915
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.347,
+                "depth_change": -0.083,
+                "depth_based_movement": "uncertain",
+                "position": "right",
+                "in_navigation_path": true,
+                "collision_risk": "UNKNOWN",
+                "risk_reason": "Insufficient movement evidence"
+            },
+            {
+                "track_id": 8,
+                "class": "person",
+                "bbox": [
+                    156,
+                    750,
+                    387,
+                    1280
+                ],
+                "confidence": 0.837,
+                "center": [
+                    271,
+                    1015
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.796,
+                "depth_change": -0.066,
+                "depth_based_movement": "uncertain",
+                "position": "center",
+                "in_navigation_path": true,
+                "collision_risk": "HIGH",
+                "risk_reason": "Close object in central path"
+            },
+            {
+                "track_id": 1,
+                "class": "person",
+                "bbox": [
+                    0,
+                    638,
+                    212,
+                    1280
+                ],
+                "confidence": 0.848,
+                "center": [
+                    106,
+                    959
+                ],
+                "movement": "low_image_motion",
+                "area_change": -0.111,
+                "horizontal_change": -0.015,
+                "normalized_relative_depth": 0.931,
+                "depth_change": -0.022,
+                "depth_based_movement": "low_image_motion",
+                "position": "left",
+                "in_navigation_path": false,
+                "collision_risk": "MEDIUM",
+                "risk_reason": "Possible nearby or approaching object"
+            },
+            {
+                "track_id": 22,
+                "class": "person",
+                "bbox": [
+                    595,
+                    743,
+                    707,
+                    1280
+                ],
+                "confidence": 0.822,
+                "center": [
+                    651,
+                    1011
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.657,
+                "depth_change": -0.1,
+                "depth_based_movement": "uncertain",
+                "position": "right",
+                "in_navigation_path": false,
+                "collision_risk": "UNKNOWN",
+                "risk_reason": "Insufficient movement evidence"
+            }
+        ]
+    },
+    {
+        "frame_id": 56,
+        "timestamp": 3.667,
+        "overall_risk": "MEDIUM",
+        "objects": [
+            {
+                "track_id": 8,
+                "class": "person",
+                "bbox": [
+                    82,
+                    748,
+                    330,
+                    1280
+                ],
+                "confidence": 0.826,
+                "center": [
+                    206,
+                    1014
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.74,
+                "depth_change": -0.055,
+                "depth_based_movement": "uncertain",
+                "position": "left",
+                "in_navigation_path": true,
+                "collision_risk": "MEDIUM",
+                "risk_reason": "Obstacle in central path"
+            },
+            {
+                "track_id": 1,
+                "class": "person",
+                "bbox": [
+                    0,
+                    738,
+                    168,
+                    1279
+                ],
+                "confidence": 0.481,
+                "center": [
+                    84,
+                    1008
+                ],
+                "movement": "possibly_moving_away",
+                "area_change": -0.332,
+                "horizontal_change": -0.031,
+                "normalized_relative_depth": 0.963,
+                "depth_change": 0.032,
+                "depth_based_movement": "uncertain",
+                "position": "left",
+                "in_navigation_path": false,
+                "collision_risk": "MEDIUM",
+                "risk_reason": "Possible nearby or approaching object"
+            },
+            {
+                "track_id": 22,
+                "class": "person",
+                "bbox": [
+                    554,
+                    736,
+                    691,
+                    1280
+                ],
+                "confidence": 0.856,
+                "center": [
+                    622,
+                    1008
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.598,
+                "depth_change": -0.059,
+                "depth_based_movement": "uncertain",
+                "position": "right",
+                "in_navigation_path": false,
+                "collision_risk": "UNKNOWN",
+                "risk_reason": "Insufficient movement evidence"
+            },
+            {
+                "track_id": 17,
+                "class": "person",
+                "bbox": [
+                    375,
+                    762,
+                    482,
+                    1184
+                ],
+                "confidence": 0.607,
+                "center": [
+                    428,
+                    973
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.353,
+                "depth_change": null,
+                "depth_based_movement": "unknown",
+                "position": "center",
+                "in_navigation_path": true,
+                "collision_risk": "UNKNOWN",
+                "risk_reason": "Insufficient movement evidence"
+            },
+            {
+                "track_id": 36,
+                "class": "person",
+                "bbox": [
+                    286,
+                    751,
+                    401,
+                    1196
+                ],
+                "confidence": 0.596,
+                "center": [
+                    343,
+                    973
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.372,
+                "depth_change": null,
+                "depth_based_movement": "unknown",
+                "position": "center",
+                "in_navigation_path": true,
+                "collision_risk": "UNKNOWN",
+                "risk_reason": "Insufficient movement evidence"
+            },
+            {
+                "track_id": 3,
+                "class": "person",
+                "bbox": [
+                    495,
+                    755,
+                    592,
+                    1066
+                ],
+                "confidence": 0.341,
+                "center": [
+                    543,
+                    910
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.307,
+                "depth_change": -0.038,
+                "depth_based_movement": "uncertain",
+                "position": "right",
+                "in_navigation_path": false,
+                "collision_risk": "UNKNOWN",
+                "risk_reason": "Insufficient movement evidence"
+            }
+        ]
+    },
+    {
+        "frame_id": 61,
+        "timestamp": 4.0,
+        "overall_risk": "HIGH",
+        "objects": [
+            {
+                "track_id": 8,
+                "class": "person",
+                "bbox": [
+                    6,
+                    735,
+                    277,
+                    1279
+                ],
+                "confidence": 0.866,
+                "center": [
+                    141,
+                    1007
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.938,
+                "depth_change": 0.198,
+                "depth_based_movement": "uncertain",
+                "position": "left",
+                "in_navigation_path": true,
+                "collision_risk": "HIGH",
+                "risk_reason": "Close object in central path"
+            },
+            {
+                "track_id": 22,
+                "class": "person",
+                "bbox": [
+                    532,
+                    701,
+                    700,
+                    1280
+                ],
+                "confidence": 0.875,
+                "center": [
+                    616,
+                    990
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.72,
+                "depth_change": 0.122,
+                "depth_based_movement": "possibly_approaching",
+                "position": "right",
+                "in_navigation_path": false,
+                "collision_risk": "MEDIUM",
+                "risk_reason": "Possible nearby or approaching object"
+            },
+            {
+                "track_id": 17,
+                "class": "person",
+                "bbox": [
+                    404,
+                    757,
+                    527,
+                    1214
+                ],
+                "confidence": 0.806,
+                "center": [
+                    465,
+                    985
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.409,
+                "depth_change": 0.056,
+                "depth_based_movement": "possibly_approaching",
+                "position": "center",
+                "in_navigation_path": true,
+                "collision_risk": "MEDIUM",
+                "risk_reason": "Possible nearby or approaching object"
+            },
+            {
+                "track_id": 36,
+                "class": "person",
+                "bbox": [
+                    297,
+                    755,
+                    420,
+                    1230
+                ],
+                "confidence": 0.786,
+                "center": [
+                    358,
+                    992
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.431,
+                "depth_change": 0.059,
+                "depth_based_movement": "uncertain",
+                "position": "center",
+                "in_navigation_path": true,
+                "collision_risk": "UNKNOWN",
+                "risk_reason": "Insufficient movement evidence"
+            },
+            {
+                "track_id": 43,
+                "class": "person",
+                "bbox": [
+                    126,
+                    768,
+                    387,
+                    1218
+                ],
+                "confidence": 0.629,
+                "center": [
+                    256,
+                    993
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.461,
+                "depth_change": null,
+                "depth_based_movement": "unknown",
+                "position": "center",
+                "in_navigation_path": true,
+                "collision_risk": "UNKNOWN",
+                "risk_reason": "Insufficient movement evidence"
+            }
+        ]
+    },
+    {
+        "frame_id": 66,
+        "timestamp": 4.333,
+        "overall_risk": "MEDIUM",
+        "objects": [
+            {
+                "track_id": 8,
+                "class": "person",
+                "bbox": [
+                    11,
+                    930,
+                    192,
+                    1279
+                ],
+                "confidence": 0.577,
+                "center": [
+                    101,
+                    1104
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.944,
+                "depth_change": 0.005,
+                "depth_based_movement": "uncertain",
+                "position": "left",
+                "in_navigation_path": false,
+                "collision_risk": "MEDIUM",
+                "risk_reason": "Possible nearby or approaching object"
+            },
+            {
+                "track_id": 22,
+                "class": "person",
+                "bbox": [
+                    525,
+                    724,
+                    702,
+                    1280
+                ],
+                "confidence": 0.856,
+                "center": [
+                    613,
+                    1002
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.682,
+                "depth_change": -0.038,
+                "depth_based_movement": "uncertain",
+                "position": "right",
+                "in_navigation_path": false,
+                "collision_risk": "UNKNOWN",
+                "risk_reason": "Insufficient movement evidence"
+            },
+            {
+                "track_id": 17,
+                "class": "person",
+                "bbox": [
+                    446,
+                    771,
+                    575,
+                    1238
+                ],
+                "confidence": 0.683,
+                "center": [
+                    510,
+                    1004
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.392,
+                "depth_change": -0.017,
+                "depth_based_movement": "uncertain",
+                "position": "right",
+                "in_navigation_path": true,
+                "collision_risk": "UNKNOWN",
+                "risk_reason": "Insufficient movement evidence"
+            },
+            {
+                "track_id": 36,
+                "class": "person",
+                "bbox": [
+                    316,
+                    760,
+                    455,
+                    1276
+                ],
+                "confidence": 0.795,
+                "center": [
+                    385,
+                    1018
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.398,
+                "depth_change": -0.033,
+                "depth_based_movement": "uncertain",
+                "position": "center",
+                "in_navigation_path": true,
+                "collision_risk": "UNKNOWN",
+                "risk_reason": "Insufficient movement evidence"
+            },
+            {
+                "track_id": 43,
+                "class": "person",
+                "bbox": [
+                    98,
+                    770,
+                    387,
+                    1280
+                ],
+                "confidence": 0.858,
+                "center": [
+                    242,
+                    1025
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.412,
+                "depth_change": -0.049,
+                "depth_based_movement": "uncertain",
+                "position": "center",
+                "in_navigation_path": true,
+                "collision_risk": "UNKNOWN",
+                "risk_reason": "Insufficient movement evidence"
+            },
+            {
+                "track_id": 45,
+                "class": "person",
+                "bbox": [
+                    0,
+                    777,
+                    154,
+                    1042
+                ],
+                "confidence": 0.581,
+                "center": [
+                    77,
+                    909
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.398,
+                "depth_change": null,
+                "depth_based_movement": "unknown",
+                "position": "left",
+                "in_navigation_path": false,
+                "collision_risk": "UNKNOWN",
+                "risk_reason": "Insufficient movement evidence"
+            }
+        ]
+    },
+    {
+        "frame_id": 71,
+        "timestamp": 4.667,
+        "overall_risk": "MEDIUM",
+        "objects": [
+            {
+                "track_id": 22,
+                "class": "person",
+                "bbox": [
+                    539,
+                    783,
+                    711,
+                    1280
+                ],
+                "confidence": 0.75,
+                "center": [
+                    625,
+                    1031
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.948,
+                "depth_change": 0.265,
+                "depth_based_movement": "uncertain",
+                "position": "right",
+                "in_navigation_path": false,
+                "collision_risk": "MEDIUM",
+                "risk_reason": "Possible nearby or approaching object"
+            },
+            {
+                "track_id": 17,
+                "class": "person",
+                "bbox": [
+                    482,
+                    761,
+                    626,
+                    1280
+                ],
+                "confidence": 0.795,
+                "center": [
+                    554,
+                    1020
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.479,
+                "depth_change": 0.087,
+                "depth_based_movement": "possibly_approaching",
+                "position": "right",
+                "in_navigation_path": false,
+                "collision_risk": "MEDIUM",
+                "risk_reason": "Possible nearby or approaching object"
+            },
+            {
+                "track_id": 36,
+                "class": "person",
+                "bbox": [
+                    343,
+                    754,
+                    492,
+                    1280
+                ],
+                "confidence": 0.866,
+                "center": [
+                    417,
+                    1017
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.466,
+                "depth_change": 0.068,
+                "depth_based_movement": "uncertain",
+                "position": "center",
+                "in_navigation_path": true,
+                "collision_risk": "UNKNOWN",
+                "risk_reason": "Insufficient movement evidence"
+            },
+            {
+                "track_id": 43,
+                "class": "person",
+                "bbox": [
+                    81,
+                    778,
+                    340,
+                    1280
+                ],
+                "confidence": 0.878,
+                "center": [
+                    210,
+                    1029
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.511,
+                "depth_change": 0.099,
+                "depth_based_movement": "uncertain",
+                "position": "left",
+                "in_navigation_path": true,
+                "collision_risk": "MEDIUM",
+                "risk_reason": "Obstacle in central path"
+            },
+            {
+                "track_id": 45,
+                "class": "person",
+                "bbox": [
+                    0,
+                    787,
+                    191,
+                    1247
+                ],
+                "confidence": 0.634,
+                "center": [
+                    95,
+                    1017
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.498,
+                "depth_change": 0.1,
+                "depth_based_movement": "possibly_approaching",
+                "position": "left",
+                "in_navigation_path": false,
+                "collision_risk": "MEDIUM",
+                "risk_reason": "Possible nearby or approaching object"
+            }
+        ]
+    },
+    {
+        "frame_id": 76,
+        "timestamp": 5.0,
+        "overall_risk": "HIGH",
+        "objects": [
+            {
+                "track_id": 22,
+                "class": "person",
+                "bbox": [
+                    591,
+                    825,
+                    720,
+                    1280
+                ],
+                "confidence": 0.469,
+                "center": [
+                    655,
+                    1052
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.848,
+                "depth_change": -0.1,
+                "depth_based_movement": "possibly_moving_away",
+                "position": "right",
+                "in_navigation_path": false,
+                "collision_risk": "MEDIUM",
+                "risk_reason": "Possible nearby or approaching object"
+            },
+            {
+                "track_id": 17,
+                "class": "person",
+                "bbox": [
+                    501,
+                    779,
+                    645,
+                    1280
+                ],
+                "confidence": 0.869,
+                "center": [
+                    573,
+                    1029
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.834,
+                "depth_change": 0.354,
+                "depth_based_movement": "uncertain",
+                "position": "right",
+                "in_navigation_path": false,
+                "collision_risk": "MEDIUM",
+                "risk_reason": "Possible nearby or approaching object"
+            },
+            {
+                "track_id": 36,
+                "class": "person",
+                "bbox": [
+                    340,
+                    778,
+                    495,
+                    1280
+                ],
+                "confidence": 0.874,
+                "center": [
+                    417,
+                    1029
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.839,
+                "depth_change": 0.373,
+                "depth_based_movement": "uncertain",
+                "position": "center",
+                "in_navigation_path": true,
+                "collision_risk": "HIGH",
+                "risk_reason": "Close object in central path"
+            },
+            {
+                "track_id": 43,
+                "class": "person",
+                "bbox": [
+                    50,
+                    781,
+                    290,
+                    1280
+                ],
+                "confidence": 0.851,
+                "center": [
+                    170,
+                    1030
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.885,
+                "depth_change": 0.374,
+                "depth_based_movement": "uncertain",
+                "position": "left",
+                "in_navigation_path": true,
+                "collision_risk": "HIGH",
+                "risk_reason": "Close object in central path"
+            },
+            {
+                "track_id": 45,
+                "class": "person",
+                "bbox": [
+                    0,
+                    781,
+                    172,
+                    1280
+                ],
+                "confidence": 0.593,
+                "center": [
+                    86,
+                    1030
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.866,
+                "depth_change": 0.368,
+                "depth_based_movement": "uncertain",
+                "position": "left",
+                "in_navigation_path": false,
+                "collision_risk": "MEDIUM",
+                "risk_reason": "Possible nearby or approaching object"
+            }
+        ]
+    },
+    {
+        "frame_id": 81,
+        "timestamp": 5.333,
+        "overall_risk": "HIGH",
+        "objects": [
+            {
+                "track_id": 22,
+                "class": "person",
+                "bbox": [
+                    614,
+                    777,
+                    720,
+                    1175
+                ],
+                "confidence": 0.507,
+                "center": [
+                    667,
+                    976
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.7,
+                "depth_change": -0.148,
+                "depth_based_movement": "possibly_moving_away",
+                "position": "right",
+                "in_navigation_path": false,
+                "collision_risk": "LOW",
+                "risk_reason": "No strong risk indicators"
+            },
+            {
+                "track_id": 17,
+                "class": "person",
+                "bbox": [
+                    507,
+                    787,
+                    660,
+                    1280
+                ],
+                "confidence": 0.853,
+                "center": [
+                    583,
+                    1033
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.914,
+                "depth_change": 0.08,
+                "depth_based_movement": "uncertain",
+                "position": "right",
+                "in_navigation_path": false,
+                "collision_risk": "MEDIUM",
+                "risk_reason": "Possible nearby or approaching object"
+            },
+            {
+                "track_id": 36,
+                "class": "person",
+                "bbox": [
+                    319,
+                    759,
+                    492,
+                    1280
+                ],
+                "confidence": 0.887,
+                "center": [
+                    405,
+                    1019
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.911,
+                "depth_change": 0.071,
+                "depth_based_movement": "possibly_approaching",
+                "position": "center",
+                "in_navigation_path": true,
+                "collision_risk": "HIGH",
+                "risk_reason": "Close object in central path"
+            },
+            {
+                "track_id": 43,
+                "class": "person",
+                "bbox": [
+                    7,
+                    793,
+                    240,
+                    1280
+                ],
+                "confidence": 0.874,
+                "center": [
+                    123,
+                    1036
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.968,
+                "depth_change": 0.083,
+                "depth_based_movement": "uncertain",
+                "position": "left",
+                "in_navigation_path": false,
+                "collision_risk": "MEDIUM",
+                "risk_reason": "Possible nearby or approaching object"
+            },
+            {
+                "track_id": 60,
+                "class": "person",
+                "bbox": [
+                    160,
+                    805,
+                    262,
+                    1096
+                ],
+                "confidence": 0.6,
+                "center": [
+                    211,
+                    950
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.544,
+                "depth_change": null,
+                "depth_based_movement": "unknown",
+                "position": "left",
+                "in_navigation_path": true,
+                "collision_risk": "MEDIUM",
+                "risk_reason": "Obstacle in central path"
+            },
+            {
+                "track_id": 61,
+                "class": "car",
+                "bbox": [
+                    142,
+                    766,
+                    378,
+                    939
+                ],
+                "confidence": 0.363,
+                "center": [
+                    260,
+                    852
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.489,
+                "depth_change": null,
+                "depth_based_movement": "unknown",
+                "position": "center",
+                "in_navigation_path": true,
+                "collision_risk": "UNKNOWN",
+                "risk_reason": "Insufficient movement evidence"
+            }
+        ]
+    },
+    {
+        "frame_id": 86,
+        "timestamp": 5.667,
+        "overall_risk": "HIGH",
+        "objects": [
+            {
+                "track_id": 17,
+                "class": "person",
+                "bbox": [
+                    507,
+                    775,
+                    683,
+                    1280
+                ],
+                "confidence": 0.84,
+                "center": [
+                    595,
+                    1027
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.878,
+                "depth_change": -0.036,
+                "depth_based_movement": "uncertain",
+                "position": "right",
+                "in_navigation_path": false,
+                "collision_risk": "MEDIUM",
+                "risk_reason": "Possible nearby or approaching object"
+            },
+            {
+                "track_id": 36,
+                "class": "person",
+                "bbox": [
+                    304,
+                    780,
+                    483,
+                    1279
+                ],
+                "confidence": 0.891,
+                "center": [
+                    393,
+                    1029
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.916,
+                "depth_change": 0.005,
+                "depth_based_movement": "uncertain",
+                "position": "center",
+                "in_navigation_path": true,
+                "collision_risk": "HIGH",
+                "risk_reason": "Close object in central path"
+            },
+            {
+                "track_id": 43,
+                "class": "person",
+                "bbox": [
+                    0,
+                    798,
+                    201,
+                    1280
+                ],
+                "confidence": 0.862,
+                "center": [
+                    100,
+                    1039
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.967,
+                "depth_change": -0.001,
+                "depth_based_movement": "uncertain",
+                "position": "left",
+                "in_navigation_path": false,
+                "collision_risk": "MEDIUM",
+                "risk_reason": "Possible nearby or approaching object"
+            },
+            {
+                "track_id": 60,
+                "class": "person",
+                "bbox": [
+                    133,
+                    798,
+                    243,
+                    1109
+                ],
+                "confidence": 0.769,
+                "center": [
+                    188,
+                    953
+                ],
+                "movement": "possibly_approaching",
+                "area_change": 0.153,
+                "horizontal_change": -0.032,
+                "normalized_relative_depth": 0.519,
+                "depth_change": -0.026,
+                "depth_based_movement": "uncertain",
+                "position": "left",
+                "in_navigation_path": false,
+                "collision_risk": "UNKNOWN",
+                "risk_reason": "Insufficient movement evidence"
+            },
+            {
+                "track_id": 61,
+                "class": "car",
+                "bbox": [
+                    39,
+                    771,
+                    292,
+                    955
+                ],
+                "confidence": 0.627,
+                "center": [
+                    165,
+                    863
+                ],
+                "movement": "moving_left",
+                "area_change": 0.14,
+                "horizontal_change": -0.132,
+                "normalized_relative_depth": 0.483,
+                "depth_change": -0.006,
+                "depth_based_movement": "possible_crossing",
+                "position": "left",
+                "in_navigation_path": true,
+                "collision_risk": "LOW",
+                "risk_reason": "No strong risk indicators"
+            },
+            {
+                "track_id": 22,
+                "class": "person",
+                "bbox": [
+                    605,
+                    773,
+                    720,
+                    1265
+                ],
+                "confidence": 0.424,
+                "center": [
+                    662,
+                    1019
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.883,
+                "depth_change": 0.182,
+                "depth_based_movement": "possibly_approaching",
+                "position": "right",
+                "in_navigation_path": false,
+                "collision_risk": "MEDIUM",
+                "risk_reason": "Possible nearby or approaching object"
+            }
+        ]
+    },
+    {
+        "frame_id": 91,
+        "timestamp": 6.0,
+        "overall_risk": "HIGH",
+        "objects": [
+            {
+                "track_id": 17,
+                "class": "person",
+                "bbox": [
+                    505,
+                    796,
+                    690,
+                    1280
+                ],
+                "confidence": 0.855,
+                "center": [
+                    597,
+                    1038
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.942,
+                "depth_change": 0.064,
+                "depth_based_movement": "uncertain",
+                "position": "right",
+                "in_navigation_path": false,
+                "collision_risk": "MEDIUM",
+                "risk_reason": "Possible nearby or approaching object"
+            },
+            {
+                "track_id": 36,
+                "class": "person",
+                "bbox": [
+                    260,
+                    757,
+                    467,
+                    1279
+                ],
+                "confidence": 0.897,
+                "center": [
+                    363,
+                    1018
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.934,
+                "depth_change": 0.018,
+                "depth_based_movement": "uncertain",
+                "position": "center",
+                "in_navigation_path": true,
+                "collision_risk": "HIGH",
+                "risk_reason": "Close object in central path"
+            },
+            {
+                "track_id": 43,
+                "class": "person",
+                "bbox": [
+                    0,
+                    836,
+                    145,
+                    1280
+                ],
+                "confidence": 0.51,
+                "center": [
+                    72,
+                    1058
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.717,
+                "depth_change": -0.25,
+                "depth_based_movement": "possibly_moving_away",
+                "position": "left",
+                "in_navigation_path": false,
+                "collision_risk": "LOW",
+                "risk_reason": "No strong risk indicators"
+            },
+            {
+                "track_id": 60,
+                "class": "person",
+                "bbox": [
+                    118,
+                    810,
+                    231,
+                    1133
+                ],
+                "confidence": 0.728,
+                "center": [
+                    174,
+                    971
+                ],
+                "movement": "low_image_motion",
+                "area_change": 0.067,
+                "horizontal_change": -0.019,
+                "normalized_relative_depth": 0.496,
+                "depth_change": -0.023,
+                "depth_based_movement": "low_image_motion",
+                "position": "left",
+                "in_navigation_path": false,
+                "collision_risk": "LOW",
+                "risk_reason": "No strong risk indicators"
+            },
+            {
+                "track_id": 63,
+                "class": "person",
+                "bbox": [
+                    226,
+                    755,
+                    334,
+                    912
+                ],
+                "confidence": 0.375,
+                "center": [
+                    280,
+                    833
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.549,
+                "depth_change": null,
+                "depth_based_movement": "unknown",
+                "position": "center",
+                "in_navigation_path": true,
+                "collision_risk": "MEDIUM",
+                "risk_reason": "Obstacle in central path"
+            },
+            {
+                "track_id": 64,
+                "class": "person",
+                "bbox": [
+                    418,
+                    784,
+                    516,
+                    959
+                ],
+                "confidence": 0.472,
+                "center": [
+                    467,
+                    871
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.51,
+                "depth_change": null,
+                "depth_based_movement": "unknown",
+                "position": "center",
+                "in_navigation_path": true,
+                "collision_risk": "MEDIUM",
+                "risk_reason": "Obstacle in central path"
+            },
+            {
+                "track_id": 67,
+                "class": "person",
+                "bbox": [
+                    40,
+                    819,
+                    137,
+                    1113
+                ],
+                "confidence": 0.286,
+                "center": [
+                    88,
+                    966
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.53,
+                "depth_change": null,
+                "depth_based_movement": "unknown",
+                "position": "left",
+                "in_navigation_path": false,
+                "collision_risk": "UNKNOWN",
+                "risk_reason": "Insufficient movement evidence"
+            }
+        ]
+    },
+    {
+        "frame_id": 96,
+        "timestamp": 6.333,
+        "overall_risk": "HIGH",
+        "objects": [
+            {
+                "track_id": 17,
+                "class": "person",
+                "bbox": [
+                    474,
+                    766,
+                    695,
+                    1279
+                ],
+                "confidence": 0.89,
+                "center": [
+                    584,
+                    1022
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.968,
+                "depth_change": 0.026,
+                "depth_based_movement": "uncertain",
+                "position": "right",
+                "in_navigation_path": false,
+                "collision_risk": "MEDIUM",
+                "risk_reason": "Possible nearby or approaching object"
+            },
+            {
+                "track_id": 36,
+                "class": "person",
+                "bbox": [
+                    189,
+                    744,
+                    424,
+                    1279
+                ],
+                "confidence": 0.891,
+                "center": [
+                    306,
+                    1011
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.908,
+                "depth_change": -0.026,
+                "depth_based_movement": "uncertain",
+                "position": "center",
+                "in_navigation_path": true,
+                "collision_risk": "HIGH",
+                "risk_reason": "Close object in central path"
+            },
+            {
+                "track_id": 60,
+                "class": "person",
+                "bbox": [
+                    105,
+                    806,
+                    212,
+                    1132
+                ],
+                "confidence": 0.397,
+                "center": [
+                    158,
+                    969
+                ],
+                "movement": "low_image_motion",
+                "area_change": -0.044,
+                "horizontal_change": -0.022,
+                "normalized_relative_depth": 0.454,
+                "depth_change": -0.041,
+                "depth_based_movement": "low_image_motion",
+                "position": "left",
+                "in_navigation_path": false,
+                "collision_risk": "LOW",
+                "risk_reason": "No strong risk indicators"
+            },
+            {
+                "track_id": 67,
+                "class": "person",
+                "bbox": [
+                    7,
+                    812,
+                    117,
+                    1142
+                ],
+                "confidence": 0.679,
+                "center": [
+                    62,
+                    977
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.484,
+                "depth_change": -0.046,
+                "depth_based_movement": "uncertain",
+                "position": "left",
+                "in_navigation_path": false,
+                "collision_risk": "UNKNOWN",
+                "risk_reason": "Insufficient movement evidence"
+            }
+        ]
+    },
+    {
+        "frame_id": 101,
+        "timestamp": 6.667,
+        "overall_risk": "HIGH",
+        "objects": [
+            {
+                "track_id": 17,
+                "class": "person",
+                "bbox": [
+                    452,
+                    755,
+                    702,
+                    1279
+                ],
+                "confidence": 0.894,
+                "center": [
+                    577,
+                    1017
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.939,
+                "depth_change": -0.029,
+                "depth_based_movement": "uncertain",
+                "position": "right",
+                "in_navigation_path": true,
+                "collision_risk": "HIGH",
+                "risk_reason": "Close object in central path"
+            },
+            {
+                "track_id": 36,
+                "class": "person",
+                "bbox": [
+                    138,
+                    759,
+                    393,
+                    1279
+                ],
+                "confidence": 0.915,
+                "center": [
+                    265,
+                    1019
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.948,
+                "depth_change": 0.04,
+                "depth_based_movement": "uncertain",
+                "position": "center",
+                "in_navigation_path": true,
+                "collision_risk": "HIGH",
+                "risk_reason": "Close object in central path"
+            },
+            {
+                "track_id": 67,
+                "class": "person",
+                "bbox": [
+                    0,
+                    822,
+                    113,
+                    1164
+                ],
+                "confidence": 0.57,
+                "center": [
+                    56,
+                    993
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.456,
+                "depth_change": -0.028,
+                "depth_based_movement": "uncertain",
+                "position": "left",
+                "in_navigation_path": false,
+                "collision_risk": "UNKNOWN",
+                "risk_reason": "Insufficient movement evidence"
+            }
+        ]
+    },
+    {
+        "frame_id": 106,
+        "timestamp": 7.0,
+        "overall_risk": "HIGH",
+        "objects": [
+            {
+                "track_id": 17,
+                "class": "person",
+                "bbox": [
+                    424,
+                    783,
+                    687,
+                    1279
+                ],
+                "confidence": 0.923,
+                "center": [
+                    555,
+                    1031
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.938,
+                "depth_change": -0.001,
+                "depth_based_movement": "uncertain",
+                "position": "right",
+                "in_navigation_path": true,
+                "collision_risk": "HIGH",
+                "risk_reason": "Close object in central path"
+            },
+            {
+                "track_id": 36,
+                "class": "person",
+                "bbox": [
+                    54,
+                    709,
+                    365,
+                    1279
+                ],
+                "confidence": 0.921,
+                "center": [
+                    209,
+                    994
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.917,
+                "depth_change": -0.031,
+                "depth_based_movement": "uncertain",
+                "position": "left",
+                "in_navigation_path": true,
+                "collision_risk": "HIGH",
+                "risk_reason": "Close object in central path"
+            },
+            {
+                "track_id": 78,
+                "class": "person",
+                "bbox": [
+                    309,
+                    790,
+                    415,
+                    1061
+                ],
+                "confidence": 0.334,
+                "center": [
+                    362,
+                    925
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.422,
+                "depth_change": null,
+                "depth_based_movement": "unknown",
+                "position": "center",
+                "in_navigation_path": true,
+                "collision_risk": "UNKNOWN",
+                "risk_reason": "Insufficient movement evidence"
+            }
+        ]
+    },
+    {
+        "frame_id": 111,
+        "timestamp": 7.333,
+        "overall_risk": "HIGH",
+        "objects": [
+            {
+                "track_id": 17,
+                "class": "person",
+                "bbox": [
+                    325,
+                    745,
+                    660,
+                    1279
+                ],
+                "confidence": 0.92,
+                "center": [
+                    492,
+                    1012
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.927,
+                "depth_change": -0.011,
+                "depth_based_movement": "uncertain",
+                "position": "right",
+                "in_navigation_path": true,
+                "collision_risk": "HIGH",
+                "risk_reason": "Close object in central path"
+            },
+            {
+                "track_id": 36,
+                "class": "person",
+                "bbox": [
+                    0,
+                    769,
+                    288,
+                    1279
+                ],
+                "confidence": 0.881,
+                "center": [
+                    144,
+                    1024
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.907,
+                "depth_change": -0.01,
+                "depth_based_movement": "uncertain",
+                "position": "left",
+                "in_navigation_path": true,
+                "collision_risk": "HIGH",
+                "risk_reason": "Close object in central path"
+            },
+            {
+                "track_id": 87,
+                "class": "person",
+                "bbox": [
+                    523,
+                    807,
+                    694,
+                    1033
+                ],
+                "confidence": 0.554,
+                "center": [
+                    608,
+                    920
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.397,
+                "depth_change": null,
+                "depth_based_movement": "unknown",
+                "position": "right",
+                "in_navigation_path": false,
+                "collision_risk": "UNKNOWN",
+                "risk_reason": "Insufficient movement evidence"
+            },
+            {
+                "track_id": 76,
+                "class": "person",
+                "bbox": [
+                    92,
+                    760,
+                    247,
+                    1014
+                ],
+                "confidence": 0.704,
+                "center": [
+                    169,
+                    887
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.437,
+                "depth_change": null,
+                "depth_based_movement": "unknown",
+                "position": "left",
+                "in_navigation_path": false,
+                "collision_risk": "UNKNOWN",
+                "risk_reason": "Insufficient movement evidence"
+            }
+        ]
+    },
+    {
+        "frame_id": 116,
+        "timestamp": 7.667,
+        "overall_risk": "HIGH",
+        "objects": [
+            {
+                "track_id": 17,
+                "class": "person",
+                "bbox": [
+                    180,
+                    713,
+                    622,
+                    1279
+                ],
+                "confidence": 0.924,
+                "center": [
+                    401,
+                    996
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.865,
+                "depth_change": -0.062,
+                "depth_based_movement": "uncertain",
+                "position": "center",
+                "in_navigation_path": true,
+                "collision_risk": "HIGH",
+                "risk_reason": "Close object in central path"
+            },
+            {
+                "track_id": 36,
+                "class": "person",
+                "bbox": [
+                    0,
+                    994,
+                    140,
+                    1279
+                ],
+                "confidence": 0.517,
+                "center": [
+                    70,
+                    1136
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.988,
+                "depth_change": 0.08,
+                "depth_based_movement": "uncertain",
+                "position": "left",
+                "in_navigation_path": false,
+                "collision_risk": "MEDIUM",
+                "risk_reason": "Possible nearby or approaching object"
+            },
+            {
+                "track_id": 87,
+                "class": "person",
+                "bbox": [
+                    490,
+                    803,
+                    720,
+                    1163
+                ],
+                "confidence": 0.823,
+                "center": [
+                    605,
+                    983
+                ],
+                "movement": "possibly_approaching",
+                "area_change": 1.143,
+                "horizontal_change": -0.004,
+                "normalized_relative_depth": 0.353,
+                "depth_change": -0.044,
+                "depth_based_movement": "uncertain",
+                "position": "right",
+                "in_navigation_path": false,
+                "collision_risk": "UNKNOWN",
+                "risk_reason": "Insufficient movement evidence"
+            },
+            {
+                "track_id": 76,
+                "class": "person",
+                "bbox": [
+                    0,
+                    732,
+                    240,
+                    1146
+                ],
+                "confidence": 0.847,
+                "center": [
+                    120,
+                    939
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.442,
+                "depth_change": 0.005,
+                "depth_based_movement": "uncertain",
+                "position": "left",
+                "in_navigation_path": false,
+                "collision_risk": "UNKNOWN",
+                "risk_reason": "Insufficient movement evidence"
+            },
+            {
+                "track_id": 64,
+                "class": "person",
+                "bbox": [
+                    434,
+                    805,
+                    555,
+                    1035
+                ],
+                "confidence": 0.605,
+                "center": [
+                    494,
+                    920
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.333,
+                "depth_change": null,
+                "depth_based_movement": "unknown",
+                "position": "right",
+                "in_navigation_path": true,
+                "collision_risk": "UNKNOWN",
+                "risk_reason": "Insufficient movement evidence"
+            }
+        ]
+    },
+    {
+        "frame_id": 121,
+        "timestamp": 8.0,
+        "overall_risk": "UNKNOWN",
+        "objects": [
+            {
+                "track_id": 17,
+                "class": "person",
+                "bbox": [
+                    15,
+                    875,
+                    370,
+                    1279
+                ],
+                "confidence": 0.338,
+                "center": [
+                    192,
+                    1077
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.318,
+                "depth_change": -0.546,
+                "depth_based_movement": "possibly_moving_away",
+                "position": "left",
+                "in_navigation_path": true,
+                "collision_risk": "LOW",
+                "risk_reason": "No strong risk indicators"
+            },
+            {
+                "track_id": 87,
+                "class": "person",
+                "bbox": [
+                    499,
+                    810,
+                    720,
+                    1202
+                ],
+                "confidence": 0.734,
+                "center": [
+                    609,
+                    1006
+                ],
+                "movement": "low_image_motion",
+                "area_change": 0.046,
+                "horizontal_change": 0.006,
+                "normalized_relative_depth": 0.268,
+                "depth_change": -0.084,
+                "depth_based_movement": "uncertain",
+                "position": "right",
+                "in_navigation_path": false,
+                "collision_risk": "UNKNOWN",
+                "risk_reason": "Insufficient movement evidence"
+            },
+            {
+                "track_id": 64,
+                "class": "person",
+                "bbox": [
+                    409,
+                    802,
+                    619,
+                    1258
+                ],
+                "confidence": 0.801,
+                "center": [
+                    514,
+                    1030
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.274,
+                "depth_change": -0.059,
+                "depth_based_movement": "uncertain",
+                "position": "right",
+                "in_navigation_path": true,
+                "collision_risk": "UNKNOWN",
+                "risk_reason": "Insufficient movement evidence"
+            },
+            {
+                "track_id": 97,
+                "class": "person",
+                "bbox": [
+                    282,
+                    773,
+                    455,
+                    1249
+                ],
+                "confidence": 0.807,
+                "center": [
+                    368,
+                    1011
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.263,
+                "depth_change": null,
+                "depth_based_movement": "unknown",
+                "position": "center",
+                "in_navigation_path": true,
+                "collision_risk": "UNKNOWN",
+                "risk_reason": "Insufficient movement evidence"
+            },
+            {
+                "track_id": 100,
+                "class": "person",
+                "bbox": [
+                    195,
+                    797,
+                    281,
+                    1131
+                ],
+                "confidence": 0.418,
+                "center": [
+                    238,
+                    964
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.238,
+                "depth_change": null,
+                "depth_based_movement": "unknown",
+                "position": "left",
+                "in_navigation_path": true,
+                "collision_risk": "UNKNOWN",
+                "risk_reason": "Insufficient movement evidence"
+            },
+            {
+                "track_id": 101,
+                "class": "person",
+                "bbox": [
+                    252,
+                    783,
+                    337,
+                    1143
+                ],
+                "confidence": 0.384,
+                "center": [
+                    294,
+                    963
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.237,
+                "depth_change": null,
+                "depth_based_movement": "unknown",
+                "position": "center",
+                "in_navigation_path": true,
+                "collision_risk": "UNKNOWN",
+                "risk_reason": "Insufficient movement evidence"
+            }
+        ]
+    },
+    {
+        "frame_id": 126,
+        "timestamp": 8.333,
+        "overall_risk": "MEDIUM",
+        "objects": [
+            {
+                "track_id": 64,
+                "class": "person",
+                "bbox": [
+                    444,
+                    793,
+                    646,
+                    1280
+                ],
+                "confidence": 0.852,
+                "center": [
+                    545,
+                    1036
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.694,
+                "depth_change": 0.42,
+                "depth_based_movement": "uncertain",
+                "position": "right",
+                "in_navigation_path": true,
+                "collision_risk": "MEDIUM",
+                "risk_reason": "Obstacle in central path"
+            },
+            {
+                "track_id": 97,
+                "class": "person",
+                "bbox": [
+                    287,
+                    771,
+                    467,
+                    1280
+                ],
+                "confidence": 0.83,
+                "center": [
+                    377,
+                    1025
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.652,
+                "depth_change": 0.389,
+                "depth_based_movement": "uncertain",
+                "position": "center",
+                "in_navigation_path": true,
+                "collision_risk": "MEDIUM",
+                "risk_reason": "Obstacle in central path"
+            },
+            {
+                "track_id": 100,
+                "class": "person",
+                "bbox": [
+                    158,
+                    791,
+                    251,
+                    1151
+                ],
+                "confidence": 0.496,
+                "center": [
+                    204,
+                    971
+                ],
+                "movement": "possibly_approaching",
+                "area_change": 0.166,
+                "horizontal_change": -0.047,
+                "normalized_relative_depth": 0.554,
+                "depth_change": 0.316,
+                "depth_based_movement": "possibly_approaching",
+                "position": "left",
+                "in_navigation_path": false,
+                "collision_risk": "MEDIUM",
+                "risk_reason": "Possible nearby or approaching object"
+            },
+            {
+                "track_id": 101,
+                "class": "person",
+                "bbox": [
+                    238,
+                    774,
+                    329,
+                    1148
+                ],
+                "confidence": 0.599,
+                "center": [
+                    283,
+                    961
+                ],
+                "movement": "low_image_motion",
+                "area_change": 0.112,
+                "horizontal_change": -0.015,
+                "normalized_relative_depth": 0.549,
+                "depth_change": 0.313,
+                "depth_based_movement": "uncertain",
+                "position": "center",
+                "in_navigation_path": true,
+                "collision_risk": "MEDIUM",
+                "risk_reason": "Obstacle in central path"
+            },
+            {
+                "track_id": 102,
+                "class": "person",
+                "bbox": [
+                    81,
+                    792,
+                    219,
+                    1263
+                ],
+                "confidence": 0.738,
+                "center": [
+                    150,
+                    1027
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.649,
+                "depth_change": null,
+                "depth_based_movement": "unknown",
+                "position": "left",
+                "in_navigation_path": false,
+                "collision_risk": "UNKNOWN",
+                "risk_reason": "Insufficient movement evidence"
+            },
+            {
+                "track_id": 60,
+                "class": "person",
+                "bbox": [
+                    0,
+                    728,
+                    156,
+                    1279
+                ],
+                "confidence": 0.694,
+                "center": [
+                    78,
+                    1003
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.723,
+                "depth_change": null,
+                "depth_based_movement": "unknown",
+                "position": "left",
+                "in_navigation_path": false,
+                "collision_risk": "UNKNOWN",
+                "risk_reason": "Insufficient movement evidence"
+            }
+        ]
+    },
+    {
+        "frame_id": 131,
+        "timestamp": 8.667,
+        "overall_risk": "HIGH",
+        "objects": [
+            {
+                "track_id": 64,
+                "class": "person",
+                "bbox": [
+                    464,
+                    803,
+                    664,
+                    1280
+                ],
+                "confidence": 0.868,
+                "center": [
+                    564,
+                    1041
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.795,
+                "depth_change": 0.102,
+                "depth_based_movement": "uncertain",
+                "position": "right",
+                "in_navigation_path": true,
+                "collision_risk": "HIGH",
+                "risk_reason": "Close object in central path"
+            },
+            {
+                "track_id": 97,
+                "class": "person",
+                "bbox": [
+                    294,
+                    776,
+                    467,
+                    1280
+                ],
+                "confidence": 0.86,
+                "center": [
+                    380,
+                    1028
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.736,
+                "depth_change": 0.084,
+                "depth_based_movement": "uncertain",
+                "position": "center",
+                "in_navigation_path": true,
+                "collision_risk": "MEDIUM",
+                "risk_reason": "Obstacle in central path"
+            },
+            {
+                "track_id": 100,
+                "class": "person",
+                "bbox": [
+                    156,
+                    793,
+                    248,
+                    1165
+                ],
+                "confidence": 0.4,
+                "center": [
+                    202,
+                    979
+                ],
+                "movement": "low_image_motion",
+                "area_change": 0.022,
+                "horizontal_change": -0.003,
+                "normalized_relative_depth": 0.591,
+                "depth_change": 0.037,
+                "depth_based_movement": "low_image_motion",
+                "position": "left",
+                "in_navigation_path": false,
+                "collision_risk": "LOW",
+                "risk_reason": "No strong risk indicators"
+            },
+            {
+                "track_id": 101,
+                "class": "person",
+                "bbox": [
+                    227,
+                    774,
+                    325,
+                    1176
+                ],
+                "confidence": 0.7,
+                "center": [
+                    276,
+                    975
+                ],
+                "movement": "possibly_approaching",
+                "area_change": 0.158,
+                "horizontal_change": -0.01,
+                "normalized_relative_depth": 0.591,
+                "depth_change": 0.041,
+                "depth_based_movement": "uncertain",
+                "position": "center",
+                "in_navigation_path": true,
+                "collision_risk": "MEDIUM",
+                "risk_reason": "Obstacle in central path"
+            },
+            {
+                "track_id": 102,
+                "class": "person",
+                "bbox": [
+                    68,
+                    800,
+                    208,
+                    1278
+                ],
+                "confidence": 0.817,
+                "center": [
+                    138,
+                    1039
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.727,
+                "depth_change": 0.078,
+                "depth_based_movement": "uncertain",
+                "position": "left",
+                "in_navigation_path": false,
+                "collision_risk": "UNKNOWN",
+                "risk_reason": "Insufficient movement evidence"
+            },
+            {
+                "track_id": 60,
+                "class": "person",
+                "bbox": [
+                    0,
+                    823,
+                    101,
+                    1254
+                ],
+                "confidence": 0.507,
+                "center": [
+                    50,
+                    1038
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.758,
+                "depth_change": 0.035,
+                "depth_based_movement": "uncertain",
+                "position": "left",
+                "in_navigation_path": false,
+                "collision_risk": "MEDIUM",
+                "risk_reason": "Possible nearby or approaching object"
+            },
+            {
+                "track_id": 112,
+                "class": "person",
+                "bbox": [
+                    35,
+                    703,
+                    89,
+                    857
+                ],
+                "confidence": 0.306,
+                "center": [
+                    62,
+                    780
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.28,
+                "depth_change": null,
+                "depth_based_movement": "unknown",
+                "position": "left",
+                "in_navigation_path": false,
+                "collision_risk": "UNKNOWN",
+                "risk_reason": "Insufficient movement evidence"
+            },
+            {
+                "track_id": 107,
+                "class": "car",
+                "bbox": [
+                    586,
+                    776,
+                    719,
+                    954
+                ],
+                "confidence": 0.439,
+                "center": [
+                    652,
+                    865
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.442,
+                "depth_change": null,
+                "depth_based_movement": "unknown",
+                "position": "right",
+                "in_navigation_path": false,
+                "collision_risk": "UNKNOWN",
+                "risk_reason": "Insufficient movement evidence"
+            }
+        ]
+    },
+    {
+        "frame_id": 136,
+        "timestamp": 9.0,
+        "overall_risk": "HIGH",
+        "objects": [
+            {
+                "track_id": 64,
+                "class": "person",
+                "bbox": [
+                    468,
+                    788,
+                    673,
+                    1280
+                ],
+                "confidence": 0.866,
+                "center": [
+                    570,
+                    1034
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.954,
+                "depth_change": 0.159,
+                "depth_based_movement": "uncertain",
+                "position": "right",
+                "in_navigation_path": false,
+                "collision_risk": "MEDIUM",
+                "risk_reason": "Possible nearby or approaching object"
+            },
+            {
+                "track_id": 97,
+                "class": "person",
+                "bbox": [
+                    291,
+                    775,
+                    465,
+                    1280
+                ],
+                "confidence": 0.859,
+                "center": [
+                    378,
+                    1027
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.853,
+                "depth_change": 0.117,
+                "depth_based_movement": "uncertain",
+                "position": "center",
+                "in_navigation_path": true,
+                "collision_risk": "HIGH",
+                "risk_reason": "Close object in central path"
+            },
+            {
+                "track_id": 101,
+                "class": "person",
+                "bbox": [
+                    216,
+                    759,
+                    319,
+                    1177
+                ],
+                "confidence": 0.73,
+                "center": [
+                    267,
+                    968
+                ],
+                "movement": "low_image_motion",
+                "area_change": 0.093,
+                "horizontal_change": -0.013,
+                "normalized_relative_depth": 0.659,
+                "depth_change": 0.068,
+                "depth_based_movement": "uncertain",
+                "position": "center",
+                "in_navigation_path": true,
+                "collision_risk": "MEDIUM",
+                "risk_reason": "Obstacle in central path"
+            },
+            {
+                "track_id": 102,
+                "class": "person",
+                "bbox": [
+                    63,
+                    795,
+                    214,
+                    1280
+                ],
+                "confidence": 0.849,
+                "center": [
+                    138,
+                    1037
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.821,
+                "depth_change": 0.094,
+                "depth_based_movement": "uncertain",
+                "position": "left",
+                "in_navigation_path": false,
+                "collision_risk": "MEDIUM",
+                "risk_reason": "Possible nearby or approaching object"
+            },
+            {
+                "track_id": 112,
+                "class": "person",
+                "bbox": [
+                    34,
+                    702,
+                    86,
+                    849
+                ],
+                "confidence": 0.377,
+                "center": [
+                    60,
+                    775
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.288,
+                "depth_change": 0.008,
+                "depth_based_movement": "uncertain",
+                "position": "left",
+                "in_navigation_path": false,
+                "collision_risk": "UNKNOWN",
+                "risk_reason": "Insufficient movement evidence"
+            },
+            {
+                "track_id": 107,
+                "class": "car",
+                "bbox": [
+                    483,
+                    771,
+                    656,
+                    966
+                ],
+                "confidence": 0.765,
+                "center": [
+                    569,
+                    868
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.907,
+                "depth_change": 0.464,
+                "depth_based_movement": "possibly_approaching",
+                "position": "right",
+                "in_navigation_path": false,
+                "collision_risk": "MEDIUM",
+                "risk_reason": "Possible nearby or approaching object"
+            },
+            {
+                "track_id": 121,
+                "class": "person",
+                "bbox": [
+                    0,
+                    794,
+                    56,
+                    1181
+                ],
+                "confidence": 0.475,
+                "center": [
+                    28,
+                    987
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.683,
+                "depth_change": null,
+                "depth_based_movement": "unknown",
+                "position": "left",
+                "in_navigation_path": false,
+                "collision_risk": "UNKNOWN",
+                "risk_reason": "Insufficient movement evidence"
+            }
+        ]
+    },
+    {
+        "frame_id": 141,
+        "timestamp": 9.333,
+        "overall_risk": "HIGH",
+        "objects": [
+            {
+                "track_id": 64,
+                "class": "person",
+                "bbox": [
+                    509,
+                    808,
+                    706,
+                    1280
+                ],
+                "confidence": 0.899,
+                "center": [
+                    607,
+                    1044
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.97,
+                "depth_change": 0.016,
+                "depth_based_movement": "uncertain",
+                "position": "right",
+                "in_navigation_path": false,
+                "collision_risk": "MEDIUM",
+                "risk_reason": "Possible nearby or approaching object"
+            },
+            {
+                "track_id": 97,
+                "class": "person",
+                "bbox": [
+                    290,
+                    779,
+                    469,
+                    1279
+                ],
+                "confidence": 0.885,
+                "center": [
+                    379,
+                    1029
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.878,
+                "depth_change": 0.025,
+                "depth_based_movement": "uncertain",
+                "position": "center",
+                "in_navigation_path": true,
+                "collision_risk": "HIGH",
+                "risk_reason": "Close object in central path"
+            },
+            {
+                "track_id": 101,
+                "class": "person",
+                "bbox": [
+                    215,
+                    766,
+                    324,
+                    1203
+                ],
+                "confidence": 0.743,
+                "center": [
+                    269,
+                    984
+                ],
+                "movement": "low_image_motion",
+                "area_change": 0.106,
+                "horizontal_change": 0.003,
+                "normalized_relative_depth": 0.67,
+                "depth_change": 0.012,
+                "depth_based_movement": "low_image_motion",
+                "position": "center",
+                "in_navigation_path": true,
+                "collision_risk": "MEDIUM",
+                "risk_reason": "Obstacle in central path"
+            },
+            {
+                "track_id": 102,
+                "class": "person",
+                "bbox": [
+                    42,
+                    792,
+                    201,
+                    1280
+                ],
+                "confidence": 0.86,
+                "center": [
+                    121,
+                    1036
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.842,
+                "depth_change": 0.021,
+                "depth_based_movement": "uncertain",
+                "position": "left",
+                "in_navigation_path": false,
+                "collision_risk": "MEDIUM",
+                "risk_reason": "Possible nearby or approaching object"
+            },
+            {
+                "track_id": 107,
+                "class": "car",
+                "bbox": [
+                    437,
+                    770,
+                    610,
+                    924
+                ],
+                "confidence": 0.402,
+                "center": [
+                    523,
+                    847
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.451,
+                "depth_change": -0.456,
+                "depth_based_movement": "possibly_moving_away",
+                "position": "right",
+                "in_navigation_path": true,
+                "collision_risk": "LOW",
+                "risk_reason": "No strong risk indicators"
+            },
+            {
+                "track_id": 100,
+                "class": "person",
+                "bbox": [
+                    148,
+                    796,
+                    241,
+                    1182
+                ],
+                "confidence": 0.349,
+                "center": [
+                    194,
+                    989
+                ],
+                "movement": "low_image_motion",
+                "area_change": 0.049,
+                "horizontal_change": -0.011,
+                "normalized_relative_depth": 0.656,
+                "depth_change": 0.064,
+                "depth_based_movement": "uncertain",
+                "position": "left",
+                "in_navigation_path": false,
+                "collision_risk": "UNKNOWN",
+                "risk_reason": "Insufficient movement evidence"
+            }
+        ]
+    },
+    {
+        "frame_id": 146,
+        "timestamp": 9.667,
+        "overall_risk": "HIGH",
+        "objects": [
+            {
+                "track_id": 64,
+                "class": "person",
+                "bbox": [
+                    535,
+                    799,
+                    720,
+                    1280
+                ],
+                "confidence": 0.892,
+                "center": [
+                    627,
+                    1039
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.953,
+                "depth_change": -0.017,
+                "depth_based_movement": "uncertain",
+                "position": "right",
+                "in_navigation_path": false,
+                "collision_risk": "MEDIUM",
+                "risk_reason": "Possible nearby or approaching object"
+            },
+            {
+                "track_id": 97,
+                "class": "person",
+                "bbox": [
+                    304,
+                    762,
+                    493,
+                    1279
+                ],
+                "confidence": 0.845,
+                "center": [
+                    398,
+                    1020
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.881,
+                "depth_change": 0.003,
+                "depth_based_movement": "uncertain",
+                "position": "center",
+                "in_navigation_path": true,
+                "collision_risk": "HIGH",
+                "risk_reason": "Close object in central path"
+            },
+            {
+                "track_id": 101,
+                "class": "person",
+                "bbox": [
+                    212,
+                    772,
+                    323,
+                    1203
+                ],
+                "confidence": 0.711,
+                "center": [
+                    267,
+                    987
+                ],
+                "movement": "low_image_motion",
+                "area_change": 0.004,
+                "horizontal_change": -0.003,
+                "normalized_relative_depth": 0.644,
+                "depth_change": -0.026,
+                "depth_based_movement": "low_image_motion",
+                "position": "center",
+                "in_navigation_path": true,
+                "collision_risk": "MEDIUM",
+                "risk_reason": "Obstacle in central path"
+            },
+            {
+                "track_id": 102,
+                "class": "person",
+                "bbox": [
+                    6,
+                    799,
+                    171,
+                    1280
+                ],
+                "confidence": 0.875,
+                "center": [
+                    88,
+                    1039
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.806,
+                "depth_change": -0.036,
+                "depth_based_movement": "uncertain",
+                "position": "left",
+                "in_navigation_path": false,
+                "collision_risk": "MEDIUM",
+                "risk_reason": "Possible nearby or approaching object"
+            },
+            {
+                "track_id": 100,
+                "class": "person",
+                "bbox": [
+                    119,
+                    798,
+                    222,
+                    1181
+                ],
+                "confidence": 0.585,
+                "center": [
+                    170,
+                    989
+                ],
+                "movement": "moving_left",
+                "area_change": 0.099,
+                "horizontal_change": -0.033,
+                "normalized_relative_depth": 0.645,
+                "depth_change": -0.01,
+                "depth_based_movement": "possible_crossing",
+                "position": "left",
+                "in_navigation_path": false,
+                "collision_risk": "MEDIUM",
+                "risk_reason": "Possible crossing obstacle"
+            },
+            {
+                "track_id": 127,
+                "class": "person",
+                "bbox": [
+                    481,
+                    788,
+                    597,
+                    1058
+                ],
+                "confidence": 0.713,
+                "center": [
+                    539,
+                    923
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.482,
+                "depth_change": null,
+                "depth_based_movement": "unknown",
+                "position": "right",
+                "in_navigation_path": false,
+                "collision_risk": "UNKNOWN",
+                "risk_reason": "Insufficient movement evidence"
+            },
+            {
+                "track_id": 107,
+                "class": "car",
+                "bbox": [
+                    302,
+                    759,
+                    496,
+                    901
+                ],
+                "confidence": 0.509,
+                "center": [
+                    399,
+                    830
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.609,
+                "depth_change": 0.158,
+                "depth_based_movement": "uncertain",
+                "position": "center",
+                "in_navigation_path": true,
+                "collision_risk": "MEDIUM",
+                "risk_reason": "Obstacle in central path"
+            }
+        ]
+    },
+    {
+        "frame_id": 151,
+        "timestamp": 10.0,
+        "overall_risk": "HIGH",
+        "objects": [
+            {
+                "track_id": 64,
+                "class": "person",
+                "bbox": [
+                    566,
+                    806,
+                    720,
+                    1279
+                ],
+                "confidence": 0.858,
+                "center": [
+                    643,
+                    1042
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.96,
+                "depth_change": 0.007,
+                "depth_based_movement": "uncertain",
+                "position": "right",
+                "in_navigation_path": false,
+                "collision_risk": "MEDIUM",
+                "risk_reason": "Possible nearby or approaching object"
+            },
+            {
+                "track_id": 97,
+                "class": "person",
+                "bbox": [
+                    290,
+                    764,
+                    497,
+                    1277
+                ],
+                "confidence": 0.891,
+                "center": [
+                    393,
+                    1020
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.91,
+                "depth_change": 0.029,
+                "depth_based_movement": "uncertain",
+                "position": "center",
+                "in_navigation_path": true,
+                "collision_risk": "HIGH",
+                "risk_reason": "Close object in central path"
+            },
+            {
+                "track_id": 101,
+                "class": "person",
+                "bbox": [
+                    209,
+                    768,
+                    331,
+                    1229
+                ],
+                "confidence": 0.713,
+                "center": [
+                    270,
+                    998
+                ],
+                "movement": "possibly_approaching",
+                "area_change": 0.176,
+                "horizontal_change": 0.004,
+                "normalized_relative_depth": 0.628,
+                "depth_change": -0.017,
+                "depth_based_movement": "uncertain",
+                "position": "center",
+                "in_navigation_path": true,
+                "collision_risk": "MEDIUM",
+                "risk_reason": "Obstacle in central path"
+            },
+            {
+                "track_id": 102,
+                "class": "person",
+                "bbox": [
+                    0,
+                    805,
+                    160,
+                    1280
+                ],
+                "confidence": 0.849,
+                "center": [
+                    80,
+                    1042
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.796,
+                "depth_change": -0.009,
+                "depth_based_movement": "uncertain",
+                "position": "left",
+                "in_navigation_path": false,
+                "collision_risk": "MEDIUM",
+                "risk_reason": "Possible nearby or approaching object"
+            },
+            {
+                "track_id": 100,
+                "class": "person",
+                "bbox": [
+                    100,
+                    791,
+                    226,
+                    1234
+                ],
+                "confidence": 0.776,
+                "center": [
+                    163,
+                    1012
+                ],
+                "movement": "possibly_approaching",
+                "area_change": 0.415,
+                "horizontal_change": -0.01,
+                "normalized_relative_depth": 0.642,
+                "depth_change": -0.004,
+                "depth_based_movement": "uncertain",
+                "position": "left",
+                "in_navigation_path": false,
+                "collision_risk": "UNKNOWN",
+                "risk_reason": "Insufficient movement evidence"
+            },
+            {
+                "track_id": 127,
+                "class": "person",
+                "bbox": [
+                    472,
+                    790,
+                    581,
+                    1056
+                ],
+                "confidence": 0.724,
+                "center": [
+                    526,
+                    923
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.436,
+                "depth_change": -0.047,
+                "depth_based_movement": "uncertain",
+                "position": "right",
+                "in_navigation_path": false,
+                "collision_risk": "UNKNOWN",
+                "risk_reason": "Insufficient movement evidence"
+            },
+            {
+                "track_id": 107,
+                "class": "car",
+                "bbox": [
+                    193,
+                    762,
+                    378,
+                    886
+                ],
+                "confidence": 0.449,
+                "center": [
+                    285,
+                    824
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.481,
+                "depth_change": -0.129,
+                "depth_based_movement": "possibly_moving_away",
+                "position": "center",
+                "in_navigation_path": true,
+                "collision_risk": "LOW",
+                "risk_reason": "No strong risk indicators"
+            }
+        ]
+    },
+    {
+        "frame_id": 156,
+        "timestamp": 10.333,
+        "overall_risk": "HIGH",
+        "objects": [
+            {
+                "track_id": 64,
+                "class": "person",
+                "bbox": [
+                    560,
+                    933,
+                    687,
+                    1277
+                ],
+                "confidence": 0.51,
+                "center": [
+                    623,
+                    1105
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.558,
+                "depth_change": -0.402,
+                "depth_based_movement": "possibly_moving_away",
+                "position": "right",
+                "in_navigation_path": false,
+                "collision_risk": "LOW",
+                "risk_reason": "No strong risk indicators"
+            },
+            {
+                "track_id": 97,
+                "class": "person",
+                "bbox": [
+                    304,
+                    749,
+                    550,
+                    1279
+                ],
+                "confidence": 0.632,
+                "center": [
+                    427,
+                    1014
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.861,
+                "depth_change": -0.049,
+                "depth_based_movement": "uncertain",
+                "position": "center",
+                "in_navigation_path": true,
+                "collision_risk": "HIGH",
+                "risk_reason": "Close object in central path"
+            },
+            {
+                "track_id": 101,
+                "class": "person",
+                "bbox": [
+                    227,
+                    764,
+                    354,
+                    1243
+                ],
+                "confidence": 0.824,
+                "center": [
+                    290,
+                    1003
+                ],
+                "movement": "low_image_motion",
+                "area_change": 0.082,
+                "horizontal_change": 0.028,
+                "normalized_relative_depth": 0.592,
+                "depth_change": -0.036,
+                "depth_based_movement": "low_image_motion",
+                "position": "center",
+                "in_navigation_path": true,
+                "collision_risk": "MEDIUM",
+                "risk_reason": "Obstacle in central path"
+            },
+            {
+                "track_id": 102,
+                "class": "person",
+                "bbox": [
+                    0,
+                    799,
+                    150,
+                    1280
+                ],
+                "confidence": 0.84,
+                "center": [
+                    75,
+                    1039
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.783,
+                "depth_change": -0.013,
+                "depth_based_movement": "uncertain",
+                "position": "left",
+                "in_navigation_path": false,
+                "collision_risk": "MEDIUM",
+                "risk_reason": "Possible nearby or approaching object"
+            },
+            {
+                "track_id": 100,
+                "class": "person",
+                "bbox": [
+                    112,
+                    787,
+                    246,
+                    1248
+                ],
+                "confidence": 0.821,
+                "center": [
+                    179,
+                    1017
+                ],
+                "movement": "low_image_motion",
+                "area_change": 0.107,
+                "horizontal_change": 0.022,
+                "normalized_relative_depth": 0.596,
+                "depth_change": -0.046,
+                "depth_based_movement": "low_image_motion",
+                "position": "left",
+                "in_navigation_path": false,
+                "collision_risk": "LOW",
+                "risk_reason": "No strong risk indicators"
+            },
+            {
+                "track_id": 132,
+                "class": "person",
+                "bbox": [
+                    339,
+                    662,
+                    389,
+                    822
+                ],
+                "confidence": 0.414,
+                "center": [
+                    364,
+                    742
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.177,
+                "depth_change": null,
+                "depth_based_movement": "unknown",
+                "position": "center",
+                "in_navigation_path": true,
+                "collision_risk": "UNKNOWN",
+                "risk_reason": "Insufficient movement evidence"
+            },
+            {
+                "track_id": 107,
+                "class": "car",
+                "bbox": [
+                    84,
+                    759,
+                    241,
+                    857
+                ],
+                "confidence": 0.306,
+                "center": [
+                    162,
+                    808
+                ],
+                "movement": "possibly_moving_away",
+                "area_change": -0.409,
+                "horizontal_change": -0.321,
+                "normalized_relative_depth": 0.436,
+                "depth_change": -0.045,
+                "depth_based_movement": "uncertain",
+                "position": "left",
+                "in_navigation_path": false,
+                "collision_risk": "UNKNOWN",
+                "risk_reason": "Insufficient movement evidence"
+            }
+        ]
+    },
+    {
+        "frame_id": 161,
+        "timestamp": 10.667,
+        "overall_risk": "HIGH",
+        "objects": [
+            {
+                "track_id": 97,
+                "class": "person",
+                "bbox": [
+                    386,
+                    743,
+                    692,
+                    1279
+                ],
+                "confidence": 0.918,
+                "center": [
+                    539,
+                    1011
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.909,
+                "depth_change": 0.048,
+                "depth_based_movement": "uncertain",
+                "position": "right",
+                "in_navigation_path": true,
+                "collision_risk": "HIGH",
+                "risk_reason": "Close object in central path"
+            },
+            {
+                "track_id": 101,
+                "class": "person",
+                "bbox": [
+                    235,
+                    761,
+                    373,
+                    1268
+                ],
+                "confidence": 0.84,
+                "center": [
+                    304,
+                    1014
+                ],
+                "movement": "possibly_approaching",
+                "area_change": 0.15,
+                "horizontal_change": 0.019,
+                "normalized_relative_depth": 0.613,
+                "depth_change": 0.021,
+                "depth_based_movement": "uncertain",
+                "position": "center",
+                "in_navigation_path": true,
+                "collision_risk": "MEDIUM",
+                "risk_reason": "Obstacle in central path"
+            },
+            {
+                "track_id": 102,
+                "class": "person",
+                "bbox": [
+                    0,
+                    800,
+                    130,
+                    1279
+                ],
+                "confidence": 0.827,
+                "center": [
+                    65,
+                    1039
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.815,
+                "depth_change": 0.032,
+                "depth_based_movement": "uncertain",
+                "position": "left",
+                "in_navigation_path": false,
+                "collision_risk": "MEDIUM",
+                "risk_reason": "Possible nearby or approaching object"
+            },
+            {
+                "track_id": 100,
+                "class": "person",
+                "bbox": [
+                    106,
+                    786,
+                    249,
+                    1266
+                ],
+                "confidence": 0.857,
+                "center": [
+                    177,
+                    1026
+                ],
+                "movement": "low_image_motion",
+                "area_change": 0.111,
+                "horizontal_change": -0.003,
+                "normalized_relative_depth": 0.614,
+                "depth_change": 0.018,
+                "depth_based_movement": "low_image_motion",
+                "position": "left",
+                "in_navigation_path": false,
+                "collision_risk": "LOW",
+                "risk_reason": "No strong risk indicators"
+            },
+            {
+                "track_id": 141,
+                "class": "person",
+                "bbox": [
+                    635,
+                    699,
+                    701,
+                    855
+                ],
+                "confidence": 0.257,
+                "center": [
+                    668,
+                    777
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.252,
+                "depth_change": null,
+                "depth_based_movement": "unknown",
+                "position": "right",
+                "in_navigation_path": false,
+                "collision_risk": "UNKNOWN",
+                "risk_reason": "Insufficient movement evidence"
+            }
+        ]
+    },
+    {
+        "frame_id": 166,
+        "timestamp": 11.0,
+        "overall_risk": "HIGH",
+        "objects": [
+            {
+                "track_id": 97,
+                "class": "person",
+                "bbox": [
+                    430,
+                    758,
+                    720,
+                    1279
+                ],
+                "confidence": 0.928,
+                "center": [
+                    575,
+                    1018
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.93,
+                "depth_change": 0.021,
+                "depth_based_movement": "uncertain",
+                "position": "right",
+                "in_navigation_path": true,
+                "collision_risk": "HIGH",
+                "risk_reason": "Close object in central path"
+            },
+            {
+                "track_id": 101,
+                "class": "person",
+                "bbox": [
+                    235,
+                    761,
+                    383,
+                    1280
+                ],
+                "confidence": 0.848,
+                "center": [
+                    309,
+                    1020
+                ],
+                "movement": "low_image_motion",
+                "area_change": 0.098,
+                "horizontal_change": 0.007,
+                "normalized_relative_depth": 0.565,
+                "depth_change": -0.048,
+                "depth_based_movement": "low_image_motion",
+                "position": "center",
+                "in_navigation_path": true,
+                "collision_risk": "MEDIUM",
+                "risk_reason": "Obstacle in central path"
+            },
+            {
+                "track_id": 100,
+                "class": "person",
+                "bbox": [
+                    85,
+                    797,
+                    236,
+                    1280
+                ],
+                "confidence": 0.853,
+                "center": [
+                    160,
+                    1038
+                ],
+                "movement": "low_image_motion",
+                "area_change": 0.063,
+                "horizontal_change": -0.024,
+                "normalized_relative_depth": 0.56,
+                "depth_change": -0.054,
+                "depth_based_movement": "uncertain",
+                "position": "left",
+                "in_navigation_path": false,
+                "collision_risk": "UNKNOWN",
+                "risk_reason": "Insufficient movement evidence"
+            },
+            {
+                "track_id": 149,
+                "class": "handbag",
+                "bbox": [
+                    346,
+                    1016,
+                    401,
+                    1146
+                ],
+                "confidence": 0.57,
+                "center": [
+                    373,
+                    1081
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.634,
+                "depth_change": null,
+                "depth_based_movement": "unknown",
+                "position": "center",
+                "in_navigation_path": true,
+                "collision_risk": "MEDIUM",
+                "risk_reason": "Obstacle in central path"
+            },
+            {
+                "track_id": 127,
+                "class": "person",
+                "bbox": [
+                    456,
+                    771,
+                    551,
+                    1007
+                ],
+                "confidence": 0.645,
+                "center": [
+                    503,
+                    889
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.335,
+                "depth_change": -0.101,
+                "depth_based_movement": "possibly_moving_away",
+                "position": "right",
+                "in_navigation_path": true,
+                "collision_risk": "LOW",
+                "risk_reason": "No strong risk indicators"
+            }
+        ]
+    },
+    {
+        "frame_id": 171,
+        "timestamp": 11.333,
+        "overall_risk": "MEDIUM",
+        "objects": [
+            {
+                "track_id": 97,
+                "class": "person",
+                "bbox": [
+                    483,
+                    740,
+                    720,
+                    1278
+                ],
+                "confidence": 0.719,
+                "center": [
+                    601,
+                    1009
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.49,
+                "depth_change": -0.44,
+                "depth_based_movement": "possibly_moving_away",
+                "position": "right",
+                "in_navigation_path": false,
+                "collision_risk": "LOW",
+                "risk_reason": "No strong risk indicators"
+            },
+            {
+                "track_id": 101,
+                "class": "person",
+                "bbox": [
+                    221,
+                    752,
+                    382,
+                    1279
+                ],
+                "confidence": 0.844,
+                "center": [
+                    301,
+                    1015
+                ],
+                "movement": "low_image_motion",
+                "area_change": 0.105,
+                "horizontal_change": -0.011,
+                "normalized_relative_depth": 0.541,
+                "depth_change": -0.024,
+                "depth_based_movement": "low_image_motion",
+                "position": "center",
+                "in_navigation_path": true,
+                "collision_risk": "MEDIUM",
+                "risk_reason": "Obstacle in central path"
+            },
+            {
+                "track_id": 100,
+                "class": "person",
+                "bbox": [
+                    62,
+                    784,
+                    224,
+                    1280
+                ],
+                "confidence": 0.862,
+                "center": [
+                    143,
+                    1032
+                ],
+                "movement": "low_image_motion",
+                "area_change": 0.102,
+                "horizontal_change": -0.024,
+                "normalized_relative_depth": 0.549,
+                "depth_change": -0.011,
+                "depth_based_movement": "low_image_motion",
+                "position": "left",
+                "in_navigation_path": false,
+                "collision_risk": "LOW",
+                "risk_reason": "No strong risk indicators"
+            },
+            {
+                "track_id": 127,
+                "class": "person",
+                "bbox": [
+                    460,
+                    770,
+                    553,
+                    1010
+                ],
+                "confidence": 0.769,
+                "center": [
+                    506,
+                    890
+                ],
+                "movement": "low_image_motion",
+                "area_change": -0.004,
+                "horizontal_change": 0.004,
+                "normalized_relative_depth": 0.307,
+                "depth_change": -0.028,
+                "depth_based_movement": "low_image_motion",
+                "position": "right",
+                "in_navigation_path": true,
+                "collision_risk": "LOW",
+                "risk_reason": "No strong risk indicators"
+            },
+            {
+                "track_id": 157,
+                "class": "backpack",
+                "bbox": [
+                    475,
+                    818,
+                    528,
+                    905
+                ],
+                "confidence": 0.271,
+                "center": [
+                    501,
+                    861
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.32,
+                "depth_change": null,
+                "depth_based_movement": "unknown",
+                "position": "right",
+                "in_navigation_path": false,
+                "collision_risk": "UNKNOWN",
+                "risk_reason": "Insufficient movement evidence"
+            },
+            {
+                "track_id": 158,
+                "class": "handbag",
+                "bbox": [
+                    366,
+                    1007,
+                    420,
+                    1120
+                ],
+                "confidence": 0.395,
+                "center": [
+                    393,
+                    1063
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.569,
+                "depth_change": null,
+                "depth_based_movement": "unknown",
+                "position": "center",
+                "in_navigation_path": true,
+                "collision_risk": "MEDIUM",
+                "risk_reason": "Obstacle in central path"
+            }
+        ]
+    },
+    {
+        "frame_id": 176,
+        "timestamp": 11.667,
+        "overall_risk": "HIGH",
+        "objects": [
+            {
+                "track_id": 97,
+                "class": "person",
+                "bbox": [
+                    615,
+                    1027,
+                    720,
+                    1279
+                ],
+                "confidence": 0.617,
+                "center": [
+                    667,
+                    1153
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.849,
+                "depth_change": 0.359,
+                "depth_based_movement": "uncertain",
+                "position": "right",
+                "in_navigation_path": false,
+                "collision_risk": "MEDIUM",
+                "risk_reason": "Possible nearby or approaching object"
+            },
+            {
+                "track_id": 101,
+                "class": "person",
+                "bbox": [
+                    212,
+                    765,
+                    380,
+                    1280
+                ],
+                "confidence": 0.872,
+                "center": [
+                    296,
+                    1022
+                ],
+                "movement": "low_image_motion",
+                "area_change": 0.02,
+                "horizontal_change": -0.007,
+                "normalized_relative_depth": 0.89,
+                "depth_change": 0.349,
+                "depth_based_movement": "uncertain",
+                "position": "center",
+                "in_navigation_path": true,
+                "collision_risk": "HIGH",
+                "risk_reason": "Close object in central path"
+            },
+            {
+                "track_id": 100,
+                "class": "person",
+                "bbox": [
+                    45,
+                    797,
+                    210,
+                    1279
+                ],
+                "confidence": 0.862,
+                "center": [
+                    127,
+                    1038
+                ],
+                "movement": "low_image_motion",
+                "area_change": -0.01,
+                "horizontal_change": -0.022,
+                "normalized_relative_depth": 0.865,
+                "depth_change": 0.316,
+                "depth_based_movement": "uncertain",
+                "position": "left",
+                "in_navigation_path": false,
+                "collision_risk": "MEDIUM",
+                "risk_reason": "Possible nearby or approaching object"
+            },
+            {
+                "track_id": 127,
+                "class": "person",
+                "bbox": [
+                    463,
+                    769,
+                    552,
+                    1001
+                ],
+                "confidence": 0.788,
+                "center": [
+                    507,
+                    885
+                ],
+                "movement": "low_image_motion",
+                "area_change": -0.075,
+                "horizontal_change": 0.001,
+                "normalized_relative_depth": 0.469,
+                "depth_change": 0.162,
+                "depth_based_movement": "uncertain",
+                "position": "right",
+                "in_navigation_path": true,
+                "collision_risk": "UNKNOWN",
+                "risk_reason": "Insufficient movement evidence"
+            },
+            {
+                "track_id": 161,
+                "class": "car",
+                "bbox": [
+                    619,
+                    809,
+                    700,
+                    959
+                ],
+                "confidence": 0.752,
+                "center": [
+                    659,
+                    884
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.453,
+                "depth_change": null,
+                "depth_based_movement": "unknown",
+                "position": "right",
+                "in_navigation_path": false,
+                "collision_risk": "UNKNOWN",
+                "risk_reason": "Insufficient movement evidence"
+            },
+            {
+                "track_id": 163,
+                "class": "person",
+                "bbox": [
+                    349,
+                    677,
+                    390,
+                    814
+                ],
+                "confidence": 0.368,
+                "center": [
+                    369,
+                    745
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.221,
+                "depth_change": null,
+                "depth_based_movement": "unknown",
+                "position": "center",
+                "in_navigation_path": true,
+                "collision_risk": "UNKNOWN",
+                "risk_reason": "Insufficient movement evidence"
+            }
+        ]
+    },
+    {
+        "frame_id": 181,
+        "timestamp": 12.0,
+        "overall_risk": "HIGH",
+        "objects": [
+            {
+                "track_id": 101,
+                "class": "person",
+                "bbox": [
+                    189,
+                    748,
+                    360,
+                    1278
+                ],
+                "confidence": 0.863,
+                "center": [
+                    274,
+                    1013
+                ],
+                "movement": "moving_left",
+                "area_change": 0.048,
+                "horizontal_change": -0.031,
+                "normalized_relative_depth": 0.927,
+                "depth_change": 0.038,
+                "depth_based_movement": "possible_crossing",
+                "position": "center",
+                "in_navigation_path": true,
+                "collision_risk": "HIGH",
+                "risk_reason": "Close object in central path"
+            },
+            {
+                "track_id": 100,
+                "class": "person",
+                "bbox": [
+                    30,
+                    786,
+                    209,
+                    1279
+                ],
+                "confidence": 0.899,
+                "center": [
+                    119,
+                    1032
+                ],
+                "movement": "low_image_motion",
+                "area_change": 0.11,
+                "horizontal_change": -0.011,
+                "normalized_relative_depth": 0.904,
+                "depth_change": 0.039,
+                "depth_based_movement": "low_image_motion",
+                "position": "left",
+                "in_navigation_path": false,
+                "collision_risk": "MEDIUM",
+                "risk_reason": "Possible nearby or approaching object"
+            },
+            {
+                "track_id": 127,
+                "class": "person",
+                "bbox": [
+                    455,
+                    768,
+                    542,
+                    1003
+                ],
+                "confidence": 0.806,
+                "center": [
+                    498,
+                    885
+                ],
+                "movement": "low_image_motion",
+                "area_change": -0.01,
+                "horizontal_change": -0.013,
+                "normalized_relative_depth": 0.465,
+                "depth_change": -0.004,
+                "depth_based_movement": "low_image_motion",
+                "position": "right",
+                "in_navigation_path": true,
+                "collision_risk": "LOW",
+                "risk_reason": "No strong risk indicators"
+            },
+            {
+                "track_id": 161,
+                "class": "car",
+                "bbox": [
+                    548,
+                    729,
+                    686,
+                    952
+                ],
+                "confidence": 0.698,
+                "center": [
+                    617,
+                    840
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 0.453,
+                "depth_change": 0.001,
+                "depth_based_movement": "uncertain",
+                "position": "right",
+                "in_navigation_path": false,
+                "collision_risk": "UNKNOWN",
+                "risk_reason": "Insufficient movement evidence"
+            },
+            {
+                "track_id": 173,
+                "class": "handbag",
+                "bbox": [
+                    299,
+                    1067,
+                    359,
+                    1204
+                ],
+                "confidence": 0.368,
+                "center": [
+                    329,
+                    1135
+                ],
+                "movement": "unknown",
+                "area_change": null,
+                "horizontal_change": null,
+                "normalized_relative_depth": 1.0,
+                "depth_change": null,
+                "depth_based_movement": "unknown",
+                "position": "center",
+                "in_navigation_path": true,
+                "collision_risk": "HIGH",
+                "risk_reason": "Close object in central path"
+            }
+        ]
+    }
+]
