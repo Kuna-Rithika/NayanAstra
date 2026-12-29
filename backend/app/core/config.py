@@ -41,6 +41,13 @@ class Settings:
     dummy_fixed_direction: str = "FORWARD"
     max_upload_size_mb: int = 10
     cors_origins: tuple[str, ...] = ("*",)
+    yolo_model_path: str = "yolo26n.pt"
+    pothole_model_path: str = ""
+    depth_model_name: str = "depth-anything/Depth-Anything-V2-Small-hf"
+    rl_model_path: str = ""
+    ai_device: str = "auto"
+    yolo_confidence: float = 0.25
+    close_obstacle_threshold: float = 0.78
 
     def __post_init__(self) -> None:
         prefix = self.api_prefix.strip()
@@ -73,6 +80,15 @@ class Settings:
             raise ValueError(
                 f"MAX_UPLOAD_SIZE_MB must be greater than 0, got {self.max_upload_size_mb}."
             )
+        if not (0.0 < self.yolo_confidence <= 1.0):
+            raise ValueError(
+                f"YOLO_CONFIDENCE must be in (0, 1], got {self.yolo_confidence}."
+            )
+        if not (0.0 < self.close_obstacle_threshold <= 1.0):
+            raise ValueError(
+                "CLOSE_OBSTACLE_THRESHOLD must be in (0, 1], "
+                f"got {self.close_obstacle_threshold}."
+            )
 
         object.__setattr__(self, "api_prefix", prefix)
         object.__setattr__(self, "ai_engine", engine)
@@ -101,4 +117,13 @@ def get_settings(env_file: Path | None = ENV_FILE) -> Settings:
             "MAX_UPLOAD_SIZE_MB",
         ),
         cors_origins=_parse_cors_origins(os.getenv("CORS_ORIGINS", "*")),
+        yolo_model_path=os.getenv("YOLO_MODEL_PATH", "yolo26n.pt"),
+        pothole_model_path=os.getenv("POTHOLE_MODEL_PATH", ""),
+        depth_model_name=os.getenv(
+            "DEPTH_MODEL_NAME", "depth-anything/Depth-Anything-V2-Small-hf"
+        ),
+        rl_model_path=os.getenv("RL_MODEL_PATH", ""),
+        ai_device=os.getenv("AI_DEVICE", "auto"),
+        yolo_confidence=float(os.getenv("YOLO_CONFIDENCE", "0.25")),
+        close_obstacle_threshold=float(os.getenv("CLOSE_OBSTACLE_THRESHOLD", "0.78")),
     )

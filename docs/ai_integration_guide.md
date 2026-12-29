@@ -17,19 +17,26 @@ On every guidance tick (default every `2 s`, configurable `1–10 s` in Settings
 
 ---
 
-## 2. How Members 1–3 Plug In the Real Model (5 Steps)
+## 2. Teammate Branch Integration Status (Implemented in `real_engine.py`)
 
-1. Add your model dependencies (e.g., `ultralytics`, `opencv-python-headless`, `torch`, `stable-baselines3`) to `backend/requirements.txt` (or a separate requirements file).
-2. Open `backend/app/services/ai_engine/real_engine.py`.
-3. In `RealNavigationEngine.__init__()`:
-   - Load object detection (YOLO), depth estimator, and RL policy **once at startup** (not per request!).
-4. In `RealNavigationEngine.predict(...)`:
-   - Handle `image_bytes is None` safely (return a conservative `STOP` or fallback response).
-   - Decode `image_bytes` → frame array (`cv2.imdecode` or `PIL.Image.open`).
-   - Run detection + depth + RL policy → map action to `Direction.FORWARD | LEFT | RIGHT | STOP`.
-   - Return `NavigationResponse(...)` with `engine="real"`, `model_version`, `direction`, `instruction`, `confidence`, `obstacles` (`label`, `confidence`, `distance_m`, `position`), `distance_m`, `frame_received=True`, and `frame_info=frame_info`.
-5. Set environment variable `AI_ENGINE=real` (in `backend/.env` or PowerShell) and restart `uvicorn`.
-   - Note: FastAPI already runs `predict(...)` inside `asyncio.to_thread(...)`, so CPU/GPU inference won't block async I/O.
+`backend/app/services/ai_engine/real_engine.py` and `team_adapters.py` now directly integrate all three teammates' code interfaces from the repository branches:
+
+| Member | Branch | Integrated Component | Weights Status |
+|---|---|---|---|
+| **Member 1** | `origin/main` (`ObjectDetection/`) | `YoloObjectDetectorAdapter` (`yolo26n.pt`, `conf=0.25`, `imgsz=640` + optional pothole model) | `yolo26n.pt` auto-downloads; **`pothole_best.pt` is missing from `origin/main`** — place at `backend/models/pothole_best.pt` |
+| **Member 2** | `origin/member-2-vision` (`depth_estimation/`) | `DepthAnythingV2Adapter` (`depth-anything/Depth-Anything-V2-Small-hf`, safe clamped median bbox depth, 5-sector closeness) | Pretrained HF model auto-downloads on first run |
+| **Member 3** | `origin/main` (`ReinforcementLearning/`) | `PpoPolicyAdapter` (exact 8-float observation + `0=FORWARD, 1=LEFT, 2=RIGHT, 3=STOP`) | **`ppo_navigation_v2.zip` is missing from `origin/main`** — place at `backend/models/ppo_navigation_v2.zip` (uses transparent `rules-fallback(no-rl-zip)` until added) |
+
+> **Honest depth note:** `Depth-Anything-V2-Small-hf` produces **relative inverse depth** (not metric metres), so `distance_m` is left `null` until calibrated rather than reporting misleading metre values.
+
+### Activating `AI_ENGINE=real`
+1. Install the optional heavy ML dependencies inside `backend/.venv`:
+   ```powershell
+   pip install -r requirements-ai.txt
+   ```
+2. Optionally drop `pothole_best.pt` and `ppo_navigation_v2.zip` into `backend/models/` (see `backend/models/README.md`).
+3. Copy `backend/.env.example` → `backend/.env`, set `AI_ENGINE=real`, and restart `uvicorn`.
+   - FastAPI already runs `predict(...)` inside `asyncio.to_thread(...)`, so CPU/GPU inference won't block async I/O.
 
 > **Important:** Do **not** rename response keys or add required request fields without updating `docs/api_contract.md` and `mobile_app/lib/domain/models/navigation_response.dart`.
 

@@ -247,3 +247,11 @@ key.properties
 .vscode/
 .DS_Store
 Thumbs.db
+
+# Large trained AI model weights (placed locally in backend/models/ or auto-downloaded)
+backend/*.pt
+backend/models/*.pt
+backend/models/*.pth
+backend/models/*.onnx
+backend/models/*.zip
+backend/models/*.safetensors

@@ -267,8 +267,13 @@ def test_settings_validation_and_dynamic_env_loading(
         get_settings(env_file=None)
 
 
-def test_real_engine_placeholder_raises_clear_error() -> None:
-    with pytest.raises(NotImplementedError, match="RealNavigationEngine"):
+def test_real_engine_requires_ai_dependencies_when_uninstalled(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    import sys
+
+    monkeypatch.setitem(sys.modules, "ultralytics", None)
+    with pytest.raises(RuntimeError, match="requirements-ai.txt"):
         create_app(Settings(ai_engine="real"))
 
 

@@ -1,0 +1,19 @@
+# Optional heavy ML dependencies required ONLY when AI_ENGINE=real
+# Install with: pip install -r requirements-ai.txt
+
+# Member 1 – Object Detection (YOLO26n / optional pothole best.pt)
+ultralytics>=8.3.0
+opencv-python-headless>=4.10.0
+
+# Member 2 – Monocular Depth Estimation (Depth Anything V2 Small)
+torch>=2.3.0
+torchvision>=0.18.0
+transformers>=4.44.0
+safetensors>=0.4.0
+accelerate>=0.33.0
+Pillow>=10.4.0
+numpy>=1.26.0
+
+# Member 3 – Reinforcement Learning Policy (PPO .zip)
+gymnasium>=0.29.0
+stable-baselines3>=2.3.0
