@@ -113,11 +113,9 @@ class _NavigationScreenState extends State<NavigationScreen>
       final consumed = controller.consumePendingVoiceAction();
       // Ignore openGuidance when already on Live Guidance so it can't stay stale.
       if (consumed == PendingVoiceAction.openSettings) {
-        await Navigator.of(context).push(
-          MaterialPageRoute<void>(
-            builder: (_) => const SettingsScreen(),
-          ),
-        );
+        await Navigator.of(
+          context,
+        ).push(MaterialPageRoute<void>(builder: (_) => const SettingsScreen()));
         if (mounted) {
           unawaited(_prepareHardware());
         }
@@ -160,10 +158,7 @@ class _NavigationScreenState extends State<NavigationScreen>
       },
       child: Scaffold(
         appBar: AppBar(
-          title: Semantics(
-            header: true,
-            child: const Text('Live Guidance'),
-          ),
+          title: Semantics(header: true, child: const Text('Live Guidance')),
           actions: [
             IconButton(
               tooltip: 'Open Server Settings',
@@ -244,6 +239,7 @@ class _NavigationScreenState extends State<NavigationScreen>
                   isLoading: controller.isRequestInFlight,
                   language: controller.appLanguage,
                   announceLive: !controller.talkBackQuietMode,
+                  safetyDecision: controller.lastSafetyDecision,
                 ),
                 if (controller.lastSafetyDecision?.isOverridden == true &&
                     controller.lastSafetyDecision?.reason != null) ...[
@@ -253,7 +249,7 @@ class _NavigationScreenState extends State<NavigationScreen>
                     tone: StatusBannerTone.critical,
                     title: 'Safety Layer Override',
                     semanticPrefix: 'Safety alert',
-                    liveRegion: !controller.talkBackQuietMode,
+                    liveRegion: false,
                     message: controller.lastSafetyDecision!.reason!,
                   ),
                 ],
@@ -302,8 +298,7 @@ class _NavigationScreenState extends State<NavigationScreen>
                   AccessibleButton(
                     label: 'Stop Guidance',
                     icon: Icons.stop_circle_rounded,
-                    semanticHint:
-                        'Emergency stop: stops automatic navigation requests and speech immediately',
+                    semanticHint: 'Emergency stop: stops automatic navigation requests and speech immediately',
                     variant: AccessibleButtonVariant.danger,
                     onPressed: controller.stopNavigation,
                   ),
@@ -315,7 +310,8 @@ class _NavigationScreenState extends State<NavigationScreen>
                       ? 'Fetching Direction...'
                       : 'Get Next Direction',
                   icon: Icons.skip_next_rounded,
-                  semanticHint: 'Requests one direction from the backend right now',
+                  semanticHint:
+                      'Requests one direction from the backend right now',
                   variant: AccessibleButtonVariant.secondary,
                   isBusy: controller.isRequestInFlight,
                   onPressed: controller.isNavigating
@@ -369,17 +365,17 @@ class _NavigationScreenState extends State<NavigationScreen>
                           label: 'GPS location',
                           value: controller.currentLocation?.latitude != null
                               ? '${controller.currentLocation!.latitude!.toStringAsFixed(4)}, '
-                                '${controller.currentLocation!.longitude!.toStringAsFixed(4)}'
+                                    '${controller.currentLocation!.longitude!.toStringAsFixed(4)}'
                               : (controller.locationEnabled
-                                  ? 'Waiting / unavailable'
-                                  : 'Off'),
+                                    ? 'Waiting / unavailable'
+                                    : 'Off'),
                         ),
                         const Divider(height: 16),
                         _DetailRow(
                           label: 'Walking route',
                           value: controller.activeRoute != null
                               ? '${controller.activeRoute!.destination.shortName} '
-                                '(${controller.activeRoute!.formattedDistance})'
+                                    '(${controller.activeRoute!.formattedDistance})'
                               : 'None',
                         ),
                         const Divider(height: 16),
@@ -400,10 +396,7 @@ class _NavigationScreenState extends State<NavigationScreen>
                           value: controller.hapticsEnabled ? 'Enabled' : 'Off',
                         ),
                         const Divider(height: 16),
-                        _DetailRow(
-                          label: 'Server',
-                          value: controller.baseUrl,
-                        ),
+                        _DetailRow(label: 'Server', value: controller.baseUrl),
                       ],
                     ),
                   ),
@@ -419,10 +412,7 @@ class _NavigationScreenState extends State<NavigationScreen>
 }
 
 class _DetailRow extends StatelessWidget {
-  const _DetailRow({
-    required this.label,
-    required this.value,
-  });
+  const _DetailRow({required this.label, required this.value});
 
   final String label;
   final String value;

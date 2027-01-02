@@ -115,6 +115,7 @@ void main() {
         'engine': 'dummy',
         'model_version': 'dummy-v1',
         'frame_received': true,
+        'perception_verified': false,
         'frame_info': {
           'filename': 'frame.jpg',
           'content_type': 'image/jpeg',

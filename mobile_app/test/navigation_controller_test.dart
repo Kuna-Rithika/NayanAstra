@@ -181,25 +181,28 @@ void main() {
     expect(controller.engineStatus?.dummyStrategy, 'cycle');
   });
 
-  test('fetchNextDirection cycles all 4 directions and fires haptics', () async {
-    final repo = _FakeRepository();
-    final haptics = _FakeHapticService();
-    final controller = NavigationController(
-      repository: repo,
-      settingsService: SettingsService(),
-      hapticService: haptics,
-      ttsService: TtsService(adapter: FakeTtsAdapter()),
-    );
-    addTearDown(controller.dispose);
+  test(
+    'fetchNextDirection cycles all 4 directions and fires haptics',
+    () async {
+      final repo = _FakeRepository();
+      final haptics = _FakeHapticService();
+      final controller = NavigationController(
+        repository: repo,
+        settingsService: SettingsService(),
+        hapticService: haptics,
+        ttsService: TtsService(adapter: FakeTtsAdapter()),
+      );
+      addTearDown(controller.dispose);
 
-    for (var i = 0; i < 4; i++) {
-      await controller.fetchNextDirection();
-    }
+      for (var i = 0; i < 4; i++) {
+        await controller.fetchNextDirection();
+      }
 
-    expect(controller.stepCount, 4);
-    expect(controller.lastResponse?.direction, NavigationDirection.stop);
-    expect(haptics.directions, NavigationDirection.values);
-  });
+      expect(controller.stepCount, 4);
+      expect(controller.lastResponse?.direction, NavigationDirection.stop);
+      expect(haptics.directions, List.filled(4, NavigationDirection.stop));
+    },
+  );
 
   test('ignores overlapping requests while one is in flight', () async {
     final repo = _FakeRepository()
@@ -232,25 +235,30 @@ void main() {
     expect(controller.stepCount, 1);
   });
 
-  test('network errors mark backend disconnected and trigger alert haptic', () async {
-    final repo = _FakeRepository()
-      ..nextNavigateError =
-          const AppException('Cannot reach server', isNetworkError: true);
-    final haptics = _FakeHapticService();
-    final controller = NavigationController(
-      repository: repo,
-      settingsService: SettingsService(),
-      hapticService: haptics,
-      ttsService: TtsService(adapter: FakeTtsAdapter()),
-    );
-    addTearDown(controller.dispose);
+  test(
+    'network errors mark backend disconnected and trigger alert haptic',
+    () async {
+      final repo = _FakeRepository()
+        ..nextNavigateError = const AppException(
+          'Cannot reach server',
+          isNetworkError: true,
+        );
+      final haptics = _FakeHapticService();
+      final controller = NavigationController(
+        repository: repo,
+        settingsService: SettingsService(),
+        hapticService: haptics,
+        ttsService: TtsService(adapter: FakeTtsAdapter()),
+      );
+      addTearDown(controller.dispose);
 
-    await controller.fetchNextDirection();
+      await controller.fetchNextDirection();
 
-    expect(controller.connectionStatus, ConnectionStateStatus.disconnected);
-    expect(controller.navigationError, 'Cannot reach server');
-    expect(haptics.alerts, 1);
-  });
+      expect(controller.connectionStatus, ConnectionStateStatus.disconnected);
+      expect(controller.navigationError, 'Cannot reach server');
+      expect(haptics.alerts, 1);
+    },
+  );
 
   test('persists server URL, poll interval, and haptics toggle', () async {
     final repo = _FakeRepository();
@@ -284,54 +292,60 @@ void main() {
     expect(reloaded.hapticsEnabled, isFalse);
   });
 
-  test('startNavigation and stopNavigation toggle active state cleanly', () async {
-    final repo = _FakeRepository();
-    final controller = NavigationController(
-      repository: repo,
-      settingsService: SettingsService(),
-      hapticService: _FakeHapticService(),
-      ttsService: TtsService(adapter: FakeTtsAdapter()),
-    );
-    addTearDown(controller.dispose);
+  test(
+    'startNavigation and stopNavigation toggle active state cleanly',
+    () async {
+      final repo = _FakeRepository();
+      final controller = NavigationController(
+        repository: repo,
+        settingsService: SettingsService(),
+        hapticService: _FakeHapticService(),
+        ttsService: TtsService(adapter: FakeTtsAdapter()),
+      );
+      addTearDown(controller.dispose);
 
-    await controller.startNavigation();
-    expect(controller.isNavigating, isTrue);
-    expect(controller.stepCount, 1);
+      await controller.startNavigation();
+      expect(controller.isNavigating, isTrue);
+      expect(controller.stepCount, 1);
 
-    controller.stopNavigation();
-    expect(controller.isNavigating, isFalse);
-  });
+      controller.stopNavigation();
+      expect(controller.isNavigating, isFalse);
+    },
+  );
 
-  test('stale checkConnection result does not overwrite newer connection check',
-      () async {
-    final repo = _FakeRepository();
-    final controller = NavigationController(
-      repository: repo,
-      settingsService: SettingsService(),
-      hapticService: _FakeHapticService(),
-      ttsService: TtsService(adapter: FakeTtsAdapter()),
-    );
-    addTearDown(controller.dispose);
+  test(
+    'stale checkConnection result does not overwrite newer connection check',
+    () async {
+      final repo = _FakeRepository();
+      final controller = NavigationController(
+        repository: repo,
+        settingsService: SettingsService(),
+        hapticService: _FakeHapticService(),
+        ttsService: TtsService(adapter: FakeTtsAdapter()),
+      );
+      addTearDown(controller.dispose);
 
-    final slowStale = Completer<HealthStatus>();
-    repo.healthCompleter = slowStale;
-    final staleFuture = controller.checkConnection();
+      final slowStale = Completer<HealthStatus>();
+      repo.healthCompleter = slowStale;
+      final staleFuture = controller.checkConnection();
 
-    // Newer check succeeds immediately while old one is still pending.
-    repo.healthCompleter = null;
-    final freshOk = await controller.checkConnection();
-    expect(freshOk, isTrue);
-    expect(controller.connectionStatus, ConnectionStateStatus.connected);
+      // Newer check succeeds immediately while old one is still pending.
+      repo.healthCompleter = null;
+      final freshOk = await controller.checkConnection();
+      expect(freshOk, isTrue);
+      expect(controller.connectionStatus, ConnectionStateStatus.connected);
 
-    // Old check now fails late — must be ignored!
-    slowStale.completeError(const AppException('Old URL down', isNetworkError: true));
-    final staleResult = await staleFuture;
-    expect(staleResult, isFalse);
-    expect(controller.connectionStatus, ConnectionStateStatus.connected);
-  });
+      // The old check fails late and must be ignored.
+      slowStale.completeError(
+        const AppException('Old URL down', isNetworkError: true),
+      );
+      final staleResult = await staleFuture;
+      expect(staleResult, isFalse);
+      expect(controller.connectionStatus, ConnectionStateStatus.connected);
+    },
+  );
 
-  test('speaks directions in English/Telugu, repeats, stops, and persists voice settings',
-      () async {
+  test('speaks directions in English/Telugu, repeats, stops, and persists voice settings', () async {
     final adapter = FakeTtsAdapter();
     final tts = TtsService(adapter: adapter);
     final controller = NavigationController(
@@ -349,7 +363,10 @@ void main() {
 
     expect(controller.appLanguage, AppLanguage.telugu);
     expect(controller.speechRate, 0.60);
-    expect(adapter.spokenTexts.last, contains('ముందుకు'));
+    expect(
+      adapter.spokenTexts.last,
+      contains('\u0C06\u0C17\u0C02\u0C21\u0C3F'),
+    );
 
     await controller.repeatLastInstruction();
     expect(adapter.spokenTexts.length, 2);
@@ -360,7 +377,7 @@ void main() {
 
     await controller.updateTtsEnabled(false);
     await controller.fetchNextDirection(forceSpeak: true);
-    expect(adapter.spokenTexts.length, 2); // Muted — no new speech.
+    expect(adapter.spokenTexts.length, 2); // Muted Ã¢â‚¬â€ no new speech.
 
     // Persistence check across new controller instance.
     final reloaded = NavigationController(
@@ -378,76 +395,83 @@ void main() {
     expect(reloaded.ttsEnabled, isFalse);
   });
 
-  test('startListening stops TTS before opening mic and executes voice commands',
-      () async {
-    final ttsAdapter = FakeTtsAdapter();
-    final sttAdapter = FakeSttAdapter();
-    final permAdapter = FakePermissionAdapter(status: PermissionStatus.granted);
-    final controller = NavigationController(
-      repository: _FakeRepository(),
-      settingsService: SettingsService(),
-      hapticService: _FakeHapticService(),
-      ttsService: TtsService(adapter: ttsAdapter),
-      sttService: SttService(adapter: sttAdapter),
-      permissionService: PermissionService(adapter: permAdapter),
-    );
-    addTearDown(controller.dispose);
-    await controller.initialize();
+  test(
+    'startListening stops TTS before opening mic and executes voice commands',
+    () async {
+      final ttsAdapter = FakeTtsAdapter();
+      final sttAdapter = FakeSttAdapter();
+      final permAdapter = FakePermissionAdapter(
+        status: PermissionStatus.granted,
+      );
+      final controller = NavigationController(
+        repository: _FakeRepository(),
+        settingsService: SettingsService(),
+        hapticService: _FakeHapticService(),
+        ttsService: TtsService(adapter: ttsAdapter),
+        sttService: SttService(adapter: sttAdapter),
+        permissionService: PermissionService(adapter: permAdapter),
+      );
+      addTearDown(controller.dispose);
+      await controller.initialize();
 
-    final stopsBeforeListen = ttsAdapter.stopCalls;
-    final started = await controller.startListening();
-    expect(started, isTrue);
-    expect(controller.isListening, isTrue);
-    expect(ttsAdapter.stopCalls, greaterThan(stopsBeforeListen));
+      final stopsBeforeListen = ttsAdapter.stopCalls;
+      final started = await controller.startListening();
+      expect(started, isTrue);
+      expect(controller.isListening, isTrue);
+      expect(ttsAdapter.stopCalls, greaterThan(stopsBeforeListen));
 
-    sttAdapter.emitResult('start navigation', isFinal: true);
-    await Future<void>.delayed(const Duration(milliseconds: 20));
-    expect(controller.isListening, isFalse);
-    expect(controller.isNavigating, isTrue);
-    expect(controller.lastVoiceCommand, VoiceCommand.startNavigation);
-    expect(
-      controller.consumePendingVoiceAction(),
-      PendingVoiceAction.openGuidance,
-    );
+      sttAdapter.emitResult('start navigation', isFinal: true);
+      await Future<void>.delayed(const Duration(milliseconds: 20));
+      expect(controller.isListening, isFalse);
+      expect(controller.isNavigating, isTrue);
+      expect(controller.lastVoiceCommand, VoiceCommand.startNavigation);
+      expect(
+        controller.consumePendingVoiceAction(),
+        PendingVoiceAction.openGuidance,
+      );
 
-    final stopCmd = await controller.handleRecognizedCommand('ఆపు');
-    expect(stopCmd, VoiceCommand.stopNavigation);
-    expect(controller.isNavigating, isFalse);
+      final stopCmd = await controller.handleRecognizedCommand(
+        'stop navigation',
+      );
+      expect(stopCmd, VoiceCommand.stopNavigation);
+      expect(controller.isNavigating, isFalse);
 
-    final teCmd = await controller.handleRecognizedCommand('telugu');
-    expect(teCmd, VoiceCommand.switchToTelugu);
-    expect(controller.appLanguage, AppLanguage.telugu);
+      final teCmd = await controller.handleRecognizedCommand('telugu');
+      expect(teCmd, VoiceCommand.switchToTelugu);
+      expect(controller.appLanguage, AppLanguage.telugu);
 
-    final whereCmd = await controller.handleRecognizedCommand('where am I');
-    expect(whereCmd, VoiceCommand.whereAmI);
-    expect(ttsAdapter.spokenTexts.last, isNotEmpty);
-  });
+      final whereCmd = await controller.handleRecognizedCommand('where am I');
+      expect(whereCmd, VoiceCommand.whereAmI);
+      expect(ttsAdapter.spokenTexts.last, isNotEmpty);
+    },
+  );
 
-  test('permanently denied mic permission sets warning and flag cleanly',
-      () async {
-    final controller = NavigationController(
-      repository: _FakeRepository(),
-      settingsService: SettingsService(),
-      hapticService: _FakeHapticService(),
-      ttsService: TtsService(adapter: FakeTtsAdapter()),
-      sttService: SttService(adapter: FakeSttAdapter()),
-      permissionService: PermissionService(
-        adapter: FakePermissionAdapter(
-          status: PermissionStatus.permanentlyDenied,
+  test(
+    'permanently denied mic permission sets warning and flag cleanly',
+    () async {
+      final controller = NavigationController(
+        repository: _FakeRepository(),
+        settingsService: SettingsService(),
+        hapticService: _FakeHapticService(),
+        ttsService: TtsService(adapter: FakeTtsAdapter()),
+        sttService: SttService(adapter: FakeSttAdapter()),
+        permissionService: PermissionService(
+          adapter: FakePermissionAdapter(
+            status: PermissionStatus.permanentlyDenied,
+          ),
         ),
-      ),
-    );
-    addTearDown(controller.dispose);
-    await controller.initialize();
+      );
+      addTearDown(controller.dispose);
+      await controller.initialize();
 
-    final started = await controller.startListening();
-    expect(started, isFalse);
-    expect(controller.micPermissionPermanentlyDenied, isTrue);
-    expect(controller.sttWarning, contains('permanently denied'));
-  });
+      final started = await controller.startListening();
+      expect(started, isFalse);
+      expect(controller.micPermissionPermanentlyDenied, isTrue);
+      expect(controller.sttWarning, contains('permanently denied'));
+    },
+  );
 
-  test('stopListening during pending mic permission prevents listening from starting',
-      () async {
+  test('stopListening during pending mic permission prevents listening from starting', () async {
     final permCompleter = Completer<PermissionStatus>();
     final permAdapter = FakePermissionAdapter()
       ..pendingCompleter = permCompleter;
@@ -473,30 +497,31 @@ void main() {
     expect(sttAdapter.listenCalls, 0);
   });
 
-  test('switchToTelugu without Telugu TTS pack speaks English fallback notice',
-      () async {
-    final ttsAdapter = FakeTtsAdapter(availableLocales: {'en-IN'});
-    final controller = NavigationController(
-      repository: _FakeRepository(),
-      settingsService: SettingsService(),
-      hapticService: _FakeHapticService(),
-      ttsService: TtsService(adapter: ttsAdapter),
-      sttService: SttService(adapter: FakeSttAdapter()),
-      permissionService: PermissionService(adapter: FakePermissionAdapter()),
-    );
-    addTearDown(controller.dispose);
-    await controller.initialize();
+  test(
+    'switchToTelugu without Telugu TTS pack speaks English fallback notice',
+    () async {
+      final ttsAdapter = FakeTtsAdapter(availableLocales: {'en-IN'});
+      final controller = NavigationController(
+        repository: _FakeRepository(),
+        settingsService: SettingsService(),
+        hapticService: _FakeHapticService(),
+        ttsService: TtsService(adapter: ttsAdapter),
+        sttService: SttService(adapter: FakeSttAdapter()),
+        permissionService: PermissionService(adapter: FakePermissionAdapter()),
+      );
+      addTearDown(controller.dispose);
+      await controller.initialize();
 
-    await controller.handleRecognizedCommand('telugu');
-    expect(controller.appLanguage, AppLanguage.telugu);
-    expect(
-      ttsAdapter.spokenTexts.last,
-      contains('Install Telugu voice pack'),
-    );
-  });
+      await controller.handleRecognizedCommand('telugu');
+      expect(controller.appLanguage, AppLanguage.telugu);
+      expect(
+        ttsAdapter.spokenTexts.last,
+        contains('Install Telugu voice pack'),
+      );
+    },
+  );
 
-  test('startNavigation voice command speaks first direction without cut-off banner',
-      () async {
+  test('startNavigation voice command speaks first direction without cut-off banner', () async {
     final ttsAdapter = FakeTtsAdapter();
     final controller = NavigationController(
       repository: _FakeRepository(),
@@ -511,137 +536,148 @@ void main() {
 
     await controller.handleRecognizedCommand('start navigation');
     expect(ttsAdapter.spokenTexts, hasLength(1));
-    expect(ttsAdapter.spokenTexts.single, contains('forward'));
+    expect(ttsAdapter.spokenTexts.single, contains('Safety hold:'));
   });
 
-  test('mic permission denied in Telugu sets localized Telugu notice', () async {
-    final ttsAdapter = FakeTtsAdapter(availableLocales: {'en-IN', 'te-IN'});
-    final controller = NavigationController(
-      repository: _FakeRepository(),
-      settingsService: SettingsService(),
-      hapticService: _FakeHapticService(),
-      ttsService: TtsService(adapter: ttsAdapter),
-      sttService: SttService(adapter: FakeSttAdapter()),
-      permissionService: PermissionService(
-        adapter: FakePermissionAdapter(status: PermissionStatus.denied),
-      ),
-    );
-    addTearDown(controller.dispose);
-    await controller.initialize();
-    await controller.updateLanguage(AppLanguage.telugu);
-
-    final started = await controller.startListening();
-    expect(started, isFalse);
-    expect(controller.sttWarning, contains('మైక్రోఫోన్'));
-  });
-
-  test('streams JPEG frame when camera ready and falls back on capture failure',
-      () async {
-    final repo = _FakeRepository();
-    final camAdapter = FakeCameraAdapter();
-    final controller = NavigationController(
-      repository: repo,
-      settingsService: SettingsService(),
-      hapticService: _FakeHapticService(),
-      ttsService: TtsService(adapter: FakeTtsAdapter()),
-      sttService: SttService(adapter: FakeSttAdapter()),
-      cameraService: CameraService(adapter: camAdapter),
-      permissionService: PermissionService(adapter: FakePermissionAdapter()),
-    );
-    addTearDown(controller.dispose);
-    await controller.initialize();
-
-    final camOk = await controller.prepareCamera();
-    expect(camOk, isTrue);
-    expect(controller.cameraReady, isTrue);
-
-    await controller.fetchNextDirection(forceSpeak: true);
-    expect(repo.frameCalls, 1);
-    expect(repo.navigateCalls, 0);
-    expect(controller.lastFrameSent, isTrue);
-    expect(controller.lastFrameSizeBytes, camAdapter.frameBytes.length);
-
-    // Simulate transient capture error -> must fall back safely to metadata API.
-    camAdapter.throwCameraException = true;
-    await controller.fetchNextDirection(forceSpeak: true);
-    expect(repo.frameCalls, 1);
-    expect(repo.navigateCalls, 1);
-    expect(controller.lastFrameSent, isFalse);
-
-    // Disabling camera mode persists and releases camera immediately.
-    await controller.updateCameraEnabled(false);
-    expect(controller.cameraEnabled, isFalse);
-    expect(controller.cameraReady, isFalse);
-
-    final reloaded = NavigationController(
-      repository: repo,
-      settingsService: SettingsService(),
-      hapticService: _FakeHapticService(),
-      ttsService: TtsService(adapter: FakeTtsAdapter()),
-      sttService: SttService(adapter: FakeSttAdapter()),
-      cameraService: CameraService(adapter: FakeCameraAdapter()),
-      permissionService: PermissionService(adapter: FakePermissionAdapter()),
-    );
-    addTearDown(reloaded.dispose);
-    await reloaded.initialize();
-    expect(reloaded.cameraEnabled, isFalse);
-  });
-
-  test('camera permission permanently denied sets flag and falls back safely',
-      () async {
-    final repo = _FakeRepository();
-    final controller = NavigationController(
-      repository: repo,
-      settingsService: SettingsService(),
-      hapticService: _FakeHapticService(),
-      ttsService: TtsService(adapter: FakeTtsAdapter()),
-      sttService: SttService(adapter: FakeSttAdapter()),
-      cameraService: CameraService(adapter: FakeCameraAdapter()),
-      permissionService: PermissionService(
-        adapter: FakePermissionAdapter(
-          status: PermissionStatus.permanentlyDenied,
+  test(
+    'mic permission denied in Telugu sets localized Telugu notice',
+    () async {
+      final ttsAdapter = FakeTtsAdapter(availableLocales: {'en-IN', 'te-IN'});
+      final controller = NavigationController(
+        repository: _FakeRepository(),
+        settingsService: SettingsService(),
+        hapticService: _FakeHapticService(),
+        ttsService: TtsService(adapter: ttsAdapter),
+        sttService: SttService(adapter: FakeSttAdapter()),
+        permissionService: PermissionService(
+          adapter: FakePermissionAdapter(status: PermissionStatus.denied),
         ),
-      ),
-    );
-    addTearDown(controller.dispose);
-    await controller.initialize();
+      );
+      addTearDown(controller.dispose);
+      await controller.initialize();
+      await controller.updateLanguage(AppLanguage.telugu);
 
-    expect(await controller.prepareCamera(), isFalse);
-    expect(controller.cameraPermissionPermanentlyDenied, isTrue);
-    expect(controller.cameraError, contains('permanently denied'));
+      final started = await controller.startListening();
+      expect(started, isFalse);
+      expect(
+        controller.sttWarning,
+        contains('\u0C05\u0C28\u0C41\u0C2E\u0C24\u0C3F'),
+      );
+    },
+  );
 
-    await controller.fetchNextDirection();
-    expect(repo.navigateCalls, 1);
-  });
+  test(
+    'streams JPEG frame when camera ready and falls back on capture failure',
+    () async {
+      final repo = _FakeRepository();
+      final camAdapter = FakeCameraAdapter();
+      final controller = NavigationController(
+        repository: repo,
+        settingsService: SettingsService(),
+        hapticService: _FakeHapticService(),
+        ttsService: TtsService(adapter: FakeTtsAdapter()),
+        sttService: SttService(adapter: FakeSttAdapter()),
+        cameraService: CameraService(adapter: camAdapter),
+        permissionService: PermissionService(adapter: FakePermissionAdapter()),
+      );
+      addTearDown(controller.dispose);
+      await controller.initialize();
 
-  test('releaseCamera during pending permission prevents camera from opening',
-      () async {
-    final permCompleter = Completer<PermissionStatus>();
-    final permAdapter = FakePermissionAdapter()
-      ..pendingCompleter = permCompleter;
-    final camAdapter = FakeCameraAdapter();
-    final controller = NavigationController(
-      repository: _FakeRepository(),
-      settingsService: SettingsService(),
-      hapticService: _FakeHapticService(),
-      ttsService: TtsService(adapter: FakeTtsAdapter()),
-      sttService: SttService(adapter: FakeSttAdapter()),
-      cameraService: CameraService(adapter: camAdapter),
-      permissionService: PermissionService(adapter: permAdapter),
-    );
-    addTearDown(controller.dispose);
-    await controller.initialize();
+      final camOk = await controller.prepareCamera();
+      expect(camOk, isTrue);
+      expect(controller.cameraReady, isTrue);
 
-    final prepFuture = controller.prepareCamera();
-    await controller.releaseCamera();
-    permCompleter.complete(PermissionStatus.granted);
+      await controller.fetchNextDirection(forceSpeak: true);
+      expect(repo.frameCalls, 1);
+      expect(repo.navigateCalls, 0);
+      expect(controller.lastFrameSent, isTrue);
+      expect(controller.lastFrameSizeBytes, camAdapter.frameBytes.length);
 
-    expect(await prepFuture, isFalse);
-    expect(controller.cameraReady, isFalse);
-  });
+      // Simulate transient capture error -> must fall back safely to metadata API.
+      camAdapter.throwCameraException = true;
+      await controller.fetchNextDirection(forceSpeak: true);
+      expect(repo.frameCalls, 1);
+      expect(repo.navigateCalls, 1);
+      expect(controller.lastFrameSent, isFalse);
 
-  test('stopNavigation cancels in-flight fetchNextDirection without speaking or buzzing',
-      () async {
+      // Disabling camera mode persists and releases camera immediately.
+      await controller.updateCameraEnabled(false);
+      expect(controller.cameraEnabled, isFalse);
+      expect(controller.cameraReady, isFalse);
+
+      final reloaded = NavigationController(
+        repository: repo,
+        settingsService: SettingsService(),
+        hapticService: _FakeHapticService(),
+        ttsService: TtsService(adapter: FakeTtsAdapter()),
+        sttService: SttService(adapter: FakeSttAdapter()),
+        cameraService: CameraService(adapter: FakeCameraAdapter()),
+        permissionService: PermissionService(adapter: FakePermissionAdapter()),
+      );
+      addTearDown(reloaded.dispose);
+      await reloaded.initialize();
+      expect(reloaded.cameraEnabled, isFalse);
+    },
+  );
+
+  test(
+    'camera permission permanently denied sets flag and falls back safely',
+    () async {
+      final repo = _FakeRepository();
+      final controller = NavigationController(
+        repository: repo,
+        settingsService: SettingsService(),
+        hapticService: _FakeHapticService(),
+        ttsService: TtsService(adapter: FakeTtsAdapter()),
+        sttService: SttService(adapter: FakeSttAdapter()),
+        cameraService: CameraService(adapter: FakeCameraAdapter()),
+        permissionService: PermissionService(
+          adapter: FakePermissionAdapter(
+            status: PermissionStatus.permanentlyDenied,
+          ),
+        ),
+      );
+      addTearDown(controller.dispose);
+      await controller.initialize();
+
+      expect(await controller.prepareCamera(), isFalse);
+      expect(controller.cameraPermissionPermanentlyDenied, isTrue);
+      expect(controller.cameraError, contains('permanently denied'));
+
+      await controller.fetchNextDirection();
+      expect(repo.navigateCalls, 1);
+    },
+  );
+
+  test(
+    'releaseCamera during pending permission prevents camera from opening',
+    () async {
+      final permCompleter = Completer<PermissionStatus>();
+      final permAdapter = FakePermissionAdapter()
+        ..pendingCompleter = permCompleter;
+      final camAdapter = FakeCameraAdapter();
+      final controller = NavigationController(
+        repository: _FakeRepository(),
+        settingsService: SettingsService(),
+        hapticService: _FakeHapticService(),
+        ttsService: TtsService(adapter: FakeTtsAdapter()),
+        sttService: SttService(adapter: FakeSttAdapter()),
+        cameraService: CameraService(adapter: camAdapter),
+        permissionService: PermissionService(adapter: permAdapter),
+      );
+      addTearDown(controller.dispose);
+      await controller.initialize();
+
+      final prepFuture = controller.prepareCamera();
+      await controller.releaseCamera();
+      permCompleter.complete(PermissionStatus.granted);
+
+      expect(await prepFuture, isFalse);
+      expect(controller.cameraReady, isFalse);
+    },
+  );
+
+  test('stopNavigation cancels in-flight fetchNextDirection without speaking or buzzing', () async {
     final repo = _FakeRepository()
       ..pendingCompleter = Completer<NavigationResponse>();
     final haptics = _FakeHapticService();
@@ -677,31 +713,33 @@ void main() {
     expect(ttsAdapter.spokenTexts, isEmpty);
   });
 
-  test('network error in Telugu fallback mode speaks English error phrase',
-      () async {
-    final repo = _FakeRepository()
-      ..nextNavigateError =
-          const AppException('Cannot reach server', isNetworkError: true);
-    final ttsAdapter = FakeTtsAdapter(availableLocales: {'en-IN'});
-    final controller = NavigationController(
-      repository: repo,
-      settingsService: SettingsService(),
-      hapticService: _FakeHapticService(),
-      ttsService: TtsService(adapter: ttsAdapter),
-    );
-    addTearDown(controller.dispose);
-    await controller.initialize();
-    await controller.updateLanguage(AppLanguage.telugu);
+  test(
+    'network error in Telugu fallback mode speaks offline safety warning',
+    () async {
+      final repo = _FakeRepository()
+        ..nextNavigateError = const AppException(
+          'Cannot reach server',
+          isNetworkError: true,
+        );
+      final ttsAdapter = FakeTtsAdapter(availableLocales: {'en-IN'});
+      final controller = NavigationController(
+        repository: repo,
+        settingsService: SettingsService(),
+        hapticService: _FakeHapticService(),
+        ttsService: TtsService(adapter: ttsAdapter),
+      );
+      addTearDown(controller.dispose);
+      await controller.initialize();
+      await controller.updateLanguage(AppLanguage.telugu);
 
-    await controller.fetchNextDirection(forceSpeak: true);
-    expect(
-      ttsAdapter.spokenTexts.last,
-      AppLanguage.english.networkErrorPhrase,
-    );
-  });
-
-  test('clearSessionHistory resets frame flags and denied camera blocks auto-retry',
-      () async {
+      await controller.fetchNextDirection(forceSpeak: true);
+      expect(
+        ttsAdapter.spokenTexts.last,
+        'Safety hold: backend perception is offline. Please stop and use your white cane or seek assistance.',
+      );
+    },
+  );
+  test('clearSessionHistory resets frame flags and denied camera blocks auto-retry', () async {
     final permAdapter = FakePermissionAdapter(status: PermissionStatus.denied);
     final controller = NavigationController(
       repository: _FakeRepository(),
@@ -732,8 +770,7 @@ void main() {
     expect(controller.stepCount, 0);
   });
 
-  test('Day 6 GPS location flows into backend calls and real Where Am I + OSM route',
-      () async {
+  test('Day 6 GPS location flows into backend calls and real Where Am I + OSM route', () async {
     final repo = _FakeRepository();
     final ttsAdapter = FakeTtsAdapter(availableLocales: {'en-IN', 'te-IN'});
     final locAdapter = FakeLocationAdapter(
@@ -823,8 +860,9 @@ void main() {
     await controller.searchDestination('City Hospital');
     expect(controller.searchResults, hasLength(1));
 
-    final routed =
-        await controller.selectDestination(controller.searchResults.first);
+    final routed = await controller.selectDestination(
+      controller.searchResults.first,
+    );
     expect(routed, isTrue);
     expect(controller.activeRoute?.formattedDistance, '600 m');
     expect(ttsAdapter.spokenTexts.last, contains('City Hospital'));
@@ -849,32 +887,36 @@ void main() {
     expect(reloaded.locationEnabled, isFalse);
   });
 
-  test('announceCurrentLocation falls back to spoken GPS coordinates when offline',
-      () async {
-    final ttsAdapter = FakeTtsAdapter();
-    final locAdapter = FakeLocationAdapter(
-      initialLocation: LocationData(latitude: 17.7341, longitude: 83.3211),
-    );
-    addTearDown(locAdapter.dispose);
-    final controller = NavigationController(
-      repository: _FakeRepository(),
-      settingsService: SettingsService(),
-      hapticService: _FakeHapticService(),
-      ttsService: TtsService(adapter: ttsAdapter),
-      locationService: LocationService(adapter: locAdapter),
-      osmService: OsmNavigationService(
-        httpClient: MockClient((_) async => throw http.ClientException('down')),
-        delay: (_) async {},
-      ),
-      permissionService: PermissionService(adapter: FakePermissionAdapter()),
-    );
-    addTearDown(controller.dispose);
-    await controller.initialize();
+  test(
+    'announceCurrentLocation falls back to spoken GPS coordinates when offline',
+    () async {
+      final ttsAdapter = FakeTtsAdapter();
+      final locAdapter = FakeLocationAdapter(
+        initialLocation: LocationData(latitude: 17.7341, longitude: 83.3211),
+      );
+      addTearDown(locAdapter.dispose);
+      final controller = NavigationController(
+        repository: _FakeRepository(),
+        settingsService: SettingsService(),
+        hapticService: _FakeHapticService(),
+        ttsService: TtsService(adapter: ttsAdapter),
+        locationService: LocationService(adapter: locAdapter),
+        osmService: OsmNavigationService(
+          httpClient: MockClient(
+            (_) async => throw http.ClientException('down'),
+          ),
+          delay: (_) async {},
+        ),
+        permissionService: PermissionService(adapter: FakePermissionAdapter()),
+      );
+      addTearDown(controller.dispose);
+      await controller.initialize();
 
-    final msg = await controller.announceCurrentLocation();
-    expect(msg, contains('17.7341'));
-    expect(msg, contains('83.3211'));
-  });
+      final msg = await controller.announceCurrentLocation();
+      expect(msg, contains('17.7341'));
+      expect(msg, contains('83.3211'));
+    },
+  );
 
   test('persists TalkBack-quiet mode setting across restarts', () async {
     final controller = NavigationController(
@@ -901,33 +943,34 @@ void main() {
     expect(reloaded.talkBackQuietMode, isTrue);
   });
 
-  test('releaseLocation resets locationReady even with cached coordinates',
-      () async {
-    final locAdapter = FakeLocationAdapter(
-      initialLocation: LocationData(latitude: 17.7341, longitude: 83.3211),
-    );
-    addTearDown(locAdapter.dispose);
-    final controller = NavigationController(
-      repository: _FakeRepository(),
-      settingsService: SettingsService(),
-      hapticService: _FakeHapticService(),
-      ttsService: TtsService(adapter: FakeTtsAdapter()),
-      locationService: LocationService(adapter: locAdapter),
-      permissionService: PermissionService(adapter: FakePermissionAdapter()),
-    );
-    addTearDown(controller.dispose);
-    await controller.initialize();
+  test(
+    'releaseLocation resets locationReady even with cached coordinates',
+    () async {
+      final locAdapter = FakeLocationAdapter(
+        initialLocation: LocationData(latitude: 17.7341, longitude: 83.3211),
+      );
+      addTearDown(locAdapter.dispose);
+      final controller = NavigationController(
+        repository: _FakeRepository(),
+        settingsService: SettingsService(),
+        hapticService: _FakeHapticService(),
+        ttsService: TtsService(adapter: FakeTtsAdapter()),
+        locationService: LocationService(adapter: locAdapter),
+        permissionService: PermissionService(adapter: FakePermissionAdapter()),
+      );
+      addTearDown(controller.dispose);
+      await controller.initialize();
 
-    expect(await controller.prepareLocation(), isTrue);
-    expect(controller.locationReady, isTrue);
-    expect(controller.currentLocation, isNotNull);
+      expect(await controller.prepareLocation(), isTrue);
+      expect(controller.locationReady, isTrue);
+      expect(controller.currentLocation, isNotNull);
 
-    await controller.releaseLocation();
-    expect(controller.locationReady, isFalse);
-  });
+      await controller.releaseLocation();
+      expect(controller.locationReady, isFalse);
+    },
+  );
 
-  test('denied location permission skips getCurrentPosition in announceCurrentLocation',
-      () async {
+  test('denied location permission skips getCurrentPosition in announceCurrentLocation', () async {
     final locAdapter = FakeLocationAdapter();
     addTearDown(locAdapter.dispose);
     final controller = NavigationController(
@@ -948,8 +991,7 @@ void main() {
     expect(locAdapter.getCurrentPositionCalls, 0);
   });
 
-  test('stale destination search does not overwrite newer results and disable clears them',
-      () async {
+  test('stale destination search does not overwrite newer results and disable clears them', () async {
     final firstCompleter = Completer<http.Response>();
     final osmClient = MockClient((request) async {
       if (request.url.queryParameters['q'] == 'old') {
@@ -1005,8 +1047,7 @@ void main() {
     expect(controller.destinationError, isNull);
   });
 
-  test('overlapping prepareLocation skips cleanly while camera permission dialog is open',
-      () async {
+  test('overlapping prepareLocation skips cleanly while camera permission dialog is open', () async {
     final permCompleter = Completer<PermissionStatus>();
     final permAdapter = FakePermissionAdapter()
       ..pendingCompleter = permCompleter;

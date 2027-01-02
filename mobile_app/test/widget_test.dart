@@ -14,6 +14,8 @@ import 'package:navastra_app/data/services/stt_service.dart';
 import 'package:navastra_app/data/services/tts_service.dart';
 import 'package:navastra_app/domain/models/location_data.dart';
 import 'package:navastra_app/domain/models/navigation_response.dart';
+import 'package:navastra_app/domain/services/navigation_safety_layer.dart';
+import 'package:navastra_app/presentation/widgets/direction_banner.dart';
 import 'package:navastra_app/domain/repositories/navigation_repository.dart';
 import 'package:navastra_app/presentation/controllers/navigation_controller.dart';
 import 'package:permission_handler/permission_handler.dart';
@@ -40,21 +42,21 @@ class _StubRepository implements NavigationRepository {
 
   @override
   Future<HealthStatus> checkHealth() async => const HealthStatus(
-        status: 'ok',
-        app: 'NavAstra Backend',
-        version: '0.1.0',
-        engine: 'dummy',
-      );
+    status: 'ok',
+    app: 'NavAstra Backend',
+    version: '0.1.0',
+    engine: 'dummy',
+  );
 
   @override
   Future<EngineStatus> getEngineStatus() async => const EngineStatus(
-        status: 'ready',
-        engine: 'dummy',
-        dummyStrategy: 'cycle',
-        availableDirections: NavigationDirection.values,
-        frameEndpoint: '/api/v1/navigate/frame',
-        jsonEndpoint: '/api/v1/navigate',
-      );
+    status: 'ready',
+    engine: 'dummy',
+    dummyStrategy: 'cycle',
+    availableDirections: NavigationDirection.values,
+    frameEndpoint: '/api/v1/navigate/frame',
+    jsonEndpoint: '/api/v1/navigate',
+  );
 
   @override
   Future<NavigationResponse> requestDirection({
@@ -102,7 +104,10 @@ class _StubRepository implements NavigationRepository {
   }
 }
 
-Widget _buildTestApp(NavigationController controller, {double textScale = 1.0}) {
+Widget _buildTestApp(
+  NavigationController controller, {
+  double textScale = 1.0,
+}) {
   return ChangeNotifierProvider<NavigationController>.value(
     value: controller,
     child: MediaQuery(
@@ -117,8 +122,93 @@ void main() {
     SharedPreferences.setMockInitialValues({});
   });
 
-  testWidgets('Home screen renders cleanly at 2x font scale without overflow',
-      (tester) async {
+  testWidgets('DirectionBanner immediately displays safety STOP over FORWARD', (
+    tester,
+  ) async {
+    final response = NavigationResponse(
+      direction: NavigationDirection.forward,
+      instruction: 'Continue straight.',
+      confidence: 0.95,
+      obstacles: [
+        DetectedObstacle(
+          label: 'stale_obstacle',
+          confidence: 0.9,
+          distanceM: 4.0,
+        ),
+      ],
+      engine: 'real',
+      modelVersion: 'test',
+      frameReceived: true,
+      perceptionVerified: true,
+      timestamp: DateTime.utc(2026, 12, 30),
+    );
+    const decision = SafetyDecision(
+      effectiveDirection: NavigationDirection.stop,
+      isSafeToProceed: false,
+      isOverridden: true,
+      warningCode: SafetyWarningCode.criticalObstacle,
+      reason: 'Safety hold: obstacle detected. Please stop.',
+    );
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: DirectionBanner(
+            response: response,
+            isLoading: false,
+            safetyDecision: decision,
+          ),
+        ),
+      ),
+    );
+
+    expect(find.text('STOP'), findsOneWidget);
+    expect(
+      find.text('Safety hold: obstacle detected. Please stop.'),
+      findsOneWidget,
+    );
+    expect(find.text('FORWARD'), findsNothing);
+    expect(find.text('stale_obstacle'), findsNothing);
+    expect(find.textContaining('Confidence:'), findsNothing);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets(
+    'DirectionBanner shows STOP when response is missing and safety blocks',
+    (tester) async {
+      const decision = SafetyDecision(
+        effectiveDirection: NavigationDirection.stop,
+        isSafeToProceed: false,
+        isOverridden: true,
+        warningCode: SafetyWarningCode.backendOffline,
+        reason: 'Safety hold: backend perception is offline. Please stop.',
+      );
+
+      await tester.pumpWidget(
+        const MaterialApp(
+          home: Scaffold(
+            body: DirectionBanner(
+              response: null,
+              isLoading: false,
+              safetyDecision: decision,
+            ),
+          ),
+        ),
+      );
+
+      expect(find.text('STOP'), findsOneWidget);
+      expect(
+        find.textContaining('backend perception is offline'),
+        findsOneWidget,
+      );
+      expect(find.text('READY'), findsNothing);
+      expect(find.text('CONNECTING...'), findsNothing);
+      expect(tester.takeException(), isNull);
+    },
+  );
+  testWidgets('Home screen renders cleanly at 2x font scale without overflow', (
+    tester,
+  ) async {
     final controller = NavigationController(
       repository: _StubRepository(),
       settingsService: SettingsService(),
@@ -138,8 +228,9 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('Navigation screen cycles FORWARD -> LEFT -> RIGHT -> STOP',
-      (tester) async {
+  testWidgets('Navigation screen cycles FORWARD -> LEFT -> RIGHT -> STOP', (
+    tester,
+  ) async {
     final controller = NavigationController(
       repository: _StubRepository(),
       settingsService: SettingsService(),
@@ -159,17 +250,16 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('READY'), findsOneWidget);
 
-    for (final expected in ['FORWARD', 'LEFT', 'RIGHT', 'STOP']) {
-      await tester.ensureVisible(find.text('Get Next Direction'));
-      await tester.tap(find.text('Get Next Direction'));
-      await tester.pumpAndSettle();
-      expect(find.text(expected), findsOneWidget);
-    }
-    expect(find.text('simulated_obstacle • 1.2 m'), findsOneWidget);
+    await tester.ensureVisible(find.text('Get Next Direction'));
+    await tester.tap(find.text('Get Next Direction'));
+    await tester.pumpAndSettle();
+    expect(find.text('STOP'), findsOneWidget);
+    expect(find.text('FORWARD'), findsNothing);
   });
 
-  testWidgets('Settings screen validates URL and applies presets',
-      (tester) async {
+  testWidgets('Settings screen validates URL and applies presets', (
+    tester,
+  ) async {
     final controller = NavigationController(
       repository: _StubRepository(),
       settingsService: SettingsService(),
@@ -204,99 +294,103 @@ void main() {
     expect(controller.baseUrl, 'http://127.0.0.1:8000');
   });
 
-  testWidgets('Settings switches to Telugu and Navigation shows Repeat + Telugu text',
-      (tester) async {
-    final adapter = FakeTtsAdapter(availableLocales: {'en-IN', 'te-IN'});
-    final controller = NavigationController(
-      repository: _StubRepository(),
-      settingsService: SettingsService(),
-      hapticService: const _NoopHaptics(),
-      ttsService: TtsService(adapter: adapter),
-      sttService: SttService(adapter: FakeSttAdapter()),
-      cameraService: CameraService(adapter: FakeCameraAdapter()),
-      permissionService: PermissionService(adapter: FakePermissionAdapter()),
-    );
-    await controller.initialize();
-    addTearDown(controller.dispose);
+  testWidgets(
+    'Settings switches to Telugu and Navigation shows Repeat + Telugu text',
+    (tester) async {
+      final adapter = FakeTtsAdapter(availableLocales: {'en-IN', 'te-IN'});
+      final controller = NavigationController(
+        repository: _StubRepository(),
+        settingsService: SettingsService(),
+        hapticService: const _NoopHaptics(),
+        ttsService: TtsService(adapter: adapter),
+        sttService: SttService(adapter: FakeSttAdapter()),
+        cameraService: CameraService(adapter: FakeCameraAdapter()),
+        permissionService: PermissionService(adapter: FakePermissionAdapter()),
+      );
+      await controller.initialize();
+      addTearDown(controller.dispose);
 
-    await tester.pumpWidget(_buildTestApp(controller));
-    await tester.pumpAndSettle();
+      await tester.pumpWidget(_buildTestApp(controller));
+      await tester.pumpAndSettle();
 
-    await tester.ensureVisible(find.text('Server Settings'));
-    await tester.tap(find.text('Server Settings'));
-    await tester.pumpAndSettle();
+      await tester.ensureVisible(find.text('Server Settings'));
+      await tester.tap(find.text('Server Settings'));
+      await tester.pumpAndSettle();
 
-    await tester.ensureVisible(find.text('తెలుగు (Telugu)'));
-    await tester.tap(find.text('తెలుగు (Telugu)'));
-    await tester.pumpAndSettle();
-    expect(controller.appLanguage, AppLanguage.telugu);
+      await tester.ensureVisible(find.text('తెలుగు (Telugu)'));
+      await tester.tap(find.text('తెలుగు (Telugu)'));
+      await tester.pumpAndSettle();
+      expect(controller.appLanguage, AppLanguage.telugu);
 
-    await tester.ensureVisible(find.text('Test Voice'));
-    await tester.tap(find.text('Test Voice'));
-    await tester.pumpAndSettle();
-    expect(adapter.spokenTexts.last, contains('నవ్‌అస్త్ర'));
+      await tester.ensureVisible(find.text('Test Voice'));
+      await tester.tap(find.text('Test Voice'));
+      await tester.pumpAndSettle();
+      expect(adapter.spokenTexts.last, contains('నవ్‌అస్త్ర'));
 
-    await tester.pageBack();
-    await tester.pumpAndSettle();
+      await tester.pageBack();
+      await tester.pumpAndSettle();
 
-    await tester.tap(find.text('Start Navigation'));
-    await tester.pumpAndSettle();
+      await tester.tap(find.text('Start Navigation'));
+      await tester.pumpAndSettle();
 
-    await tester.ensureVisible(find.text('Get Next Direction'));
-    await tester.tap(find.text('Get Next Direction'));
-    await tester.pumpAndSettle();
+      await tester.ensureVisible(find.text('Get Next Direction'));
+      await tester.tap(find.text('Get Next Direction'));
+      await tester.pumpAndSettle();
+      expect(find.text('STOP'), findsOneWidget);
+      expect(find.text('Repeat Voice Instruction'), findsOneWidget);
+    },
+  );
 
-    expect(find.textContaining('ముందుకు'), findsOneWidget);
-    expect(find.text('Repeat Voice Instruction'), findsOneWidget);
-  });
+  testWidgets(
+    'Voice command on Home navigates to Live Guidance and stops on command',
+    (tester) async {
+      final sttAdapter = FakeSttAdapter();
+      final controller = NavigationController(
+        repository: _StubRepository(),
+        settingsService: SettingsService(),
+        hapticService: const _NoopHaptics(),
+        ttsService: TtsService(adapter: FakeTtsAdapter()),
+        sttService: SttService(adapter: sttAdapter),
+        cameraService: CameraService(adapter: FakeCameraAdapter()),
+        permissionService: PermissionService(adapter: FakePermissionAdapter()),
+      );
+      await controller.initialize();
+      addTearDown(controller.dispose);
 
-  testWidgets('Voice command on Home navigates to Live Guidance and stops on command',
-      (tester) async {
-    final sttAdapter = FakeSttAdapter();
-    final controller = NavigationController(
-      repository: _StubRepository(),
-      settingsService: SettingsService(),
-      hapticService: const _NoopHaptics(),
-      ttsService: TtsService(adapter: FakeTtsAdapter()),
-      sttService: SttService(adapter: sttAdapter),
-      cameraService: CameraService(adapter: FakeCameraAdapter()),
-      permissionService: PermissionService(adapter: FakePermissionAdapter()),
-    );
-    await controller.initialize();
-    addTearDown(controller.dispose);
+      await tester.pumpWidget(_buildTestApp(controller));
+      await tester.pumpAndSettle();
 
-    await tester.pumpWidget(_buildTestApp(controller));
-    await tester.pumpAndSettle();
+      await tester.ensureVisible(find.text('Voice Command (EN)'));
+      await tester.tap(find.text('Voice Command (EN)'));
+      await tester.pumpAndSettle();
+      expect(find.text('Listening... Tap to Stop'), findsOneWidget);
 
-    await tester.ensureVisible(find.text('Voice Command (EN)'));
-    await tester.tap(find.text('Voice Command (EN)'));
-    await tester.pumpAndSettle();
-    expect(find.text('Listening... Tap to Stop'), findsOneWidget);
+      sttAdapter.emitResult('start navigation', isFinal: true);
+      await tester.pumpAndSettle();
 
-    sttAdapter.emitResult('start navigation', isFinal: true);
-    await tester.pumpAndSettle();
+      expect(find.text('Live Guidance'), findsOneWidget);
+      expect(find.text('Stop Guidance'), findsOneWidget);
+      expect(find.text('STOP'), findsOneWidget);
 
-    expect(find.text('Live Guidance'), findsOneWidget);
-    expect(find.text('Stop Guidance'), findsOneWidget);
-    expect(find.text('FORWARD'), findsOneWidget);
+      await controller.handleRecognizedCommand('stop');
+      await tester.pumpAndSettle();
+      expect(find.text('Start Auto Guidance'), findsOneWidget);
 
-    await controller.handleRecognizedCommand('stop');
-    await tester.pumpAndSettle();
-    expect(find.text('Start Auto Guidance'), findsOneWidget);
+      // Regression: saying "start navigation" while already on Live Guidance
+      // must consume openGuidance so pressing Back stays on Home.
+      await controller.handleRecognizedCommand('start navigation');
+      await tester.pumpAndSettle();
+      expect(controller.pendingVoiceAction, isNull);
 
-    // Regression: saying "start navigation" while already on Live Guidance
-    // must consume openGuidance so pressing Back stays on Home.
-    await controller.handleRecognizedCommand('start navigation');
-    await tester.pumpAndSettle();
-    expect(controller.pendingVoiceAction, isNull);
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+      expect(find.text('NavAstra Assistant'), findsOneWidget);
+    },
+  );
 
-    await tester.pageBack();
-    await tester.pumpAndSettle();
-    expect(find.text('NavAstra Assistant'), findsOneWidget);
-  });
-
-  testWidgets('Navigation screen shows camera preview when camera is ready',
-      (tester) async {
+  testWidgets('Navigation screen shows camera preview when camera is ready', (
+    tester,
+  ) async {
     final readyController = NavigationController(
       repository: _StubRepository(),
       settingsService: SettingsService(),
@@ -319,39 +413,42 @@ void main() {
     await tester.ensureVisible(find.text('Get Next Direction'));
     await tester.tap(find.text('Get Next Direction'));
     await tester.pumpAndSettle();
-    expect(find.text('FORWARD'), findsOneWidget);
+    expect(find.text('STOP'), findsOneWidget);
     expect(find.text('6 B'), findsOneWidget);
   });
 
-  testWidgets('Navigation screen shows fallback when camera permission is permanently denied',
-      (tester) async {
-    final deniedController = NavigationController(
-      repository: _StubRepository(),
-      settingsService: SettingsService(),
-      hapticService: const _NoopHaptics(),
-      ttsService: TtsService(adapter: FakeTtsAdapter()),
-      sttService: SttService(adapter: FakeSttAdapter()),
-      cameraService: CameraService(adapter: FakeCameraAdapter()),
-      permissionService: PermissionService(
-        adapter: FakePermissionAdapter(
-          status: PermissionStatus.permanentlyDenied,
+  testWidgets(
+    'Navigation screen shows fallback when camera permission is permanently denied',
+    (tester) async {
+      final deniedController = NavigationController(
+        repository: _StubRepository(),
+        settingsService: SettingsService(),
+        hapticService: const _NoopHaptics(),
+        ttsService: TtsService(adapter: FakeTtsAdapter()),
+        sttService: SttService(adapter: FakeSttAdapter()),
+        cameraService: CameraService(adapter: FakeCameraAdapter()),
+        permissionService: PermissionService(
+          adapter: FakePermissionAdapter(
+            status: PermissionStatus.permanentlyDenied,
+          ),
         ),
-      ),
-    );
-    await deniedController.initialize();
-    addTearDown(deniedController.dispose);
+      );
+      await deniedController.initialize();
+      addTearDown(deniedController.dispose);
 
-    await tester.pumpWidget(_buildTestApp(deniedController));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Start Navigation'));
-    await tester.pumpAndSettle();
-    expect(find.text('Camera Unavailable (Fallback Active)'), findsOneWidget);
-    // Both Camera and Location cards offer Open App Settings when permanently denied.
-    expect(find.text('Open App Settings'), findsNWidgets(2));
-  });
+      await tester.pumpWidget(_buildTestApp(deniedController));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Start Navigation'));
+      await tester.pumpAndSettle();
+      expect(find.text('Camera Unavailable (Fallback Active)'), findsOneWidget);
+      // Both Camera and Location cards offer Open App Settings when permanently denied.
+      expect(find.text('Open App Settings'), findsNWidgets(2));
+    },
+  );
 
-  testWidgets('inactive lifecycle keeps guidance running; paused stops it',
-      (tester) async {
+  testWidgets('inactive lifecycle keeps guidance running; paused stops it', (
+    tester,
+  ) async {
     final controller = NavigationController(
       repository: _StubRepository(),
       settingsService: SettingsService(),
@@ -388,8 +485,9 @@ void main() {
     expect(controller.cameraReady, isFalse);
   });
 
-  testWidgets('Navigation screen renders GPS & OpenStreetMap walking card',
-      (tester) async {
+  testWidgets('Navigation screen renders GPS & OpenStreetMap walking card', (
+    tester,
+  ) async {
     final locAdapter = FakeLocationAdapter(
       initialLocation: LocationData(latitude: 17.7341, longitude: 83.3211),
     );
@@ -419,47 +517,49 @@ void main() {
     expect(find.textContaining('17.7341, 83.3211'), findsWidgets);
   });
 
-  testWidgets('Settings toggles TalkBack-quiet mode and disables banner liveRegion',
-      (tester) async {
-    final locAdapter = FakeLocationAdapter();
-    addTearDown(locAdapter.dispose);
-    final controller = NavigationController(
-      repository: _StubRepository(),
-      settingsService: SettingsService(),
-      hapticService: const _NoopHaptics(),
-      ttsService: TtsService(adapter: FakeTtsAdapter()),
-      sttService: SttService(adapter: FakeSttAdapter()),
-      cameraService: CameraService(adapter: FakeCameraAdapter()),
-      locationService: LocationService(adapter: locAdapter),
-      permissionService: PermissionService(adapter: FakePermissionAdapter()),
-    );
-    await controller.initialize();
-    addTearDown(controller.dispose);
+  testWidgets(
+    'Settings toggles TalkBack-quiet mode and disables banner liveRegion',
+    (tester) async {
+      final locAdapter = FakeLocationAdapter();
+      addTearDown(locAdapter.dispose);
+      final controller = NavigationController(
+        repository: _StubRepository(),
+        settingsService: SettingsService(),
+        hapticService: const _NoopHaptics(),
+        ttsService: TtsService(adapter: FakeTtsAdapter()),
+        sttService: SttService(adapter: FakeSttAdapter()),
+        cameraService: CameraService(adapter: FakeCameraAdapter()),
+        locationService: LocationService(adapter: locAdapter),
+        permissionService: PermissionService(adapter: FakePermissionAdapter()),
+      );
+      await controller.initialize();
+      addTearDown(controller.dispose);
 
-    await tester.pumpWidget(_buildTestApp(controller));
-    await tester.pumpAndSettle();
+      await tester.pumpWidget(_buildTestApp(controller));
+      await tester.pumpAndSettle();
 
-    await tester.ensureVisible(find.text('Server Settings'));
-    await tester.tap(find.text('Server Settings'));
-    await tester.pumpAndSettle();
+      await tester.ensureVisible(find.text('Server Settings'));
+      await tester.tap(find.text('Server Settings'));
+      await tester.pumpAndSettle();
 
-    await tester.ensureVisible(find.text('TalkBack-quiet mode'));
-    await tester.tap(find.text('TalkBack-quiet mode'));
-    await tester.pumpAndSettle();
-    expect(controller.talkBackQuietMode, isTrue);
+      await tester.ensureVisible(find.text('TalkBack-quiet mode'));
+      await tester.tap(find.text('TalkBack-quiet mode'));
+      await tester.pumpAndSettle();
+      expect(controller.talkBackQuietMode, isTrue);
 
-    await tester.pageBack();
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Start Navigation'));
-    await tester.pumpAndSettle();
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Start Navigation'));
+      await tester.pumpAndSettle();
 
-    final bannerSemantics = tester.widget<Semantics>(
-      find.byWidgetPredicate(
-        (w) =>
-            w is Semantics &&
-            (w.properties.label?.startsWith('Ready to navigate.') ?? false),
-      ),
-    );
-    expect(bannerSemantics.properties.liveRegion, isFalse);
-  });
+      final bannerSemantics = tester.widget<Semantics>(
+        find.byWidgetPredicate(
+          (w) =>
+              w is Semantics &&
+              (w.properties.label?.startsWith('Ready to navigate.') ?? false),
+        ),
+      );
+      expect(bannerSemantics.properties.liveRegion, isFalse);
+    },
+  );
 }

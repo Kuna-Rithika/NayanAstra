@@ -79,6 +79,7 @@ class NavigationResponse(BaseModel):
     engine: str
     model_version: str
     frame_received: bool = False
+    perception_verified: bool = False
     frame_info: Optional[FrameInfo] = None
     timestamp: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
 

@@ -68,6 +68,7 @@ void main() {
           'engine': 'dummy',
           'model_version': 'dummy-v1',
           'frame_received': false,
+          'perception_verified': false,
           'timestamp': '2026-12-21T09:30:00Z',
         }),
         200,
@@ -108,6 +109,7 @@ void main() {
           'engine': 'dummy',
           'model_version': 'dummy-v1',
           'frame_received': true,
+          'perception_verified': false,
           'frame_info': {
             'filename': 'frame.jpg',
             'content_type': 'application/octet-stream',

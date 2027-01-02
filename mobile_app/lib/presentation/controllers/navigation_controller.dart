@@ -23,18 +23,10 @@ import 'package:navastra_app/domain/services/guidance_composer.dart';
 import 'package:navastra_app/domain/services/navigation_safety_layer.dart';
 
 /// Represents current backend reachability shown on Home and Settings screens.
-enum ConnectionStateStatus {
-  unknown,
-  checking,
-  connected,
-  disconnected,
-}
+enum ConnectionStateStatus { unknown, checking, connected, disconnected }
 
 /// One-shot navigation events emitted by voice commands (handled by UI).
-enum PendingVoiceAction {
-  openGuidance,
-  openSettings,
-}
+enum PendingVoiceAction { openGuidance, openSettings }
 
 /// Explicit state machine for the hands-free voice-first navigation companion.
 enum VoiceSessionState {
@@ -69,15 +61,15 @@ class NavigationController extends ChangeNotifier {
     Future<void> Function(Duration)? delay,
     this.echoTailDelay = const Duration(milliseconds: 300),
     String? sessionId,
-  })  : _ttsService = ttsService ?? TtsService(),
-        _sttService = sttService ?? SttService(),
-        _cameraService = cameraService ?? CameraService(),
-        _locationService = locationService ?? LocationService(),
-        _osmService = osmService ?? OsmNavigationService(),
-        _clock = clock ?? DateTime.now,
-        _delay = delay ?? Future<void>.delayed,
-        _sessionId =
-            sessionId ?? 'mobile-${DateTime.now().millisecondsSinceEpoch}';
+  }) : _ttsService = ttsService ?? TtsService(),
+       _sttService = sttService ?? SttService(),
+       _cameraService = cameraService ?? CameraService(),
+       _locationService = locationService ?? LocationService(),
+       _osmService = osmService ?? OsmNavigationService(),
+       _clock = clock ?? DateTime.now,
+       _delay = delay ?? Future<void>.delayed,
+       _sessionId =
+           sessionId ?? 'mobile-${DateTime.now().millisecondsSinceEpoch}';
 
   final NavigationRepository _repository;
   final SettingsService _settingsService;
@@ -279,7 +271,9 @@ class NavigationController extends ChangeNotifier {
         return false;
       }
       if (!health.isHealthy) {
-        throw AppException('Server reported unhealthy status: ${health.status}.');
+        throw AppException(
+          'Server reported unhealthy status: ${health.status}.',
+        );
       }
       final status = await _repository.getEngineStatus();
       if (checkToken != _connectionCheckToken || _disposed) {
@@ -354,15 +348,13 @@ class NavigationController extends ChangeNotifier {
     if (permission == PermissionOutcome.permanentlyDenied) {
       _cameraPermissionBlocked = true;
       _cameraPermissionPermanentlyDenied = true;
-      _cameraNotice =
-          'Camera permission is permanently denied. Open App Settings to enable it.';
+      _cameraNotice = 'Camera permission is permanently denied. Open App Settings to enable it.';
       _safeNotify();
       return false;
     }
     if (permission == PermissionOutcome.unavailable) {
       _cameraPermissionBlocked = true;
-      _cameraNotice =
-          'Camera permission is unavailable on this platform. Using metadata-only mode.';
+      _cameraNotice = 'Camera permission is unavailable on this platform. Using metadata-only mode.';
       _safeNotify();
       return false;
     }
@@ -469,7 +461,8 @@ class NavigationController extends ChangeNotifier {
 
   Future<void> _handleDestinationTranscript(String transcript) async {
     final useTelugu =
-        _appLanguage == AppLanguage.telugu && !_ttsService.isUsingEnglishFallback;
+        _appLanguage == AppLanguage.telugu &&
+        !_ttsService.isUsingEnglishFallback;
 
     final parsed = DestinationParser.extractDestination(transcript);
     if (parsed == null || !parsed.isValid) {
@@ -529,7 +522,8 @@ class NavigationController extends ChangeNotifier {
     _safeNotify();
 
     await searchDestination(query);
-    if (_disposed || _voiceSessionState != VoiceSessionState.resolvingDestination) {
+    if (_disposed ||
+        _voiceSessionState != VoiceSessionState.resolvingDestination) {
       return;
     }
 
@@ -574,7 +568,8 @@ class NavigationController extends ChangeNotifier {
 
   Future<void> _handleConfirmationTranscript(String transcript) async {
     final useTelugu =
-        _appLanguage == AppLanguage.telugu && !_ttsService.isUsingEnglishFallback;
+        _appLanguage == AppLanguage.telugu &&
+        !_ttsService.isUsingEnglishFallback;
     final decision = DestinationParser.parseConfirmation(transcript);
     if (decision == true && _pendingDestination != null) {
       await _launchAutonomousRoute(_pendingDestination!);
@@ -599,7 +594,8 @@ class NavigationController extends ChangeNotifier {
 
   Future<void> _handleDisambiguationTranscript(String transcript) async {
     final useTelugu =
-        _appLanguage == AppLanguage.telugu && !_ttsService.isUsingEnglishFallback;
+        _appLanguage == AppLanguage.telugu &&
+        !_ttsService.isUsingEnglishFallback;
     if (DestinationParser.parseConfirmation(transcript) == false) {
       _disambiguationChoices = const [];
       await _promptAndListenForDestination(
@@ -650,11 +646,15 @@ class NavigationController extends ChangeNotifier {
     }
 
     // Sequential permission/sensor prep avoids overlapping Android dialogs.
-    if (_cameraEnabled && !_cameraService.isInitialized && !_cameraPermissionBlocked) {
+    if (_cameraEnabled &&
+        !_cameraService.isInitialized &&
+        !_cameraPermissionBlocked) {
       await prepareCamera();
     }
     if (_disposed) return false;
-    if (_locationEnabled && !_locationService.isTracking && !_locationPermissionBlocked) {
+    if (_locationEnabled &&
+        !_locationService.isTracking &&
+        !_locationPermissionBlocked) {
       await prepareLocation();
     }
     if (_disposed) return false;
@@ -666,7 +666,8 @@ class NavigationController extends ChangeNotifier {
     if (_disposed) return false;
     if (!routeOk) {
       _voiceSessionState = VoiceSessionState.error;
-      _assistantPrompt = _destinationError ??
+      _assistantPrompt =
+          _destinationError ??
           'Unable to calculate walking route. Check GPS and internet.';
       _safeNotify();
       return false;
@@ -691,7 +692,8 @@ class NavigationController extends ChangeNotifier {
     _isNavigating = false;
     _voiceSessionState = VoiceSessionState.paused;
     final useTelugu =
-        _appLanguage == AppLanguage.telugu && !_ttsService.isUsingEnglishFallback;
+        _appLanguage == AppLanguage.telugu &&
+        !_ttsService.isUsingEnglishFallback;
     _assistantPrompt = VoiceCommand.pauseNavigation.spokenFeedback(
       useTelugu ? AppLanguage.telugu : AppLanguage.english,
     );
@@ -716,12 +718,18 @@ class NavigationController extends ChangeNotifier {
         location.longitude == null) {
       return;
     }
+    // Require a reliable GPS fix for arrival and rerouting decisions.
+    if (location.accuracyM == null || location.accuracyM! > 10.0) {
+      return;
+    }
+
     final lat = location.latitude!;
     final lon = location.longitude!;
 
     if (route.hasArrived(lat, lon)) {
       final useTelugu =
-          _appLanguage == AppLanguage.telugu && !_ttsService.isUsingEnglishFallback;
+          _appLanguage == AppLanguage.telugu &&
+          !_ttsService.isUsingEnglishFallback;
       final arrivedMsg = GuidanceComposer.composeSpokenGuidance(
         safety: const SafetyDecision(
           effectiveDirection: NavigationDirection.stop,
@@ -771,7 +779,8 @@ class NavigationController extends ChangeNotifier {
               destination: route.destination,
             )
             .then((updated) {
-              if (!_disposed && _activeRoute?.destination == route.destination) {
+              if (!_disposed &&
+                  _activeRoute?.destination == route.destination) {
                 _activeRoute = updated;
                 _safeNotify();
               }
@@ -829,16 +838,14 @@ class NavigationController extends ChangeNotifier {
     }
     if (permission == PermissionOutcome.denied) {
       _locationPermissionBlocked = true;
-      _locationNotice =
-          'Location permission denied. Allow GPS for "Where Am I" and walking routes.';
+      _locationNotice = 'Location permission denied. Allow GPS for "Where Am I" and walking routes.';
       _safeNotify();
       return false;
     }
     if (permission == PermissionOutcome.permanentlyDenied) {
       _locationPermissionBlocked = true;
       _locationPermissionPermanentlyDenied = true;
-      _locationNotice =
-          'Location permission is permanently denied. Open App Settings to enable GPS.';
+      _locationNotice = 'Location permission is permanently denied. Open App Settings to enable GPS.';
       _safeNotify();
       return false;
     }
@@ -945,8 +952,8 @@ class NavigationController extends ChangeNotifier {
       final msg = useTeluguText
           ? VoiceCommand.whereAmI.spokenFeedback(AppLanguage.telugu)
           : (_locationNotice ??
-              _locationService.lastError ??
-              VoiceCommand.whereAmI.spokenFeedback(AppLanguage.english));
+                _locationService.lastError ??
+                VoiceCommand.whereAmI.spokenFeedback(AppLanguage.english));
       if (_ttsEnabled && !_disposed) {
         await _ttsService.speakText(msg, interrupt: true);
       }
@@ -988,7 +995,8 @@ class NavigationController extends ChangeNotifier {
     final trimmed = query.trim();
     if (trimmed.length < 2) {
       _searchToken += 1;
-      _destinationError = 'Enter at least 2 characters to search a destination.';
+      _destinationError =
+          'Enter at least 2 characters to search a destination.';
       _searchResults = const [];
       _isSearchingDestination = false;
       _safeNotify();
@@ -1095,7 +1103,8 @@ class NavigationController extends ChangeNotifier {
         final useTeluguText =
             _appLanguage == AppLanguage.telugu &&
             !_ttsService.isUsingEnglishFallback;
-        final next = route.nextStep?.localizedInstruction(
+        final next =
+            route.nextStep?.localizedInstruction(
               useTeluguText ? AppLanguage.telugu : AppLanguage.english,
             ) ??
             '';
@@ -1179,7 +1188,8 @@ class NavigationController extends ChangeNotifier {
           _lastFrameSizeBytes = frame.bytes.length;
           _cameraNotice = null;
         } else {
-          _cameraNotice = _cameraService.lastError ??
+          _cameraNotice =
+              _cameraService.lastError ??
               'Could not capture camera frame. Using metadata fallback.';
           response = await _repository.requestDirection(
             location: _currentLocation,
@@ -1206,7 +1216,13 @@ class NavigationController extends ChangeNotifier {
       }
 
       _lastResponse = response;
-      _lastPerceptionAt = _clock();
+      _lastPerceptionAt =
+          (_lastFrameSent &&
+              response.frameReceived &&
+              response.perceptionVerified &&
+              response.engine.trim().toLowerCase() == 'real')
+          ? _clock()
+          : null;
       _stepCount += 1;
       _connectionStatus = ConnectionStateStatus.connected;
       _connectionError = null;
@@ -1228,7 +1244,8 @@ class NavigationController extends ChangeNotifier {
       }
       if (_ttsEnabled) {
         if (safetyDecision.isOverridden) {
-          final useTelugu = _appLanguage == AppLanguage.telugu &&
+          final useTelugu =
+              _appLanguage == AppLanguage.telugu &&
               !_ttsService.isUsingEnglishFallback;
           final msg = GuidanceComposer.composeSpokenGuidance(
             safety: safetyDecision,
@@ -1255,26 +1272,29 @@ class NavigationController extends ChangeNotifier {
         return;
       }
       _navigationError = e.message;
+      _lastPerceptionAt = null;
       if (e.isNetworkError) {
         _connectionStatus = ConnectionStateStatus.disconnected;
         _connectionError = e.message;
-        _lastSafetyDecision = _safetyLayer.evaluate(
-          proposedResponse: _lastResponse,
-          backendConnected: false,
-          now: _clock(),
-          lastPerceptionAt: _lastPerceptionAt,
-          currentLocation: _currentLocation,
-        );
       }
+      _lastSafetyDecision = _safetyLayer.evaluate(
+        proposedResponse: _lastResponse,
+        backendConnected: !e.isNetworkError,
+        now: _clock(),
+        lastPerceptionAt: null,
+        currentLocation: _currentLocation,
+      );
       if (_hapticsEnabled) {
         await _hapticService.playAlert();
       }
       if (_ttsEnabled && requestToken == _requestToken && !_disposed) {
-        final phrase = e.isNetworkError
-            ? (_ttsService.isUsingEnglishFallback
-                ? AppLanguage.english.networkErrorPhrase
-                : _appLanguage.networkErrorPhrase)
-            : e.message;
+        final phrase =
+            _lastSafetyDecision?.reason ??
+            (e.isNetworkError
+                ? (_ttsService.isUsingEnglishFallback
+                      ? AppLanguage.english.networkErrorPhrase
+                      : _appLanguage.networkErrorPhrase)
+                : e.message);
         await _ttsService.speakText(phrase, interrupt: true);
       }
     } catch (_) {
@@ -1282,11 +1302,23 @@ class NavigationController extends ChangeNotifier {
         return;
       }
       _navigationError = 'Unexpected error while fetching navigation guidance.';
+      _lastPerceptionAt = null;
+      _lastSafetyDecision = _safetyLayer.evaluate(
+        proposedResponse: _lastResponse,
+        backendConnected:
+            _connectionStatus != ConnectionStateStatus.disconnected,
+        now: _clock(),
+        lastPerceptionAt: null,
+        currentLocation: _currentLocation,
+      );
       if (_hapticsEnabled) {
         await _hapticService.playAlert();
       }
       if (_ttsEnabled && requestToken == _requestToken && !_disposed) {
-        await _ttsService.speakText(_navigationError!, interrupt: true);
+        await _ttsService.speakText(
+          _lastSafetyDecision?.reason ?? _navigationError!,
+          interrupt: true,
+        );
       }
     } finally {
       if (requestToken == _requestToken) {
@@ -1302,12 +1334,14 @@ class NavigationController extends ChangeNotifier {
       return;
     }
     final useEnglish =
-        _appLanguage == AppLanguage.english || _ttsService.isUsingEnglishFallback;
+        _appLanguage == AppLanguage.english ||
+        _ttsService.isUsingEnglishFallback;
     final text = useEnglish
         ? command.spokenFeedback(AppLanguage.english)
         : command.spokenFeedback(AppLanguage.telugu);
     await _ttsService.speakText(
-      command == VoiceCommand.switchToTelugu && _ttsService.isUsingEnglishFallback
+      command == VoiceCommand.switchToTelugu &&
+              _ttsService.isUsingEnglishFallback
           ? 'Switched to Telugu mode. Install Telugu voice pack for Telugu speech.'
           : text,
       interrupt: true,
@@ -1362,7 +1396,8 @@ class NavigationController extends ChangeNotifier {
       return false;
     }
     if (permission == PermissionOutcome.unavailable) {
-      _voiceNotice = 'Microphone permission check is unavailable on this device.';
+      _voiceNotice =
+          'Microphone permission check is unavailable on this device.';
       _safeNotify();
       return false;
     }
@@ -1463,7 +1498,8 @@ class NavigationController extends ChangeNotifier {
 
     // State-aware conversational turns for destination discovery & confirmation.
     // Still allow global utility commands (language, settings, help) anytime.
-    final isUtilityCommand = command == VoiceCommand.openSettings ||
+    final isUtilityCommand =
+        command == VoiceCommand.openSettings ||
         command == VoiceCommand.switchToEnglish ||
         command == VoiceCommand.switchToTelugu ||
         command == VoiceCommand.help;
@@ -1496,7 +1532,8 @@ class NavigationController extends ChangeNotifier {
         stopNavigation(stopSpeech: false);
         await startVoiceAssistantFlow(greet: false);
       case VoiceCommand.distanceToDestination:
-        final useTelugu = _appLanguage == AppLanguage.telugu &&
+        final useTelugu =
+            _appLanguage == AppLanguage.telugu &&
             !_ttsService.isUsingEnglishFallback;
         final route = _activeRoute;
         final loc = _currentLocation;
@@ -1624,7 +1661,8 @@ class NavigationController extends ChangeNotifier {
       if (notify) {
         _safeNotify();
       }
-    } else if (_voiceSessionState == VoiceSessionState.listeningForDestination ||
+    } else if (_voiceSessionState ==
+            VoiceSessionState.listeningForDestination ||
         _voiceSessionState == VoiceSessionState.confirmingDestination ||
         _voiceSessionState == VoiceSessionState.disambiguatingDestination ||
         _voiceSessionState == VoiceSessionState.paused) {
@@ -1698,7 +1736,9 @@ class NavigationController extends ChangeNotifier {
   /// Updates and persists speech speed (`0.25` to `0.90`).
   Future<void> updateSpeechRate(double rate) async {
     final rounded = double.parse(
-      rate.clamp(AppConfig.minSpeechRate, AppConfig.maxSpeechRate).toStringAsFixed(2),
+      rate
+          .clamp(AppConfig.minSpeechRate, AppConfig.maxSpeechRate)
+          .toStringAsFixed(2),
     );
     await _settingsService.saveSpeechRate(rounded);
     _speechRate = rounded;

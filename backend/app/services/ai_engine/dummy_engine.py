@@ -115,5 +115,6 @@ class DummyNavigationEngine(NavigationEngine):
             engine=self.engine_name,
             model_version=self.model_version,
             frame_received=image_bytes is not None,
+            perception_verified=False,
             frame_info=frame_info,
         )

@@ -3,6 +3,7 @@ import 'package:navastra_app/core/constants/app_language.dart';
 import 'package:navastra_app/core/constants/navigation_direction.dart';
 import 'package:navastra_app/core/theme/design_tokens.dart';
 import 'package:navastra_app/domain/models/navigation_response.dart';
+import 'package:navastra_app/domain/services/navigation_safety_layer.dart';
 
 /// Primary navigation HUD combining color + distinct icon + bold command word.
 ///
@@ -14,6 +15,7 @@ class DirectionBanner extends StatelessWidget {
     required this.isLoading,
     this.language = AppLanguage.english,
     this.announceLive = true,
+    this.safetyDecision,
     super.key,
   });
 
@@ -24,9 +26,59 @@ class DirectionBanner extends StatelessWidget {
   /// When `false` (TalkBack-quiet mode), keeps semantics readable on swipe
   /// without auto-interrupting `flutter_tts` with a second screen-reader voice.
   final bool announceLive;
+  final SafetyDecision? safetyDecision;
 
   @override
   Widget build(BuildContext context) {
+    if (response == null &&
+        safetyDecision != null &&
+        !safetyDecision!.isSafeToProceed) {
+      final reason =
+          safetyDecision!.reason ?? 'Safety hold active. Please stop.';
+      return Semantics(
+        liveRegion: announceLive,
+        label: 'Emergency safety alert. STOP. $reason',
+        child: Container(
+          width: double.infinity,
+          padding: const EdgeInsets.all(NavAstraTokens.space24),
+          decoration: BoxDecoration(
+            color: NavigationDirection.stop.backgroundColor,
+            borderRadius: BorderRadius.circular(NavAstraTokens.radiusXl),
+            border: Border.all(
+              color: NavigationDirection.stop.accentColor,
+              width: 4,
+            ),
+          ),
+          child: Column(
+            children: [
+              Icon(
+                Icons.warning_rounded,
+                size: 64,
+                color: NavigationDirection.stop.accentColor,
+              ),
+              const SizedBox(height: NavAstraTokens.space12),
+              Text(
+                'STOP',
+                style: Theme.of(context).textTheme.displaySmall?.copyWith(
+                  color: Colors.white,
+                  fontSize: 44,
+                  fontWeight: FontWeight.w900,
+                  letterSpacing: 2,
+                ),
+              ),
+              const SizedBox(height: NavAstraTokens.space8),
+              Text(
+                reason,
+                textAlign: TextAlign.center,
+                style: Theme.of(context).textTheme.titleMedium
+                    ?.copyWith(color: Colors.white, height: 1.35),
+              ),
+            ],
+          ),
+        ),
+      );
+    }
+
     if (response == null) {
       return Semantics(
         liveRegion: announceLive,
@@ -76,9 +128,8 @@ class DirectionBanner extends StatelessWidget {
               Text(
                 isLoading ? 'CONNECTING...' : 'READY',
                 textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.displaySmall?.copyWith(
-                      letterSpacing: 1.2,
-                    ),
+                style: Theme.of(context).textTheme.displaySmall
+                    ?.copyWith(letterSpacing: 1.2),
               ),
               const SizedBox(height: NavAstraTokens.space8),
               Text(
@@ -95,32 +146,39 @@ class DirectionBanner extends StatelessWidget {
     }
 
     final current = response!;
-    final dir = current.direction;
+    final dir = safetyDecision?.effectiveDirection ?? current.direction;
     final isStop = dir == NavigationDirection.stop;
-    final localizedInstruction = language.instructionFor(current);
+    final isSafetyOverride = safetyDecision?.isOverridden == true;
+    final localizedInstruction = isSafetyOverride
+        ? (safetyDecision?.reason ?? 'Safety hold active. Please stop.')
+        : language.instructionFor(current);
     final confidencePercent = (current.confidence * 100).round();
 
     final semanticSummary = StringBuffer()
       ..write(isStop ? 'Emergency alert! ' : '')
       ..write('${dir.displayLabel}. ')
       ..write(localizedInstruction);
-    if (current.obstacles.isNotEmpty) {
-      final described = current.obstacles.map((obstacle) {
-        final name = obstacle.label.replaceAll('_', ' ');
-        final dist = obstacle.distanceM != null
-            ? ' at ${obstacle.distanceM!.toStringAsFixed(1)} meters'
-            : '';
-        return '$name$dist';
-      }).join(', ');
+    if (!isSafetyOverride && current.obstacles.isNotEmpty) {
+      final described = current.obstacles
+          .map((obstacle) {
+            final name = obstacle.label.replaceAll('_', ' ');
+            final dist = obstacle.distanceM != null
+                ? ' at ${obstacle.distanceM!.toStringAsFixed(1)} meters'
+                : '';
+            return '$name$dist';
+          })
+          .join(', ');
       semanticSummary.write(' Obstacles: $described.');
-    } else if (current.distanceM != null) {
+    } else if (!isSafetyOverride && current.distanceM != null) {
       semanticSummary.write(
         ' Obstacle distance ${current.distanceM!.toStringAsFixed(1)} meters.',
       );
     }
 
     final content = Container(
-      key: ValueKey<String>('${dir.apiValue}-${current.timestamp.millisecondsSinceEpoch}'),
+      key: ValueKey<String>(
+        '${dir.apiValue}-${current.timestamp.millisecondsSinceEpoch}',
+      ),
       width: double.infinity,
       padding: EdgeInsets.symmetric(
         horizontal: NavAstraTokens.space20,
@@ -129,10 +187,7 @@ class DirectionBanner extends StatelessWidget {
       decoration: BoxDecoration(
         color: dir.backgroundColor,
         borderRadius: BorderRadius.circular(NavAstraTokens.radiusXl),
-        border: Border.all(
-          color: dir.accentColor,
-          width: isStop ? 4 : 2.5,
-        ),
+        border: Border.all(color: dir.accentColor, width: isStop ? 4 : 2.5),
         boxShadow: [
           BoxShadow(
             color: dir.accentColor.withValues(alpha: isStop ? 0.28 : 0.14),
@@ -161,7 +216,7 @@ class DirectionBanner extends StatelessWidget {
                   ),
                   SizedBox(width: 6),
                   Text(
-                    'OBSTACLE ALERT',
+                    'SAFETY ALERT',
                     style: TextStyle(
                       color: Colors.white,
                       fontSize: 12,
@@ -196,22 +251,22 @@ class DirectionBanner extends StatelessWidget {
             dir.displayLabel,
             textAlign: TextAlign.center,
             style: Theme.of(context).textTheme.displaySmall?.copyWith(
-                  fontSize: isStop ? 44 : 38,
-                  color: Colors.white,
-                  letterSpacing: 2.0,
-                ),
+              fontSize: isStop ? 44 : 38,
+              color: Colors.white,
+              letterSpacing: 2.0,
+            ),
           ),
           const SizedBox(height: NavAstraTokens.space8),
           Text(
             localizedInstruction,
             textAlign: TextAlign.center,
             style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                  color: Colors.white,
-                  fontWeight: FontWeight.w500,
-                  height: 1.35,
-                ),
+              color: Colors.white,
+              fontWeight: FontWeight.w500,
+              height: 1.35,
+            ),
           ),
-          if (current.obstacles.isNotEmpty) ...[
+          if (!isSafetyOverride && current.obstacles.isNotEmpty) ...[
             const SizedBox(height: NavAstraTokens.space16),
             Wrap(
               spacing: 8,
@@ -228,8 +283,9 @@ class DirectionBanner extends StatelessWidget {
                   ),
                   decoration: BoxDecoration(
                     color: Colors.black.withValues(alpha: 0.42),
-                    borderRadius:
-                        BorderRadius.circular(NavAstraTokens.radiusPill),
+                    borderRadius: BorderRadius.circular(
+                      NavAstraTokens.radiusPill,
+                    ),
                     border: Border.all(color: dir.accentColor, width: 1.25),
                   ),
                   child: Text(
@@ -244,23 +300,25 @@ class DirectionBanner extends StatelessWidget {
               }).toList(),
             ),
           ],
-          const SizedBox(height: NavAstraTokens.space16),
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-            decoration: BoxDecoration(
-              color: Colors.black.withValues(alpha: 0.28),
-              borderRadius: BorderRadius.circular(NavAstraTokens.radiusPill),
-            ),
-            child: Text(
-              'Confidence: $confidencePercent% • Engine: ${current.engine} • ${language.shortLabel}',
-              textAlign: TextAlign.center,
-              style: const TextStyle(
-                color: Colors.white,
-                fontSize: 12,
-                fontWeight: FontWeight.w600,
+          if (!isSafetyOverride) ...[
+            const SizedBox(height: NavAstraTokens.space16),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+              decoration: BoxDecoration(
+                color: Colors.black.withValues(alpha: 0.28),
+                borderRadius: BorderRadius.circular(NavAstraTokens.radiusPill),
+              ),
+              child: Text(
+                'Confidence: $confidencePercent% • Engine: ${current.engine} • ${language.shortLabel}',
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontSize: 12,
+                  fontWeight: FontWeight.w600,
+                ),
               ),
             ),
-          ),
+          ],
         ],
       ),
     );
@@ -272,10 +330,7 @@ class DirectionBanner extends StatelessWidget {
       // Safety guarantee: STOP appears instantly with zero fade delay.
       child: isStop
           ? content
-          : AnimatedSwitcher(
-              duration: NavAstraTokens.animFast,
-              child: content,
-            ),
+          : AnimatedSwitcher(duration: NavAstraTokens.animFast, child: content),
     );
   }
 }

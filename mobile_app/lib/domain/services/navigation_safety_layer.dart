@@ -10,6 +10,7 @@ enum SafetyWarningCode {
   backendOffline,
   lowConfidence,
   poorGpsAccuracy,
+  unverifiedPerception,
 }
 
 /// Result returned by [NavigationSafetyLayer.evaluate].
@@ -69,38 +70,65 @@ class NavigationSafetyLayer {
     }
 
     if (proposedResponse == null) {
-      return const SafetyDecision(
-        effectiveDirection: NavigationDirection.stop,
-        isSafeToProceed: false,
-        isOverridden: true,
-        warningCode: SafetyWarningCode.perceptionStale,
-        reason:
-            'Safety hold: waiting for verified perception data. Please pause.',
+      return _stop(
+        SafetyWarningCode.perceptionStale,
+        'Safety hold: waiting for perception data. Please stop.',
       );
     }
 
-    final age = lastPerceptionAt != null
-        ? now.difference(lastPerceptionAt)
-        : Duration.zero;
-    if (age > maxPerceptionAge) {
-      return const SafetyDecision(
-        effectiveDirection: NavigationDirection.stop,
-        isSafeToProceed: false,
-        isOverridden: true,
-        warningCode: SafetyWarningCode.perceptionStale,
-        reason:
-            'Safety hold: camera perception is outdated. Please stop until live guidance resumes.',
+    // A dummy engine or metadata-only response must never authorize movement.
+    if (proposedResponse.engine.trim().toLowerCase() != 'real' ||
+        !proposedResponse.frameReceived ||
+        !proposedResponse.perceptionVerified) {
+      return _stop(
+        SafetyWarningCode.unverifiedPerception,
+        'Safety hold: verified camera perception is unavailable. Please stop.',
       );
     }
 
-    // Critical obstacle distance always forces STOP regardless of proposed action.
+    // Missing, stale, or future perception timestamps are unsafe.
+    if (lastPerceptionAt == null) {
+      return _stop(
+        SafetyWarningCode.perceptionStale,
+        'Safety hold: camera perception timestamp is missing. Please stop.',
+      );
+    }
+
+    final age = now.difference(lastPerceptionAt);
+    if (age.isNegative || age > maxPerceptionAge) {
+      return _stop(
+        SafetyWarningCode.perceptionStale,
+        'Safety hold: camera perception is outdated or invalid. Please stop.',
+      );
+    }
+
+    // Also validate the timestamp supplied by the backend.
+    final responseAge = now.difference(proposedResponse.timestamp);
+    if (responseAge.isNegative || responseAge > maxPerceptionAge) {
+      return _stop(
+        SafetyWarningCode.perceptionStale,
+        'Safety hold: the camera analysis result is outdated. Please stop.',
+      );
+    }
+
+    if (!proposedResponse.confidence.isFinite ||
+        proposedResponse.confidence < minReliableConfidence ||
+        proposedResponse.confidence > 1.0) {
+      return _stop(
+        SafetyWarningCode.lowConfidence,
+        'Path safety is uncertain. Please stop and check ahead carefully.',
+      );
+    }
+
     final nearestObstacleM = _nearestObstacleDistance(proposedResponse);
+
     if (nearestObstacleM != null &&
         nearestObstacleM <= criticalObstacleDistanceM) {
       return SafetyDecision(
         effectiveDirection: NavigationDirection.stop,
         isSafeToProceed: false,
-        isOverridden: proposedResponse.direction != NavigationDirection.stop,
+        isOverridden:
+            proposedResponse.direction != NavigationDirection.stop,
         warningCode: SafetyWarningCode.criticalObstacle,
         reason:
             'An obstacle is detected ahead, ${nearestObstacleM.toStringAsFixed(1)} metres. Please stop.',
@@ -115,47 +143,52 @@ class NavigationSafetyLayer {
         warningCode: SafetyWarningCode.criticalObstacle,
         reason: nearestObstacleM != null
             ? 'An obstacle is detected ahead, ${nearestObstacleM.toStringAsFixed(1)} metres. Please stop.'
-            : 'An obstacle is detected ahead. Please stop.',
-      );
-    }
-
-    if (!proposedResponse.confidence.isFinite ||
-        proposedResponse.confidence < minReliableConfidence) {
-      return const SafetyDecision(
-        effectiveDirection: NavigationDirection.stop,
-        isSafeToProceed: false,
-        isOverridden: true,
-        warningCode: SafetyWarningCode.lowConfidence,
-        reason:
-            'Path safety is uncertain. Please stop and check ahead carefully.',
+            : 'The navigation system recommends stopping. Please stop.',
       );
     }
 
     final poorGps = currentLocation?.accuracyM != null &&
         currentLocation!.accuracyM! > maxAcceptableGpsAccuracyM;
+
     return SafetyDecision(
       effectiveDirection: proposedResponse.direction,
       isSafeToProceed: true,
       isOverridden: false,
-      warningCode: poorGps
-          ? SafetyWarningCode.poorGpsAccuracy
-          : SafetyWarningCode.none,
+      warningCode:
+          poorGps ? SafetyWarningCode.poorGpsAccuracy : SafetyWarningCode.none,
       reason: poorGps
           ? 'GPS accuracy is low right now; relying primarily on obstacle alerts.'
           : null,
     );
   }
 
+  SafetyDecision _stop(SafetyWarningCode code, String reason) {
+    return SafetyDecision(
+      effectiveDirection: NavigationDirection.stop,
+      isSafeToProceed: false,
+      isOverridden: true,
+      warningCode: code,
+      reason: reason,
+    );
+  }
+
   double? _nearestObstacleDistance(NavigationResponse response) {
-    double? best = response.distanceM;
+    final reportedDistance = response.distanceM;
+    double? best = reportedDistance != null &&
+            reportedDistance.isFinite &&
+            reportedDistance >= 0
+        ? reportedDistance
+        : null;
+
     for (final obstacle in response.obstacles) {
-      final d = obstacle.distanceM;
-      if (d != null && d.isFinite && d >= 0) {
-        if (best == null || d < best) {
-          best = d;
+      final distance = obstacle.distanceM;
+      if (distance != null && distance.isFinite && distance >= 0) {
+        if (best == null || distance < best) {
+          best = distance;
         }
       }
     }
+
     return best;
   }
 }

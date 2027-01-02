@@ -66,6 +66,7 @@ class NavigationResponse {
     required this.engine,
     required this.modelVersion,
     required this.frameReceived,
+    this.perceptionVerified = false,
     required this.timestamp,
     this.distanceM,
     this.frameInfo,
@@ -79,6 +80,7 @@ class NavigationResponse {
   final String engine;
   final String modelVersion;
   final bool frameReceived;
+  final bool perceptionVerified;
   final FrameInfo? frameInfo;
   final DateTime timestamp;
 
@@ -88,6 +90,7 @@ class NavigationResponse {
     final rawConfidence = json['confidence'];
     final rawEngine = json['engine'];
     final rawModelVersion = json['model_version'];
+    final rawPerceptionVerified = json['perception_verified'];
     final rawTimestamp = json['timestamp'];
 
     if (rawDirection is! String ||
@@ -95,6 +98,7 @@ class NavigationResponse {
         rawConfidence is! num ||
         rawEngine is! String ||
         rawModelVersion is! String ||
+        rawPerceptionVerified is! bool ||
         rawTimestamp is! String) {
       throw const FormatException(
         'Server response is missing required navigation fields.',
@@ -126,6 +130,7 @@ class NavigationResponse {
       engine: rawEngine,
       modelVersion: rawModelVersion,
       frameReceived: json['frame_received'] == true,
+      perceptionVerified: rawPerceptionVerified,
       frameInfo: rawFrameInfo is Map<String, dynamic>
           ? FrameInfo.fromJson(rawFrameInfo)
           : null,

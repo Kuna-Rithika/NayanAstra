@@ -195,9 +195,10 @@ void main() {
         instruction: 'Go forward.',
         confidence: 0.9,
         obstacles: const [],
-        engine: 'dummy',
+        engine: 'real',
         modelVersion: 'v1',
         frameReceived: true,
+        perceptionVerified: true,
         timestamp: now,
       );
 
@@ -231,6 +232,7 @@ void main() {
         engine: 'real',
         modelVersion: 'v1',
         frameReceived: true,
+        perceptionVerified: true,
         timestamp: now,
       );
       final blocked = layer.evaluate(
@@ -251,6 +253,7 @@ void main() {
         engine: 'real',
         modelVersion: 'v1',
         frameReceived: true,
+        perceptionVerified: true,
         timestamp: now,
       );
       final lowConf = layer.evaluate(
